@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /flare-thanks.html
+
+Sitemap: https://dj1203labs.com/sitemap.xml
