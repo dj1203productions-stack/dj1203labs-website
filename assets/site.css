@@ -190,3 +190,4 @@ h1,h2{text-wrap:balance}
 #pricing .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 56px;align-items:start}
 #pricing .prices{margin-top:0;max-width:none;grid-column:2;grid-row:1/span 2}
 @media (max-width:900px){#pricing .wrap{grid-template-columns:1fr}#pricing .prices{grid-column:auto;grid-row:auto;margin-top:32px}}
+.works .soon{color:var(--faint)}
