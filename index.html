@@ -3,326 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DJ1203 Labs | Intuimix, the intelligent DJ set creator</title>
+<title>Intuimix by DJ1203 Labs | Plan DJ sets from your own library</title>
+<meta name="claude:search" content="The home page for Intuimix, a desktop app from DJ1203 Labs that builds DJ sets from your own music library and sends them to rekordbox, Serato and other DJ apps. Visitors can drag points on a live energy graph, see real app screenshots, check pricing and join the beta. Dark page with a blue-to-red energy waveform, like a DJ software product site.">
 <meta name="description" content="Intuimix plans your DJ set from your own library, shapes the energy, and sends it to rekordbox, Serato, VirtualDJ, Traktor, Engine DJ and djay Pro. From DJ1203 Labs.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://dj1203labs.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dj1203labs.com/">
 <meta property="og:title" content="Intuimix by DJ1203 Labs">
 <meta property="og:description" content="Stop guessing what to play next.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#0e1218}
-a{color:#ff9a4d}a:hover{color:#ffb98a}
-</style>
-<style>html{scroll-behavior:smooth}*{box-sizing:border-box}</style>
-<style id="site-menu-css">
-.sm-nav{display:flex;gap:26px;align-items:center;font-size:15px}
-.sm-nav>a,.sm-dd>summary{color:#c9d2de;text-decoration:none;cursor:pointer}
-.sm-nav>a:hover,.sm-dd>summary:hover{color:#fff}
-.sm-dd{position:relative}.sm-dd>summary{list-style:none}.sm-dd>summary::-webkit-details-marker{display:none}
-.sm-dd>summary::after{content:" \25BE";font-size:12px}
-.sm-pop{position:absolute;right:0;top:calc(100% + 12px);background:#161c25;border:1px solid #2a3240;border-radius:12px;padding:8px;min-width:220px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:50}
-.sm-pop a{display:block;padding:10px 14px;border-radius:8px;color:#e6edf3;text-decoration:none;font-size:15px}
-.sm-pop a:hover{background:#222a36;color:#fff}
-.sm-pop .sm-h{padding:10px 14px 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7d8899}
-.sm-cta{background:#ff7a1a;color:#1a0e05!important;font-weight:600;text-decoration:none;padding:11px 20px;border-radius:8px;font-size:15px}
-.sm-right{display:flex;align-items:center;gap:22px}
-.sm-burger{display:none}
-.sm-burger>summary{list-style:none;cursor:pointer;border:1px solid #363c4b;border-radius:8px;padding:9px 14px;color:#e6edf3;font-size:15px}
-.sm-burger>summary::-webkit-details-marker{display:none}
-@media (max-width:860px){.sm-nav{display:none}.sm-burger{display:block;position:relative}.sm-right{gap:12px}.sm-cta{padding:10px 16px}}
-details.sec{border-bottom:1px solid #252e3b}
-details.sec>summary{cursor:pointer;line-height:1.3;list-style:none;padding:18px 36px 18px 0;position:relative;font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:600;color:#e6edf3}
-details.sec>summary::-webkit-details-marker{display:none}
-details.sec>summary::after{content:"+";position:absolute;right:4px;top:18px;line-height:1;font-size:26px;color:#ff7a1a;font-weight:400}
-details.sec[open]>summary::after{content:"\2212"}
-details.sec>summary:hover{color:#ff9a4d}
-details.sec>div{padding:0 0 16px}
-details.sec.small>summary{font-size:17px;padding:14px 32px 14px 0}
-details.sec.small>summary::after{top:9px}
-.sec-tools{margin:18px 0 8px}
-.sec-tools button{background:none;border:1px solid #363c4b;color:#c9d2de;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
-.sec-tools button:hover{color:#fff;border-color:#4a5263}
-</style><script type="module" id="heycatch-analytics">
-import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
-analytics.init({
-  projectKey: 'hck_pk_AvJlbF31ugqFRZS5c3X22lj-Z_1pve1b',
-  site: 'landing',
-  requestBatching: false,
-  install: { framework: 'web', agent: 'claude-code' },
-});
-</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<div style="background: #0e1218; color: #e6edf3; font-family: Inter, 'Segoe UI', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+<body data-page="home">
 
-<header style="max-width: 1200px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px"><a href="#top" style="display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: #e6edf3"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.02em">DJ1203</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 22px; color: #ff7a1a">Labs</span></a><div class="sm-right"><nav class="sm-nav"><a href="#intuimix">Intuimix</a><a href="#pricing">Pricing</a><a href="#flare-packs">Flare Packs</a><a href="#next">What's next</a><a href="support.html">Support</a><details class="sm-dd"><summary>Legal</summary><div class="sm-pop"><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="legal.html">License agreement</a></div></details></nav><a class="sm-cta" href="#beta">Join the beta</a><details class="sm-burger"><summary aria-label="Menu">&#9776; Menu</summary><div class="sm-pop"><div class="sm-h">Intuimix</div><a href="#intuimix">What it does</a><a href="#screens">See it in action</a><a href="#pricing">Pricing</a><a href="#beta">Join the beta</a><div class="sm-h">DJ1203 Labs</div><a href="#labs">About DJ1203 Labs</a><a href="#flare-packs">Flare Packs</a><a href="#next">What's next</a><a href="support.html">Help and support</a><div class="sm-h">Legal</div><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="legal.html">License agreement</a></div></details></div></header>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="./" aria-label="Intuimix home"><img src="assets/intuimix-logo.svg" alt="Intuimix" width="150" height="29"></a>
+<nav class="nav" aria-label="Main">
+<a class="link" href="#how">How it works</a>
+<a class="link" href="#pricing">Pricing</a>
+<a class="link" href="flare-packs.html">Flare Packs</a>
+<a class="link" href="support.html">Support</a>
+<a class="btn btn-go" href="#beta">Join the beta</a>
+<details class="burger"><summary aria-label="Menu">Menu</summary>
+<nav aria-label="Menu">
+<a href="#how">How it works</a><a href="#screens">See it in action</a><a href="#pricing">Pricing</a><a href="flare-packs.html">Flare Packs</a><a href="labs.html">About DJ1203 Labs</a><a href="changelog.html">What's new</a><a href="support.html">Support</a>
+</nav></details>
+</nav>
+</div>
+</header>
 
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 56px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 460px; min-width: 0">
-<img src="assets/intuimix-logo.svg" alt="Intuimix" style="width: 300px; max-width: 100%; height: auto; display: block">
-<h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em; margin: 28px 0 18px">Stop guessing what to play next.</h1>
-<p style="margin: 0 0 32px; color: #a3aebe; font-size: 19px; max-width: 520px">Intuimix is the DJ set creator for working mobile DJs. Draw the night's energy, build a set from your own library, and send it to Serato, rekordbox, VirtualDJ and more with cue points intact.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#beta" style="background: #ff7a1a; color: #1a0e05; font-weight: 600; text-decoration: none; padding: 15px 26px; border-radius: 10px; font-size: 17px">Join the beta</a>
-<a href="#intuimix" style="border: 1px solid #363c4b; color: #e6edf3; font-weight: 500; text-decoration: none; padding: 15px 26px; border-radius: 10px; font-size: 17px">See what it does</a>
+<main>
+<section class="hero" id="top">
+<div class="wrap">
+<h1>Stop guessing what to play next.</h1>
+<p class="lede">Intuimix is the DJ set creator for working mobile DJs. Draw the night's energy, build a set from your own library, and send it to your DJ app with the cue points in place.</p>
+<div class="btns">
+<a class="btn btn-go" href="#beta">Join the beta</a>
+<a class="btn btn-alt" href="#how">See how it works</a>
+</div>
+<figure class="demo">
+<div class="demo-bar"><span><strong>Wedding reception</strong>, 6 PM to 10 PM, 58 songs</span><span id="energy-readout" aria-live="polite">Drag an orange point to reshape the night</span></div>
+<svg id="energy" role="group" aria-label="Energy graph for a sample wedding set. Each bar is a song, colored from blue for low energy to red for peak energy."></svg>
+<figcaption>Try it: drag the points up, down or sideways and the set follows. Every bar is a song, colored by its energy the same way Intuimix shows it. This is a demo set, not your library.</figcaption>
+</figure>
+</div>
+<div class="works"><div class="wrap"><strong>Sends your sets to</strong><span>rekordbox</span><span>Serato DJ Pro</span><span>VirtualDJ</span><span>Traktor Pro</span><span>Engine DJ</span><span>djay Pro</span></div></div>
+</section>
+
+<section class="band" id="how">
+<div class="wrap">
+<h2>Booked at 4. Playing at 10.</h2>
+<p class="lede">The call comes in late: a club night, 80 songs, and nothing planned. Here's the rest of your afternoon.</p>
+<ol class="clock">
+<li><time>4:00 PM</time><div><b>Tell it the gig</b><span>Wedding, club, bar or private party. Pick how the energy should move, from a slow build to peak time, and how many songs you need.</span></div></li>
+<li><time>4:01 PM</time><div><b>Get a full set</b><span>Intuimix picks songs from your own music that flow by key, BPM and energy, and draws the night as a graph you can read at a glance.</span></div></li>
+<li><time>4:15 PM</time><div><b>Make it yours</b><span>Tick songs on or off, swap any track, or drag the energy graph to reshape the night.</span></div></li>
+<li><time>4:20 PM</time><div><b>Send it to your DJ app</b><span>Press Send. The set lands in an Intuimix folder in your DJ app, cue points included, and the button turns green when it's there.</span></div></li>
+<li><time>10:00 PM</time><div><b>Play</b><span>You mix it live, your way. The prep is already done.</span></div></li>
+</ol>
+<p class="note after">The first time only: point Intuimix at your music folders and let it analyze what's there.</p>
+</div>
+</section>
+
+<section class="band" id="screens">
+<div class="wrap" id="intuimix">
+<h2>Two halves of your prep, in one app.</h2>
+<p class="lede">Real screens from the current beta, with a real DJ library.</p>
+
+<div class="chapter">
+<div class="copy">
+<h3>Plan the night</h3>
+<p>Sketch how the night should rise and fall, or say it in words, and get a set that follows it.</p>
+<dl class="tools">
+<div><dt>Energy graph</dt><dd>Every bar is a song. Drag a bar to swap that song.</dd></div>
+<div><dt>Key Wheel</dt><dd>Hover a song and the keys that mix with it light up, in Key Wheel numbers, traditional or Open Key.</dd></div>
+<div><dt>Simple, Advanced or Expert</dt><dd>Start with the basics and step up when you're ready.</dd></div>
+<div><dt>Bring any AI you like</dt><dd>Gemini, Claude, ChatGPT or another. Describe the night in plain words and it suggests the songs.</dd></div>
+</dl>
+</div>
+<div class="shots">
+<figure><img data-zoom src="assets/real-energy.jpg" width="1600" height="792" loading="lazy" alt="Energy graph for a 55-track set, rising from about 5 to 8 and following a dashed target line"><figcaption>A 55-track set, about two hours. The dashed line is the shape you asked for.</figcaption></figure>
+<figure><img data-zoom src="assets/real-tracks.jpg" width="1600" height="792" loading="lazy" alt="Track list with cover art and waveforms, and the Key Wheel popup showing which keys mix with 11B"><figcaption>Every song shows its waveform, BPM, key and energy.</figcaption></figure>
 </div>
 </div>
-<div style="flex: 1 1 460px; min-width: 0; background: #12171f; border: 1px solid #252e3b; border-radius: 16px; padding: 24px">
-<div style="display: flex; justify-content: space-between; font-size: 13px; color: #a3aebe; margin-bottom: 12px"><span>Energy across the set</span><span>Wedding reception, 4 hrs</span></div>
-<svg viewBox="0 0 480 200" style="width: 100%; height: auto; display: block" aria-hidden="true">
-<g stroke="#252e3b" stroke-width="1"><line x1="0" y1="50" x2="480" y2="50"></line><line x1="0" y1="100" x2="480" y2="100"></line><line x1="0" y1="150" x2="480" y2="150"></line></g>
-<g fill="#24364d"><rect x="8" y="150" width="18" height="40" rx="3"></rect><rect x="38" y="140" width="18" height="50" rx="3"></rect><rect x="68" y="128" width="18" height="62" rx="3"></rect><rect x="98" y="120" width="18" height="70" rx="3"></rect><rect x="128" y="100" width="18" height="90" rx="3"></rect><rect x="158" y="88" width="18" height="102" rx="3"></rect><rect x="188" y="112" width="18" height="78" rx="3"></rect><rect x="218" y="80" width="18" height="110" rx="3"></rect><rect x="248" y="62" width="18" height="128" rx="3"></rect><rect x="278" y="48" width="18" height="142" rx="3"></rect><rect x="308" y="34" width="18" height="156" rx="3"></rect><rect x="338" y="56" width="18" height="134" rx="3"></rect><rect x="368" y="28" width="18" height="162" rx="3"></rect><rect x="398" y="22" width="18" height="168" rx="3"></rect><rect x="428" y="70" width="18" height="120" rx="3"></rect><rect x="458" y="120" width="18" height="70" rx="3"></rect></g>
-<path d="M17 150 C 80 135, 120 105, 167 88 S 200 115, 227 82 S 330 30, 377 28 S 420 30, 437 70 S 460 115, 467 120" fill="none" stroke="#4da3ff" stroke-width="3" stroke-linecap="round"></path>
-<g fill="#ff7a1a"><circle cx="167" cy="88" r="6"></circle><circle cx="377" cy="28" r="6"></circle><circle cx="437" cy="70" r="6"></circle></g>
-</svg>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: #a3aebe; margin-top: 12px">
-<span><span style="color: #4da3ff">━</span> The energy you drew</span>
-<span><span style="color: #7d93b0">▮</span> Each track's energy</span>
-<span><span style="color: #ff7a1a">●</span> Points you can drag</span>
+
+<div class="chapter">
+<div class="copy">
+<h3>Get your music gig-ready</h3>
+<p>Tools for the rest of your library. Nothing is written to your files unless you say so, and nothing is ever deleted.</p>
+<dl class="tools">
+<div><dt>Intelicue</dt><dd>Adds named cue points at the real mix points, like Mix in, Drop and Outro end.</dd></div>
+<div><dt>Tag Fixer</dt><dd>Repairs messy and missing tags.</dd></div>
+<div><dt>Double Take</dt><dd>Finds songs you have more than once and moves the extras to one list.</dd></div>
+</dl>
+</div>
+<div class="shots">
+<figure><img data-zoom src="assets/real-tools.jpg" width="1600" height="792" loading="lazy" alt="The Tools menu: Tag Fixer, Double Take, Intelicue, DJ apps and Convert a library, and Check my setup"><figcaption>Fix tags, find doubles, add cue points automatically, and move a library between DJ apps.</figcaption></figure>
+<figure><img data-zoom src="assets/real-player.jpg" width="1600" height="636" loading="lazy" alt="Preview player with a scrolling waveform, timed lyrics, mix points and hot cues A to E"><figcaption>Preview any song with a zoomable waveform, timed lyrics, mix points and up to eight hot cues.</figcaption></figure>
+</div>
+</div>
+
+<div class="chapter">
+<div class="copy">
+<h3>On your decks, cues and all</h3>
+<p>One button sends your set to your DJ app. It lands in an Intuimix folder, named the way you named it, and never overwrites the cue points and tags you already have.</p>
+<p>Fully tested with rekordbox and Serato DJ Pro. VirtualDJ, Traktor Pro, Engine DJ and djay Pro are being tested during the beta.</p>
+</div>
+<div class="shots">
+<figure><img data-zoom src="assets/real-rekordbox-pads.jpg" width="1272" height="277" loading="lazy" alt="rekordbox deck with eight named Intelicue hot cues: Mix in, Build to drop, Drop, Breakdown, Second drop, Start transition, Mix out, Outro end"><figcaption>In rekordbox: eight named hot cues, from Mix in to Outro end.</figcaption></figure>
+<figure><img data-zoom src="assets/real-serato-pads.jpg" width="1564" height="192" loading="lazy" alt="Serato DJ Pro deck with eight named Intelicue cue points"><figcaption>In Serato DJ Pro: the same named, coloured cue points on the performance pads.</figcaption></figure>
+<figure><img data-zoom src="assets/real-rekordbox-decks.jpg" width="1568" height="280" loading="lazy" alt="Both rekordbox decks loaded from an Intuimix set, each with named Intelicue hot cues"><figcaption>Both decks in rekordbox, loaded from a playlist Intuimix sent over.</figcaption></figure>
+<p class="note">rekordbox and Serato are trademarks of their owners. Intuimix isn't affiliated with or endorsed by them.</p>
+</div>
 </div>
 </div>
 </section>
 
-<section style="border-top: 1px solid #252e3b; border-bottom: 1px solid #252e3b; background: #12171f">
-<div style="max-width: 1200px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 10px 36px; align-items: center; justify-content: center; font-size: 15px; color: #a3aebe">
-<span style="color: #e6edf3; font-weight: 600">Sends your sets to</span>
-<span>rekordbox</span><span>Serato DJ Pro</span><span>VirtualDJ</span><span>Traktor Pro</span><span>Engine DJ</span><span>djay Pro</span>
-</div>
-</section>
-
-<section id="last-minute" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 8px"><p style="margin: 0 0 10px; color: #ff7a1a; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Friday, 4 PM</p><h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; margin: 0 0 16px; max-width: 820px">Booked at 4. Playing at 10. Your set is ready before you load the car.</h2><p style="margin: 0 0 32px; color: #a3aebe; max-width: 720px">The call comes in late: a club night, 80 songs, and nothing planned. Tell Intuimix what kind of gig it is, how you want the energy to move and how many songs you need. It builds the set from your own library, then you shape it until it feels like yours.</p><div style="display: flex; flex-wrap: wrap; gap: 20px"><div style="flex: 1 1 240px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 24px"><p style="margin: 0 0 6px; color: #ff7a1a; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600">1</p><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px">Tell it the gig</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">Wedding, club, bar or private party. Pick the energy, from a slow build to peak time, and the number of songs.</p></div><div style="flex: 1 1 240px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 24px"><p style="margin: 0 0 6px; color: #ff7a1a; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600">2</p><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px">Get a full set</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">Intuimix picks songs from your music that flow by key, BPM and energy, and draws the night as a graph you can read at a glance.</p></div><div style="flex: 1 1 240px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 24px"><p style="margin: 0 0 6px; color: #ff7a1a; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600">3</p><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px">Make it yours</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">Tick songs on or off, swap any track, or drag the energy graph to reshape the night. Then send it to your DJ app with the cue points in place.</p></div></div></section>
-<section id="features" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 8px"><p style="margin: 0 0 10px; color: #ff7a1a; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Less prep, same DJ</p><h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; margin: 0 0 16px; max-width: 820px">Two halves of your prep, in one app.</h2><p style="margin: 0 0 32px; color: #a3aebe; max-width: 720px">Most of DJing happens before the first song plays. Intuimix takes the slow parts off your plate, so you spend your time on the music, not the busywork.</p><div style="display: flex; flex-wrap: wrap; gap: 20px"><div style="flex: 1 1 420px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 28px"><p style="margin: 0 0 6px; color: #ff7a1a; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Set building</p><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 0 0 18px">Plan the night</h3><ul style="list-style: none; padding: 0; margin: 0; font-size: 16px"><li style="margin: 0 0 14px"><strong style="color: #e6edf3">Energy graph</strong><br><span style="color: #a3aebe">Draw how the night should rise and fall, or say it in words, and get a set that follows it.</span></li><li style="margin: 0 0 14px"><strong style="color: #e6edf3">Key Wheel</strong><br><span style="color: #a3aebe">See which keys mix together at a glance, in Key Wheel numbers, traditional or Open Key.</span></li><li style="margin: 0 0 14px"><strong style="color: #e6edf3">Your way, every time</strong><br><span style="color: #a3aebe">Pick the gig, the energy and the number of songs. Tick songs on or off, swap any track, and save the set.</span></li></ul></div><div style="flex: 1 1 420px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 28px"><p style="margin: 0 0 6px; color: #ff7a1a; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Library prep</p><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 0 0 18px">Get your music gig-ready</h3><ul style="list-style: none; padding: 0; margin: 0; font-size: 16px"><li style="margin: 0 0 14px"><strong style="color: #e6edf3">Intelicue</strong><br><span style="color: #a3aebe">Adds named cue points at the real mix points, like Mix in, Drop and Outro end, so every song is ready to play.</span></li><li style="margin: 0 0 14px"><strong style="color: #e6edf3">Tag Fixer</strong><br><span style="color: #a3aebe">Repairs messy and missing tags, and only writes to your files when you say so.</span></li><li style="margin: 0 0 14px"><strong style="color: #e6edf3">Double Take</strong><br><span style="color: #a3aebe">Finds songs you have more than once and moves the extras to one list. Nothing is ever deleted.</span></li></ul></div></div><div style="margin-top: 20px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 24px 28px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin: 0 0 8px">Straight into your DJ software</h3><p style="margin: 0 0 10px; color: #a3aebe">One button sends your set, with its cue points, to rekordbox, Serato DJ Pro, VirtualDJ, Traktor Pro, Engine DJ or djay Pro. It lands in an Intuimix folder, named the way you named it, and never overwrites what you already have. You can also send a set to Dropbox, to share it or move it between your own computers, and Intuimix spots Dropbox songs that are online-only before you need them.</p><p style="margin: 0; color: #6f7b8c; font-size: 14px">Fully tested with rekordbox and Serato DJ Pro. VirtualDJ, Traktor Pro, Engine DJ and djay Pro are currently being tested during the beta.</p></div><p style="margin: 20px 0 0; color: #a3aebe; font-size: 16px"><strong style="color: #e6edf3">Improved every day.</strong> Intuimix is in active beta, with new fixes and features going out almost daily. Every update installs itself, and you can see what changed in the <a href="changelog.html" style="color: #ff7a1a">changelog</a>.</p></section>
-<section id="intuimix" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 40px">
-<p style="margin: 0 0 10px; color: #ff7a1a; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Intuimix</p>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; margin: 0 0 16px; max-width: 760px">Built by a working DJ, for the gig in front of you.</h2>
-<p style="margin: 0 0 44px; color: #a3aebe; max-width: 720px">DJ1203 Labs grew out of DJ1203 Productions, a working mobile DJ business. Intuimix is the tool we wanted for weddings, parties and club nights: fast to learn, and serious once you're in.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 320px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px">
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">Draw the energy, get the set</h3>
-<p style="margin: 0; color: #a3aebe; font-size: 16px">Sketch how the night should rise and fall, or say it in words. Intuimix picks tracks from your library to match, with waveforms for every song, and you can swap any one in real time.</p>
-</div>
-<div style="flex: 1 1 320px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px">
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">One button to your DJ app</h3>
-<p style="margin: 0; color: #a3aebe; font-size: 16px">Send a finished set to rekordbox, Serato DJ Pro, VirtualDJ, Traktor Pro, Engine DJ or djay Pro, with its cue points. It shows up in an Intuimix folder, named the way you named it. Your existing cue points and tags are never overwritten unless you say so.</p>
-</div>
-<div style="flex: 1 1 320px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px">
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">Mix in harmony with the Key Wheel</h3>
-<p style="margin: 0; color: #a3aebe; font-size: 16px">Hover a song and its compatible keys light up. Prefer traditional key names? Switch with one setting.</p>
-</div>
-<div style="flex: 1 1 320px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px">
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">Simple, Advanced or Expert</h3>
-<p style="margin: 0; color: #a3aebe; font-size: 16px">Start with the basics and step up when you're ready. Every level keeps the same easy steps.</p>
-</div>
-<div style="flex: 1 1 320px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px">
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">Clean up your library</h3>
-<p style="margin: 0; color: #a3aebe; font-size: 16px">Tag Fixer repairs messy and missing tags, and only writes to your files when you say so. Double Take finds songs you have twice and files that have gone missing.</p>
-</div>
-<div style="flex: 1 1 320px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px">
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">Bring any AI you like</h3>
-<p style="margin: 0; color: #a3aebe; font-size: 16px">Gemini, Claude, ChatGPT or another, your choice. Describe the night in plain words and it suggests the songs.</p>
+<section class="band">
+<div class="wrap stance">
+<h2>Intuimix suggests. You decide.</h2>
+<div>
+<p>Reading the room, choosing the moment and mixing it live is your job, and it's what your clients hire you for. Intuimix takes care of the hours of prep, so you spend your time on the part that makes you a DJ.</p>
+<p>Energy and key are shown for every track, so you can see why one song flows into the next. Swap anything, reorder the set, or start from scratch. Intuimix keeps improving during the beta, and every update installs itself. See the <a href="changelog.html">changelog</a>.</p>
 </div>
 </div>
 </section>
 
-<section id="still-the-dj" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 40px"><p style="margin: 0 0 10px; color: #ff7a1a; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">You're still the DJ</p><h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; margin: 0 0 16px; max-width: 760px">A planning partner, not an autopilot.</h2><p style="margin: 0 0 36px; color: #a3aebe; max-width: 720px">Reading the room, choosing the moment and mixing it live is your job, and it's what your clients hire you for. Intuimix takes care of the hours of prep, even when you have to put together a new set last minute, so you can spend your time on the part that makes you a DJ.</p><div style="display: flex; flex-wrap: wrap; gap: 20px"><div style="flex: 1 1 280px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">You make the calls</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">Intuimix suggests, you decide. Swap any song, reorder the set, or start from scratch. The final set is always yours.</p></div><div style="flex: 1 1 280px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">See why songs fit</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">Energy and key are shown for every track, so you can see why one song flows into the next. The more you use it, the better your ear for it gets.</p></div><div style="flex: 1 1 280px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">Prep at home, play it live</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">Intuimix gets you ready before the gig. When it's time to play, you mix in your own DJ software, your way.</p></div></div></section>
-<section id="screens" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 24px">
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; margin: 0 0 10px">See it in action</h2>
-<p style="margin: 0 0 28px; color: #a3aebe">Real screens from the current beta, with a real DJ library: a 55-track set, about two hours of music.</p>
-<div style="display: flex; flex-direction: column; gap: 28px">
-<figure style="margin: 0; flex: 1 1 100%; min-width: 0"><img src="assets/real-energy.jpg" alt="Energy graph for a 55-track set, rising from about 5 to 8 and following a dashed target line" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #252e3b"><figcaption style="margin-top: 10px; color: #a3aebe; font-size: 15px">The whole night at a glance. Every bar is a song, and the dashed line is the shape you asked for. Drag a bar to swap that song.</figcaption></figure>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<figure style="margin: 0; flex: 1 1 440px; min-width: 0"><img src="assets/real-player.jpg" alt="Preview player with a scrolling waveform, timed lyrics, mix points and hot cues A to E" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #252e3b"><figcaption style="margin-top: 10px; color: #a3aebe; font-size: 15px">Preview any song with a zoomable waveform, timed lyrics, mix points and up to eight hot cues.</figcaption></figure>
-<figure style="margin: 0; flex: 1 1 440px; min-width: 0"><img src="assets/real-tracks.jpg" alt="Track list with cover art and waveforms, and the Key Wheel popup showing which keys mix with 11B" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #252e3b"><figcaption style="margin-top: 10px; color: #a3aebe; font-size: 15px">Every song shows its waveform, BPM, key and energy. Hover a key to see what mixes with it.</figcaption></figure>
-</div>
-<figure style="margin: 0; flex: 1 1 100%; min-width: 0"><img src="assets/real-tools.jpg" alt="The Tools menu: Tag Fixer, Double Take, Intelicue, DJ apps and Convert a library, and Check my setup" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #252e3b"><figcaption style="margin-top: 10px; color: #a3aebe; font-size: 15px">Tools for the rest of your library: fix tags, find doubles, add cue points automatically, and move a library between DJ apps.</figcaption></figure>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; margin: 20px 0 0">Your cue points, in the DJ software you already play</h3>
-<p style="margin: -16px 0 0; color: #a3aebe">Intelicue adds named hot cues at the real mix points. Send the set over, and they show up on your decks in rekordbox and Serato DJ Pro.</p>
-<figure style="margin: 0; flex: 1 1 100%; min-width: 0"><img src="assets/real-rekordbox-pads.jpg" alt="rekordbox deck with eight named Intelicue hot cues: Mix in, Build to drop, Drop, Breakdown, Second drop, Start transition, Mix out, Outro end" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #252e3b"><figcaption style="margin-top: 10px; color: #a3aebe; font-size: 15px">In rekordbox: eight named hot cues, from Mix in to Outro end, placed by Intelicue.</figcaption></figure>
-<figure style="margin: 0; flex: 1 1 100%; min-width: 0"><img src="assets/real-serato-pads.jpg" alt="Serato DJ Pro deck with eight named Intelicue cue points: Mix in, Drop, Start transition, Mix out, Outro end, two energy cues and Breakdown" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #252e3b"><figcaption style="margin-top: 10px; color: #a3aebe; font-size: 15px">In Serato DJ Pro: the same named, coloured cue points on the performance pads.</figcaption></figure>
-<figure style="margin: 0; flex: 1 1 100%; min-width: 0"><img src="assets/real-rekordbox-decks.jpg" alt="Both rekordbox decks loaded from an Intuimix set, each with named Intelicue hot cues" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #252e3b"><figcaption style="margin-top: 10px; color: #a3aebe; font-size: 15px">Both decks in rekordbox, loaded from a playlist Intuimix sent over, with the cue points ready to play.</figcaption></figure>
-<figure style="margin: 0; flex: 1 1 100%; min-width: 0"><img src="assets/real-serato-decks.jpg" alt="Both Serato DJ Pro decks with named Intelicue cue points: Mix in, Build to drop, Drop, Start transition, Mix out, Outro end, Breakdown" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #252e3b"><figcaption style="margin-top: 10px; color: #a3aebe; font-size: 15px">The same cue points in Serato DJ Pro, named and coloured on both decks.</figcaption></figure>
-<p style="margin: -10px 0 0; color: #6f7b8c; font-size: 13px">Screenshots from rekordbox and Serato DJ Pro with a real DJ library. rekordbox and Serato are trademarks of their owners; Intuimix isn't affiliated with or endorsed by them.</p>
+<section class="band" id="pricing">
+<div class="wrap">
+<h2>Pricing</h2>
+<p class="lede">Windows and Mac. Cancel any time.</p>
+<dl class="prices">
+<div><dt>Monthly</dt><dd>$10 <small>a month</small></dd></div>
+<div><dt>Yearly</dt><dd>$90 <small>a year</small></dd><p class="sub">Save $30 over monthly.</p></div>
+<div class="beta"><dt>Beta testers</dt><dd>$50 <small>first year</small></dd><p class="sub">For DJs who help us test and review before the beta ends on February 28, 2027.</p></div>
+</dl>
 </div>
 </section>
+</main>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px">
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; margin: 0 0 28px">Your first set in three steps</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 300px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: #4da3ff; line-height: 1">1</div><h3 style="font-size: 19px; margin: 10px 0 6px">Add your music</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">Point Intuimix at your music folders. It reads and analyzes what's there.</p></div>
-<div style="flex: 1 1 300px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: #4da3ff; line-height: 1">2</div><h3 style="font-size: 19px; margin: 10px 0 6px">Build a set for a real gig</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">Pick the event, set the length, and shape the energy. Name it whatever you like.</p></div>
-<div style="flex: 1 1 300px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: #4da3ff; line-height: 1">3</div><h3 style="font-size: 19px; margin: 10px 0 6px">Send it to your DJ app</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">Press Send, and the button turns green when it lands. Intuimix tells you where to find it.</p></div>
+<section class="call" id="beta">
+<div class="wrap">
+<div>
+<h2>Try it at your next gig.</h2>
+<p>We're opening the beta to a small group of working DJs. Download it, play a gig with it and tell us what works. Questions first? Email us with your name, the DJ app you use and the kind of gigs you play.</p>
+<p class="note">Windows 10 or newer, or macOS on Apple chip or Intel.</p>
 </div>
-</section>
-
-<section id="pricing" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px">
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; margin: 0 0 12px">Simple pricing</h2>
-<p style="margin: 0 0 36px; color: #a3aebe">Windows and Mac. Cancel any time.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 300px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 30px">
-<h3 style="font-size: 18px; margin: 0 0 6px; color: #c9d2de">Monthly</h3>
-<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700">$10<span style="font-size: 18px; color: #a3aebe; font-weight: 500"> / month</span></p>
-</div>
-<div style="flex: 1 1 300px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 30px">
-<h3 style="font-size: 18px; margin: 0 0 6px; color: #c9d2de">Yearly</h3>
-<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700">$90<span style="font-size: 18px; color: #a3aebe; font-weight: 500"> / year</span></p>
-<p style="margin: 6px 0 0; color: #62d394; font-size: 15px">Save $30 over monthly</p>
-</div>
-<div style="flex: 1 1 300px; background: #1d1610; border: 1px solid #ff7a1a; border-radius: 14px; padding: 30px">
-<h3 style="font-size: 18px; margin: 0 0 6px; color: #ff7a1a">Beta testers</h3>
-<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700">$50<span style="font-size: 18px; color: #a3aebe; font-weight: 500"> first year</span></p>
-<p style="margin: 6px 0 0; color: #c9d2de; font-size: 15px">Help us test and review before the beta ends on February 28, 2027.</p>
+<div class="btns">
+<a class="btn btn-go" href="beta.html">Download the beta</a>
+<a class="btn btn-alt" href="mailto:hello@dj1203labs.com?subject=Intuimix%20beta%20request">Email hello@dj1203labs.com</a>
 </div>
 </div>
 </section>
 
-<section id="beta" style="background: #12171f; border-top: 1px solid #252e3b; border-bottom: 1px solid #252e3b">
-<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 420px; min-width: 0">
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 38px; margin: 0 0 12px">Join the beta</h2>
-<p style="margin: 0 0 24px; color: #a3aebe">We're opening the beta to a small group of working DJs. Download it, try it at your next gig and tell us what works.</p>
-<p style="margin: 0; color: #a3aebe; font-size: 15px">Windows 10 or newer, or macOS on Apple chip or Intel.</p>
-</div>
-<div style="flex: 1 1 420px; min-width: 0; background: #0e1218; border: 1px solid #363c4b; border-radius: 14px; padding: 28px">
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin: 0 0 10px">Get the beta</h3>
-<p style="margin: 0 0 20px; color: #a3aebe; font-size: 16px">Download the newest build for Windows or Mac. Questions first? Email us with your name, the DJ app you use and the kind of gigs you play.</p>
-<a href="beta.html" style="display: inline-block; background: #ff7a1a; color: #1a0e05; font-weight: 600; text-decoration: none; padding: 15px 26px; border-radius: 10px; margin: 0 10px 10px 0">Download the beta</a><a href="mailto:hello@dj1203labs.com?subject=Intuimix%20beta%20request" style="display: inline-block; border: 1px solid #363c4b; color: #e6edf3; font-weight: 600; text-decoration: none; padding: 14px 24px; border-radius: 10px">Email us</a>
-</div>
-</section>
-
-<section id="flare-packs" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 48px">
-<p style="margin: 0 0 10px; color: #ff7a1a; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">New from DJ1203 Labs &middot; Flare Packs</p>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; margin: 0 0 16px; max-width: 820px">Flare Pack Vol. 1: EDM / House</h2>
-<p style="margin: 0 0 36px; color: #a3aebe; max-width: 760px">128 custom autoloops for SoundSwitch that fill every bank. Each one is built around a part of the song, so the lights groove with the groove, climb with the build and hit hard on the drop.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
-<div style="flex: 2 1 520px; display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 240px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">Play the phrase</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">Groove, Build, Drop and Breakdown loops (an A and B of each) sit on the 8 pads of every bank. Tap the one that matches the music.</p></div>
-<div style="flex: 1 1 240px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">12 styles, 4 banks</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">EDM, Dubstep, Bass, House, Tech House, Bass House, Deep, Melodic Techno, Progressive, Peak Time, Techno and Hard Techno, plus full build-and-drop loops for hands-off nights.</p></div>
-<div style="flex: 1 1 240px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">Works with your rig</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">Intensity, colour, strobe, scans and position cues go to whatever fixtures are in your venue, including profiles you made yourself.</p></div>
-<div style="flex: 1 1 240px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">Smart installer</h3><p style="margin: 0; color: #a3aebe; font-size: 16px">Puts every loop in its slot, names the banks, matches your position cues by name and backs up your old loops first.</p></div>
-</div>
-<div style="flex: 1 1 300px; background: #1d1610; border: 1px solid #ff7a1a; border-radius: 14px; padding: 30px; display: flex; flex-direction: column">
-<h3 style="font-size: 18px; margin: 0 0 6px; color: #ff7a1a">Flare Pack Vol. 1</h3>
-<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700">$40<span style="font-size: 18px; color: #a3aebe; font-weight: 500"> one time</span></p>
-<p style="margin: 10px 0 22px; color: #c9d2de; font-size: 15px">128 autoloops, the installer and a step-by-step guide. Download, yours to keep.</p>
-<a href="mailto:hello@dj1203labs.com?subject=Flare%20Pack%20Vol.%201%20order" style="display: inline-block; text-align: center; background: #ff7a1a; color: #1a0e05; font-weight: 600; text-decoration: none; padding: 15px 26px; border-radius: 10px">Order by email</a>
-<p style="margin: 18px 0 0; color: #a3aebe; font-size: 14px">For SoundSwitch 2.9 or newer, Windows or Mac, with or without a Control One. SoundSwitch is a trademark of its owner; Flare Packs are made by DJ1203 Labs and are not affiliated with or endorsed by it.</p>
-</div>
-</div>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; margin: 56px 0 8px">See it in SoundSwitch</h3>
-<p style="margin: 0 0 24px; color: #a3aebe; max-width: 760px">Real screenshots from SoundSwitch with Flare Pack Vol. 1 installed.</p>
-<div style="display: grid; gap: 20px">
-<figure style="margin: 0; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; overflow: hidden"><img src="assets/flare/flare-edit-build-drop.jpg" alt="Flare Pack build-and-drop autoloop open in SoundSwitch Edit Mode" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="padding: 14px 18px; color: #a3aebe; font-size: 15px">Edit Mode: a full build-and-drop loop. Intensity climbs and speeds up through the build, cuts to black for the gap, then the drop hits with colour changes on every bar.</figcaption></figure>
-<figure style="margin: 0; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; overflow: hidden"><img src="assets/flare/flare-edit-drop.jpg" alt="Flare Pack drop autoloop open in SoundSwitch Edit Mode" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="padding: 14px 18px; color: #a3aebe; font-size: 15px">Edit Mode: EDM Drop A. Hard hits on every beat with alternating colours, ready for the drop.</figcaption></figure>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px"><figure style="margin: 0; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; overflow: hidden"><img src="assets/flare/flare-bank1.jpg" alt="Bank 1 EDM Dubstep Bass autoloops in SoundSwitch" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="padding: 14px 18px; color: #a3aebe; font-size: 15px">Bank 1: EDM, Dubstep, Bass and Build and Drop loops.</figcaption></figure><figure style="margin: 0; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; overflow: hidden"><img src="assets/flare/flare-bank2.jpg" alt="Bank 2 House Grooves autoloops in SoundSwitch" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="padding: 14px 18px; color: #a3aebe; font-size: 15px">Bank 2: House, Tech House, Bass House and House Groove loops.</figcaption></figure></div>
-</div>
-</section>
-
-<section id="labs" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 8px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 0 1 420px; min-width: 0; position: relative">
-<video id="labs-logo" src="assets/dj1203labs-logo.mp4" poster="assets/dj1203labs-logo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="DJ1203 Labs animated logo" style="width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid #252e3b; background: #0e1218"></video>
-<button id="labs-sound" type="button" aria-pressed="false" style="position: absolute; right: 14px; bottom: 14px; background: rgba(14,18,24,.82); color: #e6edf3; border: 1px solid #363c4b; border-radius: 999px; padding: 9px 16px; font: 600 14px system-ui, sans-serif; cursor: pointer">&#128264; Sound on</button>
-</div>
-<div style="flex: 1 1 420px; min-width: 0">
-<p style="margin: 0 0 10px; color: #ff7a1a; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">DJ1203 Labs</p>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; margin: 0 0 16px">Made by a working DJ, for working DJs.</h2>
-<p style="margin: 0 0 16px; color: #a3aebe; max-width: 560px">DJ1203 Labs is the software side of DJ1203 Productions. Every tool starts with a problem from real gigs: the late booking, the messy library, the light show that needs to hit just right.</p>
-<p style="margin: 0; color: #a3aebe; max-width: 560px">Intuimix is the first. Flare Packs for SoundSwitch are out now, and more is on the way.</p>
-</div>
-</section>
-<script id="labs-sound-js">
-(function(){var v=document.getElementById('labs-logo'),b=document.getElementById('labs-sound');if(!v||!b)return;
-b.addEventListener('click',function(){var on=v.muted;v.muted=!on;if(on){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}
-b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=on?'&#128266; Sound off':'&#128264; Sound on'});})();
-</script>
-<section id="next" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 48px">
-<p style="margin: 0 0 10px; color: #ff7a1a; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Coming from DJ1203 Labs</p>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 38px; margin: 0 0 28px">What's next</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 320px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px">
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">Keybyte</h3>
-<p style="margin: 0; color: #a3aebe; font-size: 16px">Music theory in short, focused steps, for DJs, producers and anyone learning.</p>
-</div>
-<div style="flex: 1 1 320px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px">
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">More Flare Packs</h3>
-<p style="margin: 0; color: #a3aebe; font-size: 16px">More autoloop packs for SoundSwitch on the way. <a href="#flare-packs" style="color: #ff7a1a">Vol. 1 is out now.</a></p>
-</div>
-<div style="flex: 1 1 320px; background: #12171f; border: 1px solid #252e3b; border-radius: 14px; padding: 26px">
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0 0 8px">Rigview</h3>
-<p style="margin: 0; color: #a3aebe; font-size: 16px">A lighting visualizer: see your SoundSwitch show on screen before the gig, with fixtures from every major lighting brand.</p>
-</div>
-</div>
-</section>
-
-<footer id="support" style="border-top: 1px solid #252e3b; margin-top: 48px">
-<div style="max-width: 1200px; margin: 0 auto; padding: 44px 24px; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; font-size: 15px; color: #a3aebe">
-<div style="flex: 1 1 300px">
-<p style="margin: 0 0 6px; color: #e6edf3; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">DJ1203 <span style="color: #ff7a1a; font-weight: 500">Labs</span></p>
-<p style="margin: 0">Software for DJs. DJ1203 Labs is a DBA of DJ1203 Productions LLC, Indiana.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: flex-start">
-<a href="support.html" style="color: #c9d2de">Help and support</a>
-<a href="changelog.html" style="color: #c9d2de">What’s new</a>
-<a href="terms.html" style="color: #c9d2de">Terms of use</a>
-<a href="legal.html" style="color: #c9d2de">License agreement</a>
-<a href="privacy.html" style="color: #c9d2de">Privacy</a>
-<a href="mailto:hello@dj1203labs.com" style="color: #c9d2de">Contact: hello@dj1203labs.com</a>
-</div>
-<p style="margin: 0; flex-basis: 100%">© 2026 DJ1203 Productions LLC. Serato DJ Pro, rekordbox, Traktor Pro, VirtualDJ, Engine DJ, djay Pro and SoundSwitch are trademarks of their respective owners. DJ1203 Labs is not affiliated with them.</p>
+<footer class="foot">
+<div class="wrap">
+<nav aria-label="Footer">
+<a href="labs.html">About DJ1203 Labs</a><a href="flare-packs.html">Flare Packs</a><a href="labs.html#next">What's next</a><a href="changelog.html">What's new</a><a href="support.html">Help and support</a><a href="terms.html">Terms of use</a><a href="legal.html">License agreement</a><a href="privacy.html">Privacy</a><button type="button" data-consent>Analytics choice</button>
+</nav>
+<p>DJ1203 Labs is a DBA of DJ1203 Productions LLC, Indiana. Contact: <a href="mailto:hello@dj1203labs.com">hello@dj1203labs.com</a></p>
+<p class="legal">© 2026 DJ1203 Productions LLC. Serato DJ Pro, rekordbox, Traktor Pro, VirtualDJ, Engine DJ, djay Pro and SoundSwitch are trademarks of their respective owners. DJ1203 Labs is not affiliated with them.</p>
 </div>
 </footer>
-</div>
-<script id="site-menu-js">
-document.addEventListener('click',function(e){document.querySelectorAll('details.sm-dd[open],details.sm-burger[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')});
-var a=e.target.closest&&e.target.closest('.sm-pop a');if(a){var d=a.closest('details');if(d)d.removeAttribute('open')}});
-var st=document.querySelector('.sec-tools button');if(st){st.addEventListener('click',function(){var all=document.querySelectorAll('details.sec'),open=Array.prototype.some.call(all,function(d){return!d.open});all.forEach(function(d){d.open=open});st.textContent=open?'Close all':'Open all'})}
-if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true}
-</script>
-<style>
-img.zoomable{cursor:zoom-in;transition:opacity .15s}img.zoomable:hover{opacity:.9}
-#lb{position:fixed;inset:0;z-index:1000;background:#06090d;font-family:Inter,system-ui,sans-serif;display:none;flex-direction:column}
-#lb.open{display:flex}
-#lb-stage{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:56px 16px 8px;-webkit-overflow-scrolling:touch}
-#lb-stage.zoomed{display:block;padding:56px 0 8px}
-#lb-img{max-width:100%;max-height:100%;border-radius:10px;cursor:zoom-in;display:block;margin:auto}
-#lb-stage.zoomed #lb-img{max-width:none;max-height:none;cursor:zoom-out;border-radius:0}
-#lb-cap{color:#cfd6e0;font-size:15px;text-align:center;padding:10px 20px 18px;max-width:900px;margin:0 auto}
-.lb-btn{position:absolute;background:#161c25;border:1px solid #2a3240;color:#fff;border-radius:999px;width:44px;height:44px;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
-.lb-btn:hover{border-color:#ff7a1a}
-#lb-close{top:10px;right:12px}#lb-prev{left:12px;top:50%}#lb-next{right:12px;top:50%}
-#lb-hint{position:absolute;top:20px;left:16px;color:#a3aebe;font-size:13px}
-@media(max-width:640px){#lb-prev,#lb-next{top:auto;bottom:14px}#lb-hint{display:none}#lb-cap{padding:10px 64px 22px;font-size:14px}}
-</style>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
-<span id="lb-hint">Click the image to zoom in</span>
-<button class="lb-btn" id="lb-close" aria-label="Close">&times;</button>
-<button class="lb-btn" id="lb-prev" aria-label="Previous screenshot">&#8249;</button>
-<button class="lb-btn" id="lb-next" aria-label="Next screenshot">&#8250;</button>
-<div id="lb-stage"><img id="lb-img" alt=""></div>
-<div id="lb-cap"></div>
-</div>
-<script>
-(function(){
-var imgs=[].slice.call(document.querySelectorAll('img[src*="assets/real-"]'));if(!imgs.length)return;
-var lb=document.getElementById('lb'),st=document.getElementById('lb-stage'),im=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),i=0,last=null;
-function show(n){i=(n+imgs.length)%imgs.length;var s=imgs[i];st.classList.remove('zoomed');im.style.width='';im.src=s.src;im.alt=s.alt;var fc=s.closest('figure')&&s.closest('figure').querySelector('figcaption');cap.textContent=fc?fc.textContent:s.alt;}
-function open(n){last=document.activeElement;show(n);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lb-close').focus();}
-function close(){lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus();}
-imgs.forEach(function(el,n){el.classList.add('zoomable');el.tabIndex=0;el.setAttribute('role','button');el.title='Click to view larger';
-el.addEventListener('click',function(){open(n)});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n)}});});
-im.addEventListener('click',function(e){
- if(st.classList.contains('zoomed')){st.classList.remove('zoomed');im.style.width='';return;}
- var r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
- var w=Math.max(im.naturalWidth*1.5,r.width*2.2);st.classList.add('zoomed');im.style.width=w+'px';
- st.scrollLeft=fx*w-st.clientWidth/2;st.scrollTop=fy*im.offsetHeight-st.clientHeight/2+56;});
-document.getElementById('lb-close').onclick=close;
-document.getElementById('lb-prev').onclick=function(){show(i-1)};
-document.getElementById('lb-next').onclick=function(){show(i+1)};
-lb.addEventListener('click',function(e){if(e.target===lb||e.target===st)close();});
-document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='ArrowRight')show(i+1);});
-var tx=null;st.addEventListener('touchstart',function(e){tx=(e.touches.length===1&&!st.classList.contains('zoomed'))?e.touches[0].clientX:null},{passive:true});
-st.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null;});
-})();
-</script>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>
