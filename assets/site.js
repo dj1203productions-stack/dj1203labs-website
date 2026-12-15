@@ -42,7 +42,12 @@
   };
   const choice = read();
   if (choice === 'yes') loadAnalytics();
-  else if (choice !== 'no') askConsent();
+  else if (choice !== 'no') {
+    const later = () => { removeEventListener('scroll', onScroll); clearTimeout(timer); askConsent(); };
+    const onScroll = () => { if (scrollY > 400) later(); };
+    const timer = setTimeout(later, 8000);
+    addEventListener('scroll', onScroll, { passive: true });
+  }
   document.querySelectorAll('[data-consent]').forEach(b => b.addEventListener('click', askConsent));
 
   // "Open all" on the legal pages.
@@ -120,7 +125,7 @@
       }
       return 'rgb(229,48,47)';
     };
-    const pts = [{ x: 0, y: .22 }, { x: .2, y: .42 }, { x: .38, y: .34 }, { x: .6, y: .78 }, { x: .82, y: .93 }, { x: 1, y: .6 }];
+    const pts = [{ x: 0, y: .2 }, { x: .12, y: .34 }, { x: .25, y: .45 }, { x: .37, y: .36 }, { x: .5, y: .52 }, { x: .62, y: .76 }, { x: .74, y: .86 }, { x: .87, y: .95 }, { x: 1, y: .62 }];
     const jit = Array.from({ length: SONGS }, (_, j) => Math.sin(j * 12.9898 + 4.1) * 43758.5453 % 1);
     const curve = x => {
       let k = 0;
@@ -140,7 +145,7 @@
     const bars = Array.from({ length: SONGS }, () => gBars.appendChild(el('rect', { rx: 2 })));
     const handles = pts.map((p, n) => {
       const g = el('g', { class: 'pt', tabindex: 0, role: 'slider', 'aria-label': 'Energy point ' + (n + 1), 'aria-valuemin': 1, 'aria-valuemax': 10 });
-      g.append(el('circle', { r: 22, fill: 'transparent' }), el('circle', { class: 'ring', r: 11, fill: '#0e1218', stroke: '#ff7a1a', 'stroke-width': 3 }), el('circle', { r: 5, fill: '#ff7a1a' }));
+      g.append(el('circle', { r: 22, fill: 'transparent' }), el('path', { class: 'arr', d: 'M-5 -17 L0 -23 L5 -17 M-5 17 L0 23 L5 17', fill: 'none', stroke: '#ff9a4d', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), el('circle', { class: 'ring', r: 10, fill: '#0e1218', stroke: '#ff7a1a', 'stroke-width': 3 }), el('circle', { r: 4.5, fill: '#ff7a1a' }));
       gPts.appendChild(g);
       return g;
     });
@@ -209,5 +214,36 @@
     });
     const energyObserver = new ResizeObserver(layout);
     energyObserver.observe(svg);
+
+    // Show how it works once: one point rises and falls, and the set follows it.
+    const tip = document.getElementById('energy-tip');
+    let touched = false, played = false;
+    const stopDemo = () => { touched = true; svg.classList.add('touched'); if (tip) tip.hidden = true; };
+    svg.addEventListener('pointerdown', stopDemo);
+    svg.addEventListener('keydown', stopDemo);
+    const placeTip = n => {
+      if (!tip) return;
+      tip.style.left = (X(pts[n].x) / W * 100) + '%';
+      tip.style.top = (Y(pts[n].y) - 46) + 'px';
+    };
+    const demo = () => {
+      if (played || touched) return;
+      played = true;
+      const n = 5, base = pts[n].y, t0 = performance.now(), len = 2600;
+      if (tip) { tip.hidden = false; placeTip(n); }
+      const step = now => {
+        if (touched) return;
+        const t = Math.min(1, (now - t0) / len);
+        pts[n].y = base + Math.sin(t * Math.PI * 2) * .2;
+        draw(); placeTip(n); say(n);
+        if (t < 1) requestAnimationFrame(step);
+        else { pts[n].y = base; draw(); placeTip(n); }
+      };
+      requestAnimationFrame(step);
+    };
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const seen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seen.disconnect(); setTimeout(demo, 700); } }, { threshold: .6 });
+      seen.observe(svg);
+    } else if (tip) { tip.hidden = false; setTimeout(() => placeTip(5), 50); }
   }
 }
