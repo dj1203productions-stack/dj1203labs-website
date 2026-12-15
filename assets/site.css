@@ -69,8 +69,6 @@ p{margin:0}
 .demo figcaption{margin-top:12px;color:var(--mute);font-size:15px;max-width:70ch}
 @media (max-width:600px){#energy{height:220px}.hero{padding-top:40px}}
 .works{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:48px}
-.works .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;padding-top:18px;padding-bottom:18px;color:var(--mute);font-size:15px}
-.works strong{color:var(--text);font-weight:600}
 
 /* sections */
 .band{padding:104px 0 0}
@@ -190,7 +188,6 @@ h1,h2{text-wrap:balance}
 #pricing .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 56px;align-items:start}
 #pricing .prices{margin-top:0;max-width:none;grid-column:2;grid-row:1/span 2}
 @media (max-width:900px){#pricing .wrap{grid-template-columns:1fr}#pricing .prices{grid-column:auto;grid-row:auto;margin-top:32px}}
-.works .soon{color:var(--faint)}
 .soon-tag{display:inline-block;margin:18px 0 0;padding:4px 12px;border:1px solid var(--spark);border-radius:20px;color:var(--spark);font-size:14px;font-weight:600}
 .buy .soon-tag{margin:0 0 14px}
 .buy h3{margin-bottom:10px}
@@ -242,3 +239,19 @@ details.sec>div{padding:0 0 20px}
 #energy.touched .arr{opacity:.35}
 #energy .pt:hover .arr,#energy .pt:focus-visible .arr{opacity:1}
 @media (min-width:601px){.hero{padding-top:44px}.hero .product{margin-bottom:20px}.demo{margin-top:36px}}
+
+/* DJ app strip */
+.works .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding-top:22px;padding-bottom:22px}
+.works-label{font-weight:600;font-size:15px;color:var(--text);max-width:9em;line-height:1.3}
+.apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.apps li{padding:2px 16px;border-left:1px solid var(--line);display:grid;gap:3px}
+.apps b{font-stretch:112%;font-weight:650;font-size:17px;line-height:1.2;white-space:nowrap}
+.apps span{font-size:13px;display:flex;align-items:center;gap:6px}
+.apps .on b{color:var(--text)}
+.apps .on span{color:var(--spark)}
+.apps .on span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--spark)}
+.apps .soon b{color:var(--mute)}
+.apps .soon span{color:var(--faint)}
+.apps .soon span::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid var(--faint)}
+@media (max-width:1000px){.works .wrap{grid-template-columns:1fr;gap:14px}.works-label{max-width:none}.apps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.apps li:nth-child(3n+1){border-left:0;padding-left:0}}
+@media (max-width:520px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}.apps li:nth-child(3n+1){border-left:1px solid var(--line);padding-left:16px}.apps li:nth-child(2n+1){border-left:0;padding-left:0}}
