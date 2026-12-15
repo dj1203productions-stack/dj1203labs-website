@@ -41,7 +41,7 @@ p{margin:0}
 /* header */
 .top{position:sticky;top:0;z-index:40;background:rgba(14,18,24,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.brand{display:flex;align-items:center}
+.brand{display:flex;align-items:baseline;gap:.3em}
 .brand img{width:150px}
 .nav{display:flex;align-items:center;gap:26px;font-size:15px}
 .nav a{color:#c9d2de;text-decoration:none}
@@ -194,3 +194,8 @@ h1,h2{text-wrap:balance}
 .soon-tag{display:inline-block;margin:18px 0 0;padding:4px 12px;border:1px solid var(--spark);border-radius:20px;color:var(--spark);font-size:14px;font-weight:600}
 .buy .soon-tag{margin:0 0 14px}
 .buy h3{margin-bottom:10px}
+.brand{font-stretch:125%;font-weight:800;font-size:21px;color:var(--text);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand:hover{color:#fff}
+.brand span{color:var(--spark);font-weight:600}
+.hero .product{width:280px;margin:0 0 26px}
+@media (max-width:600px){.brand{font-size:18px}.hero .product{width:210px;margin-bottom:18px}}
