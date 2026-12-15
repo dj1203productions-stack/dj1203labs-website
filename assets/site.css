@@ -191,3 +191,6 @@ h1,h2{text-wrap:balance}
 #pricing .prices{margin-top:0;max-width:none;grid-column:2;grid-row:1/span 2}
 @media (max-width:900px){#pricing .wrap{grid-template-columns:1fr}#pricing .prices{grid-column:auto;grid-row:auto;margin-top:32px}}
 .works .soon{color:var(--faint)}
+.soon-tag{display:inline-block;margin:18px 0 0;padding:4px 12px;border:1px solid var(--spark);border-radius:20px;color:var(--spark);font-size:14px;font-weight:600}
+.buy .soon-tag{margin:0 0 14px}
+.buy h3{margin-bottom:10px}
