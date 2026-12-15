@@ -1,13 +1,46 @@
 (function(){
-  var FALLBACK=[{"version": "0.60.1", "date": "2026-11-29", "title": "What's new, right in the app", "items": ["After each update, Intuimix shows what changed, like this. Find it anytime in Settings, under Getting started.", "The update note now lists the highlights before you update.", "The full list of changes is also on dj1203labs.com/changelog.html.", "On wide screens, the Song details and Timeline panel now closes with its ✕, giving your set the room. The Timeline button above your set brings it back."]}, {"version": "0.60.0", "date": "2026-11-29", "title": "Song parts: intro, build, drop, breakdown, outro", "items": ["Every analyzed song now shows its parts as colored bands on the waveforms: Intro, Build, Drop, Breakdown and Outro, or Verse and Chorus for songs without drops. No new analysis needed.", "Click a part in the song preview to jump straight to it (Advanced and Expert).", "In Expert, rename, split, join or drag a part's edges. They snap to bars, with Lock and Undo.", "Intelicue now puts its Drop, Breakdown and Second drop cues at the real parts of the song."]}, {"version": "0.59.0", "date": "2026-11-29", "title": "Beatgrid editing", "items": ["Set grid on downbeat: play to the first kick of bar 1 and press the button (or B). The whole grid lines up on that kick.", "Type the exact BPM, or tap it in with the Tap button or the T key.", "Nudge the grid by 1 or 10 milliseconds, or drag it on the close-up waveform (Expert).", "Lock a grid so a sync from your DJ apps never replaces it, and undo any grid change.", "Advanced now shows the main beatgrid tools too."]}, {"version": "0.58.2", "date": "2026-11-29", "title": "Buttons that are easier to spot", "items": ["The main next step on each page is solid orange.", "Other buttons have a blue outline, so they never look switched off.", "Buttons you can't use yet are faded, with a dashed edge."]}, {"version": "0.58.1", "date": "2026-11-29", "title": "No more closing during analysis", "items": ["Fixed Intuimix closing while analyzing a big library.", "Very long files, like recorded DJ mixes over 30 minutes, are skipped and keep the BPM and key from their tags.", "If a song ever makes the app close, it is skipped next time and named in the problem report.", "Analysis progress is saved more often."]}, {"version": "0.58.0", "date": "2026-11-28", "title": "Faster with big libraries", "items": ["Pause and Stop while adding music, with time left and a running file count.", "Reopening a folder skips songs that haven't changed, so start-up no longer rereads your whole library.", "One folder can now hold up to 1,000,000 songs.", "Hide the demo songs. They also go away as soon as your own music starts loading."]}, {"version": "0.57.1", "date": "2026-11-27", "title": "Beta key fix", "items": ["The beta key box opens again."]}, {"version": "0.57.0", "date": "2026-11-27", "title": "The public beta", "items": ["Beta keys: one key per tester, for up to 2 computers.", "Automatic updates: Intuimix tells you when a new version is ready, and nothing downloads until you say so.", "Signed installers for Windows and Mac, downloadable from dj1203labs.com/beta.html."]}];
+  /* The website shows only the big updates, written for DJs. Every small fix is still listed inside Intuimix after each update. */
+  var HIGHLIGHTS=[
+    {"version":"0.64.89 and 0.64.90","date":"2026-12-15","title":"Crash reports and early beta updates","items":[
+      "If Intuimix ever stops unexpectedly, it offers to send a short crash report next time it opens. It opens in your email app so you see it first, with no songs, names or files.",
+      "Turn on Get beta updates in Settings to get new versions a few days early. Leave it off and you only get versions that have held up for a few days."]},
+    {"version":"0.64.73 to 0.64.79","date":"2026-12-15","title":"VirtualDJ support","items":[
+      "Send to VirtualDJ: sets land in an Intuimix folder in My Lists (VirtualDJ 2024 and newer), with your cue points and beatgrids. Tested on Mac; Windows is next.",
+      "Works with very big VirtualDJ libraries, including ones over 200,000 songs.",
+      "Clean up my VirtualDJ lists takes out songs listed twice and finds missing songs on your computer or drives. Every list is backed up first, and Undo puts it back."]},
+    {"version":"0.64.59 to 0.64.62","date":"2026-12-12","title":"Library backup and Send feedback","items":[
+      "Library backup saves a copy of Intuimix's library, saved sets and settings about once a day (never your music), and Put it back restores it.",
+      "Send feedback in Settings: rate it, tell us what happened, and paste in screenshots. It opens in your email app, addressed to DJ1203 Labs.",
+      "Big jobs slow down a little instead of running out of memory on very large libraries."]},
+    {"version":"0.64.42 to 0.64.58","date":"2026-12-12","title":"Serato DJ Pro support","items":[
+      "Send to Serato DJ Pro: sets arrive as crates, with named cue points and beatgrids written into your songs, where Serato keeps them.",
+      "Works with MP3, M4A, FLAC, WAV and AIFF. The music itself is never touched, and Intuimix never writes into Serato's own database.",
+      "Big Serato libraries sync fast, and the second sync is much faster."]},
+    {"version":"0.64.15 to 0.64.17","date":"2026-12-07","title":"Send to rekordbox","items":[
+      "Send to rekordbox sends just the songs in your sets, with their cue points and beatgrids.",
+      "You choose whose cue points rekordbox uses: keep the ones it already has, or use Intuimix's."]},
+    {"version":"0.64.5","date":"2026-12-05","title":"Live energy graph","items":[
+      "Drag the energy graph and your set follows it live.",
+      "Analyze the songs in your set right from the Your set page, with one button."]},
+    {"version":"0.62.3","date":"2026-12-01","title":"Updates install by themselves","items":[
+      "Updates install when you open Intuimix, before you start working, so every copy stays current. It never interrupts you mid-session."]},
+    {"version":"0.62.0","date":"2026-11-30","title":"Magnets, New Music Inbox and Level Match","items":[
+      "Magnets: lists that fill themselves from your music by your rules, like House, 120 to 126 BPM, energy 7 and up.",
+      "New Music Inbox finds, adds and analyzes new songs from your downloads folder.",
+      "Level Match measures each song's loudness and evens out your whole set."]},
+    {"version":"0.61.0","date":"2026-11-30","title":"Built around your own music","items":[
+      "Intuimix now works only with your own music files, and puts its effort into building sets and keeping your library clean.",
+      "The Streaming page became Charts: open a playlist file or paste a song list to see which songs you own, then build a set from it."]},
+    {"version":"0.60.0","date":"2026-11-29","title":"Song parts","items":[
+      "Every analyzed song shows its intro, build, drop, breakdown and outro as colored bands on the waveform. Click one to jump to it.",
+      "Intelicue puts its Drop and Breakdown cues at the real parts of the song."]},
+    {"version":"0.59.0","date":"2026-11-29","title":"Beatgrid editing","items":[
+      "Set the grid on the downbeat, type or tap the BPM, nudge or drag the grid, and lock it so a sync never replaces it."]},
+    {"version":"0.57.0","date":"2026-11-27","title":"The public beta","items":[
+      "Free beta keys for up to two computers, signed installers for Windows and Mac, and automatic updates."]}
+  ];
   var box=document.getElementById('cl');
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function day(d){ try{ return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); }catch(e){ return d; } }
-  function draw(list){
-    box.innerHTML=list.map(function(e,i){ return '<section class="cl-v" id="v'+esc(e.version)+'"><h2>'+esc(e.title)+(i===0?'<span class="cl-new">Latest</span>':'')+'</h2><p class="cl-meta">Version '+esc(e.version)+', '+esc(day(e.date))+'</p><ul>'+e.items.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>'; }).join('');
-  }
-  draw(FALLBACK);
-  fetch('https://raw.githubusercontent.com/dj1203productions-stack/intuimix-releases/HEAD/changelog.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
-    if(d&&Array.isArray(d.entries)&&d.entries.length&&d.entries.every(function(e){ return e&&e.version&&e.title&&Array.isArray(e.items); })) draw(d.entries);
-  }).catch(function(){});
+  box.innerHTML=HIGHLIGHTS.map(function(e,i){ return '<section class="cl-v"><h2>'+esc(e.title)+(i===0?'<span class="cl-new">Latest</span>':'')+'</h2><p class="cl-meta">'+esc(day(e.date))+' &middot; Version '+esc(e.version)+'</p><ul>'+e.items.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>'; }).join('');
 })();
