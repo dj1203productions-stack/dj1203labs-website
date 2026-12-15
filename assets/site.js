@@ -87,7 +87,7 @@
     const show = n => {
       i = (n + imgs.length) % imgs.length;
       const s = imgs[i], fc = s.closest('figure') && s.closest('figure').querySelector('figcaption');
-      im.src = s.src; im.alt = s.alt; cap.textContent = fc ? fc.textContent : s.alt;
+      im.src = s.dataset.full || s.src; im.alt = s.alt; cap.textContent = fc ? fc.textContent : s.alt;
     };
     const open = n => { last = document.activeElement; show(n); lb.classList.add('open'); document.body.style.overflow = 'hidden'; lb.querySelector('#lb-close').focus(); };
     const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; if (last) last.focus(); };
