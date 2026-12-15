@@ -45,6 +45,15 @@
   else if (choice !== 'no') askConsent();
   document.querySelectorAll('[data-consent]').forEach(b => b.addEventListener('click', askConsent));
 
+  // "Open all" on the legal pages.
+  const all = document.querySelector('.sec-tools button');
+  if (all) all.addEventListener('click', () => {
+    const secs = document.querySelectorAll('details.sec'), open = [...secs].some(d => !d.open);
+    secs.forEach(d => { d.open = open; });
+    all.textContent = open ? 'Close all' : 'Open all';
+  });
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') t.open = true; }
+
   // Sound toggle for the DJ1203 Labs logo video.
   const vid = document.getElementById('labs-logo'), snd = document.getElementById('labs-sound');
   if (vid && snd) snd.addEventListener('click', () => {
