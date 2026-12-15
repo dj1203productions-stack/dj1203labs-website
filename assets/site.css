@@ -255,3 +255,20 @@ details.sec>div{padding:0 0 20px}
 .apps .soon span::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid var(--faint)}
 @media (max-width:1000px){.works .wrap{grid-template-columns:1fr;gap:14px}.works-label{max-width:none}.apps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.apps li:nth-child(3n+1){border-left:0;padding-left:0}}
 @media (max-width:520px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}.apps li:nth-child(3n+1){border-left:1px solid var(--line);padding-left:16px}.apps li:nth-child(2n+1){border-left:0;padding-left:0}}
+
+/* Screenshots: shown in normal 16:10 frames, zoomed on the important part. Tap opens the full image. */
+.shots figure,.wide-shots figure{position:relative}
+.shots img[data-zoom],.wide-shots img[data-zoom]{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 50%;background:#000}
+.shots figure::after,.wide-shots figure::after{content:"Tap to see it all";position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:14px;background:rgba(14,18,24,.82);border:1px solid var(--line);color:var(--text);font-size:12px;font-weight:600;pointer-events:none}
+@media (hover:hover){.shots figure::after,.wide-shots figure::after{content:"Click to see it all"}}
+img[src$="real-rekordbox-pads.jpg"]{object-position:0% 50%!important}
+img[src$="real-serato-pads.jpg"]{object-position:67% 50%!important}
+img[src$="real-rekordbox-decks.jpg"]{object-position:15% 50%!important}
+img[src$="real-serato-decks.jpg"]{object-position:50% 50%!important}
+img[src$="flare-edit-build-drop.jpg"]{object-position:46% 50%!important}
+img[src$="flare-bank1.jpg"],img[src$="flare-bank2.jpg"]{object-position:0% 50%!important}
+.wide-shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide-shots>h2,.wide-shots>.note{grid-column:1/-1}
+@media (max-width:700px){.wide-shots{grid-template-columns:1fr}}
+.shots img[src$="pads-stack.jpg"]{aspect-ratio:auto;object-fit:fill;max-width:440px}
+.shots figure:has(img[src$="pads-stack.jpg"])::after{right:auto;left:min(calc(100% - 150px),300px)}
