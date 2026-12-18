@@ -278,3 +278,15 @@ details.sec>div{padding:0 0 20px}
 .app-row img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:6px;border:1px solid var(--line);cursor:zoom-in;background:var(--panel)}
 .app-row figcaption{margin-top:10px;color:var(--mute);font-size:15px}
 @media (max-width:760px){.app-row{grid-template-columns:1fr;row-gap:20px}}
+/* explore cards on home */
+.explore{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.explore .card{display:grid;gap:10px;padding:28px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--text);transition:border-color .15s}
+.explore .card:hover{border-color:var(--spark)}
+.explore b{font-stretch:112%;font-weight:650;font-size:22px}
+.explore span{color:var(--mute);font-size:16px;line-height:1.5}
+.explore em{font-style:normal;color:var(--spark);font-weight:600;font-size:15px}
+.explore em::after{content:" \2192"}
+.works-label a{color:inherit;text-decoration:none}
+.works-label a:hover{color:var(--spark)}
+body[data-page=features] main>section:first-child h1,body[data-page=dj-apps] main>section:first-child h1{font-size:clamp(34px,5vw,56px)}
+@media (max-width:760px){.explore{grid-template-columns:1fr}}
