@@ -269,3 +269,12 @@ details.sec>div{padding:0 0 20px}
 .app-soon span{font-size:14px;color:var(--faint,var(--mute))}
 @media (max-width:760px){.app-grid,.app-soon{grid-template-columns:1fr;gap:28px}}
 #dj-apps .note{margin-top:20px}
+
+/* DJ apps rows */
+.app-list{display:grid;gap:56px;margin-top:40px}
+.app-row{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:14px}
+.app-row .app-name{grid-column:1/-1;margin:0}
+.app-row figure{margin:0}
+.app-row img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:6px;border:1px solid var(--line);cursor:zoom-in;background:var(--panel)}
+.app-row figcaption{margin-top:10px;color:var(--mute);font-size:15px}
+@media (max-width:760px){.app-row{grid-template-columns:1fr;row-gap:20px}}
