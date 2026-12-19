@@ -290,3 +290,9 @@ details.sec>div{padding:0 0 20px}
 .works-label a:hover{color:var(--spark)}
 body[data-page=features] main>section:first-child h1,body[data-page=dj-apps] main>section:first-child h1{font-size:clamp(34px,5vw,56px)}
 @media (max-width:760px){.explore{grid-template-columns:1fr}}
+/* privacy: what leaves your computer */
+table.sent{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+table.sent th,table.sent td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.sent th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
+@media (max-width:700px){table.sent thead{display:none}table.sent tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}table.sent td{display:block;border:0;padding:3px 0}table.sent td:first-child{white-space:normal}}
