@@ -296,3 +296,16 @@ table.sent th,table.sent td{text-align:left;vertical-align:top;padding:10px 12px
 table.sent th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 @media (max-width:700px){table.sent thead{display:none}table.sent tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}table.sent td{display:block;border:0;padding:3px 0}table.sent td:first-child{white-space:normal}}
+/* testing page */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0 8px}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:22px;background:var(--panel);display:grid;gap:8px}
+.stats b{font-family:var(--wide);font-stretch:125%;font-size:44px;line-height:1;color:var(--spark)}
+.stats span{color:var(--mute);font-size:15px;line-height:1.45}
+.fixbars{list-style:none;padding:0;margin:20px 0 10px;display:grid;gap:10px}
+.fixbars li{display:grid;grid-template-columns:220px 1fr 40px;align-items:center;gap:12px;font-size:15px}
+.fixbars .bar{display:flex;height:14px;background:var(--panel);border-radius:3px;overflow:hidden}
+.fixbars i{display:block;height:100%}
+.fixbars .f,.key.f{background:#3ecf8e}.fixbars .r,.key.r{background:var(--signal)}
+.fixbars .num{color:var(--mute);text-align:right}
+.key{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px}
+@media (max-width:700px){.stats{grid-template-columns:1fr}.fixbars li{grid-template-columns:1fr 34px}.fixbars .lab{grid-column:1/-1;margin-bottom:-6px}}

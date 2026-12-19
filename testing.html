@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Intuimix is tested | DJ1203 Labs</title>
+<meta name="claude:search" content="Privacy page for DJ1203 Labs and the Intuimix app, explaining what stays on your computer, the optional website analytics and your choices. Plain dark legal page in expandable sections.">
+<meta name="description" content="How Intuimix is tested before it reaches your gig: problems tracked and fixed with a test each, real runs inside rekordbox, Serato DJ Pro, VirtualDJ and djay Pro on Windows and Mac, and stress tests on a library built to break things.">
+<link rel="canonical" href="https://dj1203labs.com/testing.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dj1203labs.com/testing.html">
+<meta property="og:title" content="How Intuimix is tested">
+<meta property="og:description" content="Stop guessing what to play next.">
+<meta property="og:site_name" content="DJ1203 Labs">
+<meta property="og:image" content="https://dj1203labs.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Intuimix by DJ1203 Labs: Stop guessing what to play next, over a blue-to-red energy graph">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="privacy">
+
+<header class="top">
+<div class="wrap">
+<a class="brand" href="./" aria-label="DJ1203 Labs home">DJ1203 <span>Labs</span></a>
+<nav class="nav" aria-label="Main">
+<a class="link" href="features.html">Features</a>
+<a class="link" href="dj-apps.html">DJ apps</a>
+<a class="link" href="./#pricing">Pricing</a>
+<a class="link" href="flare-packs.html">Flare Packs</a>
+<a class="link" href="blog.html">Blog</a>
+<a class="link" href="support.html">Support</a>
+<a class="btn btn-go" href="./#beta">Join the beta</a>
+<details class="burger"><summary aria-label="Menu">Menu</summary>
+<nav aria-label="Menu">
+<a href="./#how">How it works</a><a href="features.html">Features</a><a href="dj-apps.html">Works with your DJ app</a><a href="./#pricing">Pricing</a><a href="flare-packs.html">Flare Packs</a><a href="labs.html">About DJ1203 Labs</a><a href="blog.html">Blog</a><a href="changelog.html">What's new</a><a href="support.html">Support</a>
+</nav></details>
+</nav>
+</div>
+</header>
+
+<main class="doc">
+<div class="wrap">
+<h1>How Intuimix is tested</h1>
+<p class="lede">Intuimix goes to work at real gigs, so every version is tested before it reaches you. Here is what that looks like, in numbers.</p>
+<div class="stats">
+<div><b>169</b><span>problems found and fixed, each with a written record of what broke and what fixed it</span></div>
+<div><b>200+</b><span>automatic checks that run before any update goes out</span></div>
+<div><b>4</b><span>DJ apps tested hands-on, on Windows and Mac: rekordbox, Serato DJ Pro, VirtualDJ and djay Pro</span></div>
+</div>
+<h2>Where the fixes went</h2>
+<p>Most of the work goes where a mistake would hurt you most: getting your set into your DJ app correctly, with your crates, playlists and cues left alone.</p>
+<ul class="fixbars"><li><span class="lab">Syncing with DJ apps</span><span class="bar"><i class="f" style="width:70.1%"></i><i class="r" style="width:29.9%"></i></span><span class="num">97</span></li><li><span class="lab">Music folders and scanning</span><span class="bar"><i class="f" style="width:6.2%"></i><i class="r" style="width:5.2%"></i></span><span class="num">11</span></li><li><span class="lab">Building sets</span><span class="bar"><i class="f" style="width:2.1%"></i><i class="r" style="width:9.3%"></i></span><span class="num">11</span></li><li><span class="lab">Library tools</span><span class="bar"><i class="f" style="width:6.2%"></i><i class="r" style="width:3.1%"></i></span><span class="num">9</span></li><li><span class="lab">Analysis</span><span class="bar"><i class="f" style="width:3.1%"></i><i class="r" style="width:3.1%"></i></span><span class="num">6</span></li><li><span class="lab">Updates and installing</span><span class="bar"><i class="f" style="width:3.1%"></i><i class="r" style="width:3.1%"></i></span><span class="num">6</span></li><li><span class="lab">Opening and saving</span><span class="bar"><i class="f" style="width:3.1%"></i><i class="r" style="width:0.0%"></i></span><span class="num">3</span></li><li><span class="lab">Energy graph</span><span class="bar"><i class="f" style="width:2.1%"></i><i class="r" style="width:1.0%"></i></span><span class="num">3</span></li><li><span class="lab">Preview and sound</span><span class="bar"><i class="f" style="width:2.1%"></i><i class="r" style="width:0.0%"></i></span><span class="num">2</span></li><li><span class="lab">Exports</span><span class="bar"><i class="f" style="width:2.1%"></i><i class="r" style="width:0.0%"></i></span><span class="num">2</span></li><li><span class="lab">AI</span><span class="bar"><i class="f" style="width:2.1%"></i><i class="r" style="width:0.0%"></i></span><span class="num">2</span></li></ul>
+<p class="note"><i class="key f"></i> fixed and released &nbsp; <i class="key r"></i> fixed and coming in the next update. Counts as of December 19, 2026.</p>
+<h2>How a problem gets fixed</h2>
+<ol>
+<li><b>Found.</b> At a real gig, in testing, or reported by a beta tester.</li>
+<li><b>Written down.</b> What happened, where, on which computer and which DJ app version.</li>
+<li><b>Fixed, with a check.</b> Wherever it can be tested automatically, the fix gets a check so the same problem can't quietly come back.</li>
+<li><b>Beta first.</b> New versions go to beta testers before everyone else, and after a crash you can choose to send us a report.</li>
+</ol>
+<h2>Tested the hard way</h2>
+<ul>
+<li>Each DJ app is tested on its own, one at a time, the way you'd actually use it.</li>
+<li>Stress tests run on a large test library built to cause trouble: duplicate files, missing and moved files, odd file names. No tester's music is used in stress tests.</li>
+<li>Real-world checks on a working DJ's collection of over 700,000 songs.</li>
+</ul>
+<h2>Still being tested</h2>
+<p>Traktor Pro and Engine DJ are next. Intuimix doesn't claim an app or a version until it has passed. You can see every update on <a href="changelog.html">What's new</a> and exactly what the app sends online on the <a href="privacy.html#the-intuimix-app">privacy page</a>.</p>
+<p>Found something that isn't right? Email <a href="mailto:hello@dj1203labs.com?subject=Intuimix%20problem">hello@dj1203labs.com</a>. It goes on the list and gets fixed.</p>
+</div>
+</main>
+
+<footer class="foot">
+<div class="wrap">
+<nav aria-label="Footer">
+<a href="features.html">Features</a><a href="dj-apps.html">Works with your DJ app</a><a href="labs.html">About DJ1203 Labs</a><a href="flare-packs.html">Flare Packs</a><a href="labs.html#next">What's next</a><a href="blog.html">Blog</a><a href="changelog.html">What's new</a><a href="support.html">Help and support</a><a href="terms.html">Terms of use</a><a href="legal.html">License agreement</a><a href="privacy.html">Privacy</a><button type="button" data-consent>Analytics choice</button>
+</nav>
+<p>DJ1203 Labs is a DBA of DJ1203 Productions LLC, Indiana. Contact: <a href="mailto:hello@dj1203labs.com">hello@dj1203labs.com</a></p>
+<p class="legal">© 2026 DJ1203 Productions LLC. Serato DJ Pro, rekordbox, Traktor Pro, VirtualDJ, Engine DJ, djay Pro and SoundSwitch are trademarks of their respective owners. DJ1203 Labs is not affiliated with them.</p>
+</div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
