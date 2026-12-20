@@ -267,6 +267,9 @@ details.sec>div{padding:0 0 20px}
 .app-soon li{border:1px dashed var(--line);border-radius:6px;padding:22px 24px;display:grid;gap:6px}
 .app-soon b{font-stretch:112%;font-weight:650;font-size:19px;color:var(--mute)}
 .app-soon span{font-size:14px;color:var(--faint,var(--mute))}
+.app-soon li.on{border-style:solid;border-color:var(--spark)}
+.app-soon li.on b{color:var(--text)}
+.app-soon li.on span{color:var(--spark)}
 @media (max-width:760px){.app-grid,.app-soon{grid-template-columns:1fr;gap:28px}}
 #dj-apps .note{margin-top:20px}
 
