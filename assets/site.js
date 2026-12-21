@@ -258,19 +258,36 @@
       pts[n].y = Math.min(1, Math.max(0, y));
       draw(); say(n);
     };
+    // Grab the song nearest the finger: its column, within reach of its point.
+    // Touches elsewhere on the graph still scroll the page.
+    const grabAt = (cx, cy, touch) => {
+      const r = svg.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
+      const n = Math.min(SONGS - 1, Math.max(0, Math.floor((x - pad.l) / ((W - pad.l - pad.r) / SONGS))));
+      const py = Y(shown[n] ? shown[n].ev / 10 : pts[n].y);
+      return Math.abs(y - py) <= (touch ? 64 : 40) && x >= pad.l - 10 && x <= W - pad.r + 10 ? n : -1;
+    };
+    const yAt = cy => 1 - (cy - svg.getBoundingClientRect().top - pad.t) / (H - pad.t - pad.b);
+    let dragging = -1;
+    // iPhone Safari decides to scroll on touchstart, so stop it there when a point is grabbed.
+    svg.addEventListener('touchstart', e => {
+      if (e.touches.length === 1 && grabAt(e.touches[0].clientX, e.touches[0].clientY, true) >= 0) e.preventDefault();
+    }, { passive: false });
+    svg.addEventListener('touchmove', e => { if (dragging >= 0) e.preventDefault(); }, { passive: false });
+    svg.addEventListener('pointerdown', e => {
+      const n = grabAt(e.clientX, e.clientY, e.pointerType !== 'mouse');
+      if (n < 0) return;
+      e.preventDefault();
+      dragging = n;
+      svg.classList.add('dragging');
+      try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+      move(n, 0, yAt(e.clientY));
+      handles[n].focus({ preventScroll: true });
+    });
+    svg.addEventListener('pointermove', e => { if (dragging >= 0) move(dragging, 0, yAt(e.clientY)); });
+    const drop = () => { dragging = -1; svg.classList.remove('dragging'); };
+    svg.addEventListener('pointerup', drop);
+    svg.addEventListener('pointercancel', drop);
     handles.forEach((g, n) => {
-      g.addEventListener('pointerdown', e => {
-        e.preventDefault();
-        g.setPointerCapture(e.pointerId);
-        const mv = ev => {
-          const r = svg.getBoundingClientRect();
-          move(n, (ev.clientX - r.left - pad.l) / (W - pad.l - pad.r), 1 - (ev.clientY - r.top - pad.t) / (H - pad.t - pad.b));
-        };
-        const up = () => { g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up); };
-        g.addEventListener('pointermove', mv);
-        g.addEventListener('pointerup', up);
-        g.addEventListener('pointercancel', up);
-      });
       g.addEventListener('keydown', e => {
         const step = { ArrowUp: [0, .08], ArrowDown: [0, -.08] }[e.key];
         if (!step) return;

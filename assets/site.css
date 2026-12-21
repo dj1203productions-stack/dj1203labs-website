@@ -425,3 +425,5 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .demo-list li.new{animation:swapin .8s ease-out}
 @keyframes swapin{from{background:rgba(255,122,26,.18)}to{background:transparent}}
 @media (prefers-reduced-motion:reduce){.demo-list li.new{animation:none}}
+#energy.dragging{cursor:grabbing}
+#energy.dragging .pt{cursor:grabbing}
