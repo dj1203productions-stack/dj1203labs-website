@@ -370,8 +370,10 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .wide-shots .over img{box-shadow:0 30px 70px rgba(4,6,10,.7)}
 .wide-shots h2+.beams{margin-top:20px}
 
-.about .vid{isolation:isolate}
-.about .behind{position:absolute;z-index:-1;width:64%;right:-18%;bottom:-9%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;border:1px solid var(--line);transform:rotate(4deg);opacity:.85;box-shadow:0 20px 50px rgba(4,6,10,.5)}
-.about video{position:relative}
-@media (max-width:900px){.about .behind{right:-4%;bottom:-6%;width:56%}}
+.build-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:end}
+.build-row .roadmap{max-width:none}
+.bench{margin:0}
+.bench img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:40% 50%;border-radius:8px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(4,6,10,.5)}
+.bench figcaption{margin-top:10px;color:var(--mute);font-size:15px}
+@media (max-width:900px){.build-row{grid-template-columns:1fr;gap:28px}.bench img{aspect-ratio:3/2;max-width:620px}}
 @media (prefers-reduced-motion:reduce){.settle img{transform:none!important}}
