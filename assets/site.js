@@ -281,7 +281,6 @@
       svg.classList.add('dragging');
       try { svg.setPointerCapture(e.pointerId); } catch (err) {}
       move(n, 0, yAt(e.clientY));
-      handles[n].focus({ preventScroll: true });
     });
     svg.addEventListener('pointermove', e => { if (dragging >= 0) move(dragging, 0, yAt(e.clientY)); });
     const drop = () => { dragging = -1; svg.classList.remove('dragging'); };
@@ -301,8 +300,8 @@
 
     // Show how it works once: one point rises and falls, and the playlist follows it.
     const tip = document.getElementById('energy-tip');
-    let touched = false, played = false;
-    const stopDemo = () => { touched = true; svg.classList.add('touched'); if (tip) tip.hidden = true; };
+    let touched = false, played = false, demoN = -1, demoBase = 0;
+    const stopDemo = () => { if (demoN >= 0 && !touched) { pts[demoN].y = demoBase; demoN = -1; draw(); } touched = true; svg.classList.add('touched'); if (tip) tip.hidden = true; };
     svg.addEventListener('pointerdown', stopDemo);
     svg.addEventListener('keydown', stopDemo);
     const placeTip = n => {
@@ -314,6 +313,7 @@
       if (played || touched) return;
       played = true;
       const n = 4, base = pts[n].y, t0 = performance.now(), len = 3200;
+      demoN = n; demoBase = base;
       if (tip) { tip.hidden = false; placeTip(n); }
       const step = now => {
         if (touched) return;
@@ -321,7 +321,7 @@
         pts[n].y = base + Math.sin(t * Math.PI * 2) * .3;
         draw(); placeTip(n); say(n);
         if (t < 1) requestAnimationFrame(step);
-        else { pts[n].y = base; draw(); placeTip(n); }
+        else { pts[n].y = base; demoN = -1; draw(); placeTip(n); }
       };
       requestAnimationFrame(step);
     };
