@@ -136,13 +136,8 @@
       }
       return 'rgb(229,48,47)';
     };
-    const pts = [{ x: 0, y: .15 }, { x: .12, y: .25 }, { x: .25, y: .4 }, { x: .37, y: .34 }, { x: .5, y: .55 }, { x: .62, y: .72 }, { x: .74, y: .85 }, { x: .87, y: .95 }, { x: 1, y: .7 }];
-    const curve = x => {
-      let k = 0;
-      while (k < pts.length - 2 && x > pts[k + 1].x) k++;
-      const a = pts[k], b = pts[k + 1], s = Math.min(1, Math.max(0, (x - a.x) / ((b.x - a.x) || 1)));
-      return a.y + (b.y - a.y) * (s * s * (3 - 2 * s));
-    };
+    // One point per song. The point's height is the energy you ask for; it sits on the song that was picked.
+    const pts = [.12, .2, .34, .3, .46, .58, .72, .86, .95, .74].map((y, j) => ({ x: (j + .5) / 10, y }));
     const lvl = y => Math.max(1, Math.min(10, Math.round(1 + y * 9)));
     // Keys mix when they share a number, or sit one step apart with the same letter.
     const keyCost = (p, s) => {
@@ -154,7 +149,7 @@
     const pick = () => {
       const used = new Set(), set = []; wants.length = 0;
       for (let j = 0; j < SONGS; j++) {
-        const want = 1 + curve((j + .5) / SONGS) * 9, prev = set[j - 1];
+        const want = 1 + pts[j].y * 9, prev = set[j - 1];
         let best = null, score = Infinity;
         POOL.forEach((s, i) => {
           if (used.has(i)) return;
@@ -210,16 +205,15 @@
     const gGrid = el('g', {}), gBars = el('g', {}), path = el('path', { fill: 'none', stroke: '#e8edf3', 'stroke-width': 1.6, 'stroke-dasharray': '4 5', 'stroke-linecap': 'round', opacity: .8 }), gPts = el('g', {});
     svg.append(gGrid, gBars, path, gPts);
     const bars = Array.from({ length: SONGS }, () => gBars.appendChild(el('rect', { rx: 5 })));
-    const caps = Array.from({ length: SONGS }, () => gBars.appendChild(el('circle', { r: 7, stroke: '#121821', 'stroke-width': 2.5 })));
+    const caps = [];
     const handles = pts.map((p, n) => {
-      const g = el('g', { class: 'pt', tabindex: 0, role: 'slider', 'aria-label': 'Energy point ' + (n + 1), 'aria-valuemin': 1, 'aria-valuemax': 10 });
-      g.append(el('circle', { r: 22, fill: 'transparent' }), el('path', { class: 'arr', d: 'M-5 -17 L0 -23 L5 -17 M-5 17 L0 23 L5 17', fill: 'none', stroke: '#ff9a4d', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), el('circle', { class: 'ring', r: 10, fill: '#0e1218', stroke: '#ff7a1a', 'stroke-width': 3 }), el('circle', { r: 4.5, fill: '#ff7a1a' }));
+      const g = el('g', { class: 'pt', tabindex: 0, role: 'slider', 'aria-label': 'Energy of song ' + (n + 1), 'aria-valuemin': 1, 'aria-valuemax': 10 });
+      g.append(el('circle', { r: 22, fill: 'transparent' }), el('path', { class: 'arr', d: 'M-5 -17 L0 -23 L5 -17 M-5 17 L0 23 L5 17', fill: 'none', stroke: '#ff9a4d', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), el('circle', { class: 'ring', r: 10, fill: '#0e1218', stroke: '#ff7a1a', 'stroke-width': 3 }), el('circle', { class: 'dot', r: 4.5, fill: '#ff7a1a' }));
       gPts.appendChild(g);
       return g;
     });
     const X = x => pad.l + x * (W - pad.l - pad.r), Y = y => pad.t + (1 - y) * (H - pad.t - pad.b);
-    const slotAt = x => Math.min(SONGS, Math.max(1, Math.floor(x * SONGS) + 1));
-    const say = n => { readout.textContent = 'Around song ' + slotAt(pts[n].x) + ', energy ' + lvl(pts[n].y) + ' of 10'; };
+    const say = n => { const s = shown[n]; if (s) readout.textContent = 'Song ' + (n + 1) + ': ' + s.t + ', energy ' + s.ev.toFixed(1); };
     const draw = () => {
       const set = pick();
       fill(set, wants);
@@ -231,17 +225,16 @@
         r.setAttribute('y', Y(e));
         r.setAttribute('height', Y(0) - Y(e));
         r.setAttribute('fill', heat(e));
-        caps[j].setAttribute('cx', X((j + .5) / SONGS));
-        caps[j].setAttribute('cy', Y(e));
-        caps[j].setAttribute('fill', heat(e));
       });
       let d = '';
-      for (let s = 0; s <= 120; s++) { const x = s / 120; d += (s ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(curve(x)).toFixed(1); }
+      pts.forEach((p, n) => { d += (n ? 'L' : 'M') + X(p.x).toFixed(1) + ' ' + Y(p.y).toFixed(1); });
       path.setAttribute('d', d);
       handles.forEach((g, n) => {
-        g.setAttribute('transform', 'translate(' + X(pts[n].x) + ' ' + Y(pts[n].y) + ')');
-        g.setAttribute('aria-valuenow', lvl(pts[n].y));
-        g.setAttribute('aria-valuetext', 'Around song ' + slotAt(pts[n].x) + ', energy ' + lvl(pts[n].y) + ' of 10');
+        const ev = set[n].ev;
+        g.setAttribute('transform', 'translate(' + X(pts[n].x) + ' ' + Y(ev / 10) + ')');
+        g.querySelector('.dot').setAttribute('fill', heat(ev / 10));
+        g.setAttribute('aria-valuenow', ev.toFixed(1));
+        g.setAttribute('aria-valuetext', 'Song ' + (n + 1) + ', ' + set[n].t + ', energy ' + ev.toFixed(1) + ' of 10');
       });
     };
     const layout = () => {
@@ -261,11 +254,8 @@
       }
       draw();
     };
-    const limits = n => n === 0 ? [0, 0] : n === pts.length - 1 ? [1, 1] : [pts[n - 1].x + .04, pts[n + 1].x - .04];
     const move = (n, x, y) => {
-      const [lo, hi] = limits(n);
-      pts[n].x = Math.min(hi, Math.max(lo, x));
-      pts[n].y = Math.min(1, Math.max(.02, y));
+      pts[n].y = Math.min(1, Math.max(0, y));
       draw(); say(n);
     };
     handles.forEach((g, n) => {
@@ -282,7 +272,7 @@
         g.addEventListener('pointercancel', up);
       });
       g.addEventListener('keydown', e => {
-        const step = { ArrowUp: [0, .06], ArrowDown: [0, -.06], ArrowLeft: [-.02, 0], ArrowRight: [.02, 0] }[e.key];
+        const step = { ArrowUp: [0, .08], ArrowDown: [0, -.08] }[e.key];
         if (!step) return;
         e.preventDefault();
         move(n, pts[n].x + step[0], pts[n].y + step[1]);
@@ -301,7 +291,7 @@
     const placeTip = n => {
       if (!tip) return;
       tip.style.left = (X(pts[n].x) / W * 100) + '%';
-      tip.style.top = (Y(pts[n].y) - 46) + 'px';
+      tip.style.top = (Y((shown[n] ? shown[n].ev : 10 * pts[n].y) / 10) - 46) + 'px';
     };
     const demo = () => {
       if (played || touched) return;
