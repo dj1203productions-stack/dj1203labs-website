@@ -112,11 +112,22 @@
     lb.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(i + (d < 0 ? 1 : -1)); tx = null; });
   }
 
-  // The draggable energy graph on the home page.
+  // The draggable energy graph on the home page: 10 songs picked from a 50-song demo pool.
   const svg = document.getElementById('energy');
   if (svg) {
     const NS = 'http://www.w3.org/2000/svg';
-    const SONGS = 58, START = 18 * 60, LEN = 4 * 60; // 6 PM to 10 PM
+    const POOL = ('Porch Light Waltz|The Hollow Pines|84|5B|2;Slow Burn Sunday|Ada Morrow|76|8A|1;Linen and Lace|June Harbor|92|4B|2;Paper Lanterns|Milo Grant|88|6B|3;Golden Hour Drive|Coastline Radio|96|7B|3;' +
+      'Something Borrowed|Ellis and Wren|72|9B|1;Candle in the Window|Nora Vale|80|3A|2;First Light|The Ferrymen|90|5A|3;Velvet Evening|Sam Okafor|98|10A|3;Linger by the Door|Lila Brooks|86|11B|2;' +
+      'Backroad Summer|Tucker Lane|102|6B|4;Champagne Sky|The Gold Coasts|104|8B|5;Hometown Hearts|Callie Ross|100|7A|4;Dancing in the Kitchen|Ben Arlo|110|9B|5;Easy Like June|Marigold|96|4A|4;' +
+      'Sweet Talk Avenue|The Daylites|108|10B|5;Rooftop Sway|Kai Bennett|112|11A|5;Old Soul Shuffle|Ruby and the Rivets|118|2B|5;Two Step Moon|Dakota Hale|106|3B|4;Silver Linings|Aria Chen|98|12B|4;' +
+      'Saturday Static|Neon Avenue|116|8A|6;Get Up, Stay Up|The Funk Society|112|5A|7;Heatwave Hearts|Jaylen Moss|120|9A|6;Glitter and Gold|Sasha Lane|118|6A|7;Shake It Loose|Motor City Kings|122|7A|7;' +
+      'Disco Dreamer|Luna Park|120|10A|6;Hands Up High|DJ Rally|124|8B|7;Uptown Groove|The Brass Republic|114|4A|6;Spin the Night|Cleo Hart|126|11A|7;Throwback Thursday|Big Mike and Co.|104|2A|6;' +
+      'City Lights Fever|Ivy Grey|122|12A|6;Bounce Back Friday|Kingsley|100|1A|7;Feel the Low End|Volt|126|8A|8;Up Till Sunrise|Rae Santos|124|9A|8;Wild Side of Main Street|The Night Shift|128|6A|8;' +
+      'Party on the Roof|Lexi Rose|124|7A|8;Jump Around Town|Crew 54|128|10A|8;Sparkler Season|Alina Vega|126|5A|8;Turn the Room Up|Mason Reed|125|4A|8;Golden Ticket|Phantom Bay|128|11A|8;' +
+      'Drop the Roof|Hyperline|128|8A|9;Peak Hour|Solar Kids|128|9A|10;Last Call Anthem|Ricky Vance|126|7A|9;Everybody Scream|Tessa Blaze|128|6A|10;Lightning in a Bottle|Arc Nine|130|10A|9;' +
+      'No Sleep Tonight|The Afterparty|128|5A|10;Arms to the Ceiling|Kova|126|8B|9;Sing It Back Loud|Wren Atlas|124|9B|9;Fire on the Floor|Blaze and Bloom|128|11A|9;One More Song|The Late Crowd|122|12A|8')
+      .split(';').map(s => { const [t, a, b, k, e] = s.split('|'); return { t, a, bpm: +b, key: k, n: parseInt(k), m: k.slice(-1), e: +e }; });
+    const SONGS = 10;
     const stops = [[0, [59, 124, 246]], [.3, [34, 195, 166]], [.5, [111, 210, 92]], [.7, [245, 196, 49]], [.85, [247, 150, 42]], [1, [229, 48, 47]]];
     const heat = v => {
       for (let k = 1; k < stops.length; k++) if (v <= stops[k][0]) {
@@ -125,24 +136,63 @@
       }
       return 'rgb(229,48,47)';
     };
-    const pts = [{ x: 0, y: .2 }, { x: .12, y: .34 }, { x: .25, y: .45 }, { x: .37, y: .36 }, { x: .5, y: .52 }, { x: .62, y: .76 }, { x: .74, y: .86 }, { x: .87, y: .95 }, { x: 1, y: .62 }];
-    const jit = Array.from({ length: SONGS }, (_, j) => Math.sin(j * 12.9898 + 4.1) * 43758.5453 % 1);
+    const pts = [{ x: 0, y: .15 }, { x: .12, y: .25 }, { x: .25, y: .4 }, { x: .37, y: .34 }, { x: .5, y: .55 }, { x: .62, y: .72 }, { x: .74, y: .85 }, { x: .87, y: .95 }, { x: 1, y: .7 }];
     const curve = x => {
       let k = 0;
       while (k < pts.length - 2 && x > pts[k + 1].x) k++;
       const a = pts[k], b = pts[k + 1], s = Math.min(1, Math.max(0, (x - a.x) / ((b.x - a.x) || 1)));
       return a.y + (b.y - a.y) * (s * s * (3 - 2 * s));
     };
-    const clockAt = x => {
-      const m = Math.round(START + x * LEN), h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0');
-      return (h > 12 ? h - 12 : h) + ':' + mm + ' PM';
+    const lvl = y => Math.max(1, Math.min(10, Math.round(1 + y * 9)));
+    // Keys mix when they share a number, or sit one step apart with the same letter.
+    const keyCost = (p, s) => {
+      if (!p) return 0;
+      const d = Math.min((p.n - s.n + 12) % 12, (s.n - p.n + 12) % 12);
+      return (d === 0 || (d === 1 && p.m === s.m)) ? 0 : d === 2 && p.m === s.m ? .6 : 1.4;
+    };
+    const pick = () => {
+      const used = new Set(), set = [];
+      for (let j = 0; j < SONGS; j++) {
+        const want = 1 + curve((j + .5) / SONGS) * 9, prev = set[j - 1];
+        let best = null, score = Infinity;
+        POOL.forEach((s, i) => {
+          if (used.has(i)) return;
+          const c = Math.abs(s.e - want) * 1.6 + keyCost(prev, s) + (prev ? Math.abs(s.bpm - prev.bpm) * .05 : 0);
+          if (c < score) { score = c; best = i; }
+        });
+        used.add(best); set.push(POOL[best]);
+      }
+      return set;
+    };
+    const list = document.getElementById('demo-list');
+    const rows = Array.from({ length: SONGS }, (_, j) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span class="n">' + (j + 1) + '</span><span class="song"><b></b><i></i></span><span class="bpm"></span><span class="key"></span><span class="lv"></span>';
+      if (list) list.appendChild(li);
+      return li;
+    });
+    let shown = [];
+    const fill = set => {
+      set.forEach((s, j) => {
+        if (shown[j] === s) return;
+        const li = rows[j];
+        li.querySelector('b').textContent = s.t;
+        li.querySelector('i').textContent = s.a;
+        li.querySelector('.bpm').textContent = s.bpm + ' BPM';
+        li.querySelector('.key').textContent = s.key;
+        const lv = li.querySelector('.lv');
+        lv.textContent = s.e;
+        lv.style.background = heat(s.e / 10);
+        if (shown.length) { li.classList.remove('new'); void li.offsetWidth; li.classList.add('new'); }
+      });
+      shown = set;
     };
     const readout = document.getElementById('energy-readout');
     let W = 0, H = 0, pad = { l: 14, r: 14, t: 18, b: 30 };
     const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
     const gGrid = el('g', {}), gBars = el('g', {}), path = el('path', { fill: 'none', stroke: '#e8edf3', 'stroke-width': 2, 'stroke-dasharray': '6 6', 'stroke-linecap': 'round' }), gPts = el('g', {});
     svg.append(gGrid, gBars, path, gPts);
-    const bars = Array.from({ length: SONGS }, () => gBars.appendChild(el('rect', { rx: 2 })));
+    const bars = Array.from({ length: SONGS }, () => gBars.appendChild(el('rect', { rx: 3 })));
     const handles = pts.map((p, n) => {
       const g = el('g', { class: 'pt', tabindex: 0, role: 'slider', 'aria-label': 'Energy point ' + (n + 1), 'aria-valuemin': 1, 'aria-valuemax': 10 });
       g.append(el('circle', { r: 22, fill: 'transparent' }), el('path', { class: 'arr', d: 'M-5 -17 L0 -23 L5 -17 M-5 17 L0 23 L5 17', fill: 'none', stroke: '#ff9a4d', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), el('circle', { class: 'ring', r: 10, fill: '#0e1218', stroke: '#ff7a1a', 'stroke-width': 3 }), el('circle', { r: 4.5, fill: '#ff7a1a' }));
@@ -150,13 +200,16 @@
       return g;
     });
     const X = x => pad.l + x * (W - pad.l - pad.r), Y = y => pad.t + (1 - y) * (H - pad.t - pad.b);
-    const say = n => { readout.textContent = clockAt(pts[n].x) + ', energy ' + Math.max(1, Math.round(pts[n].y * 10)) + ' of 10'; };
+    const slotAt = x => Math.min(SONGS, Math.max(1, Math.floor(x * SONGS) + 1));
+    const say = n => { readout.textContent = 'Around song ' + slotAt(pts[n].x) + ', energy ' + lvl(pts[n].y) + ' of 10'; };
     const draw = () => {
+      const set = pick();
+      fill(set);
       const bw = (W - pad.l - pad.r) / SONGS;
       bars.forEach((r, j) => {
-        const x = (j + .5) / SONGS, e = Math.min(1, Math.max(.06, curve(x) + jit[j] * .1));
-        r.setAttribute('x', X(j / SONGS) + bw * .14);
-        r.setAttribute('width', Math.max(1, bw * .72));
+        const e = set[j].e / 10;
+        r.setAttribute('x', X(j / SONGS) + bw * .16);
+        r.setAttribute('width', Math.max(1, bw * .68));
         r.setAttribute('y', Y(e));
         r.setAttribute('height', Y(0) - Y(e));
         r.setAttribute('fill', heat(e));
@@ -166,8 +219,8 @@
       path.setAttribute('d', d);
       handles.forEach((g, n) => {
         g.setAttribute('transform', 'translate(' + X(pts[n].x) + ' ' + Y(pts[n].y) + ')');
-        g.setAttribute('aria-valuenow', Math.max(1, Math.round(pts[n].y * 10)));
-        g.setAttribute('aria-valuetext', clockAt(pts[n].x) + ', energy ' + Math.max(1, Math.round(pts[n].y * 10)) + ' of 10');
+        g.setAttribute('aria-valuenow', lvl(pts[n].y));
+        g.setAttribute('aria-valuetext', 'Around song ' + slotAt(pts[n].x) + ', energy ' + lvl(pts[n].y) + ' of 10');
       });
     };
     const layout = () => {
@@ -175,11 +228,9 @@
       if (!W || !H) return;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       gGrid.textContent = '';
-      for (let h = 0; h <= 4; h++) {
-        const x = X(h / 4);
-        gGrid.append(el('line', { x1: x, x2: x, y1: pad.t, y2: H - pad.b, stroke: '#232c39' }));
-        const t = el('text', { x: x, y: H - 8, fill: '#6f7b8c', 'font-size': 13, 'text-anchor': h === 0 ? 'start' : h === 4 ? 'end' : 'middle' });
-        t.textContent = (6 + h) + ' PM';
+      for (let j = 0; j < SONGS; j++) {
+        const t = el('text', { x: X((j + .5) / SONGS), y: H - 8, fill: '#6f7b8c', 'font-size': 13, 'text-anchor': 'middle' });
+        t.textContent = j + 1;
         gGrid.appendChild(t);
       }
       draw();
@@ -188,7 +239,7 @@
     const move = (n, x, y) => {
       const [lo, hi] = limits(n);
       pts[n].x = Math.min(hi, Math.max(lo, x));
-      pts[n].y = Math.min(1, Math.max(.05, y));
+      pts[n].y = Math.min(1, Math.max(.02, y));
       draw(); say(n);
     };
     handles.forEach((g, n) => {
@@ -205,7 +256,7 @@
         g.addEventListener('pointercancel', up);
       });
       g.addEventListener('keydown', e => {
-        const step = { ArrowUp: [0, .05], ArrowDown: [0, -.05], ArrowLeft: [-.02, 0], ArrowRight: [.02, 0] }[e.key];
+        const step = { ArrowUp: [0, .06], ArrowDown: [0, -.06], ArrowLeft: [-.02, 0], ArrowRight: [.02, 0] }[e.key];
         if (!step) return;
         e.preventDefault();
         move(n, pts[n].x + step[0], pts[n].y + step[1]);
@@ -215,7 +266,7 @@
     const energyObserver = new ResizeObserver(layout);
     energyObserver.observe(svg);
 
-    // Show how it works once: one point rises and falls, and the set follows it.
+    // Show how it works once: one point rises and falls, and the playlist follows it.
     const tip = document.getElementById('energy-tip');
     let touched = false, played = false;
     const stopDemo = () => { touched = true; svg.classList.add('touched'); if (tip) tip.hidden = true; };
@@ -229,12 +280,12 @@
     const demo = () => {
       if (played || touched) return;
       played = true;
-      const n = 5, base = pts[n].y, t0 = performance.now(), len = 2600;
+      const n = 4, base = pts[n].y, t0 = performance.now(), len = 3200;
       if (tip) { tip.hidden = false; placeTip(n); }
       const step = now => {
         if (touched) return;
         const t = Math.min(1, (now - t0) / len);
-        pts[n].y = base + Math.sin(t * Math.PI * 2) * .2;
+        pts[n].y = base + Math.sin(t * Math.PI * 2) * .3;
         draw(); placeTip(n); say(n);
         if (t < 1) requestAnimationFrame(step);
         else { pts[n].y = base; draw(); placeTip(n); }
@@ -244,7 +295,7 @@
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const seen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seen.disconnect(); setTimeout(demo, 700); } }, { threshold: .6 });
       seen.observe(svg);
-    } else if (tip) { tip.hidden = false; setTimeout(() => placeTip(5), 50); }
+    } else if (tip) { tip.hidden = false; setTimeout(() => placeTip(4), 50); }
   }
 
   // Home: layered hero drifts at different speeds as you scroll.
