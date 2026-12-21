@@ -68,12 +68,22 @@
 <section class="band try" id="try">
 <div class="wrap">
 <h2>Shape a night before you play it.</h2>
-<figure class="demo">
-<div class="demo-bar"><span><strong>Wedding reception</strong>, 10 songs picked from a 50-song demo pool</span><span id="energy-readout" aria-live="polite">Drag an orange point to reshape the night</span></div>
-<div class="demo-grid"><div class="plot"><span id="energy-tip" class="tip" hidden>Drag the points</span>
+<figure class="demo app-demo">
+<div class="app-win">
+<div class="app-top" aria-hidden="true"><img src="assets/intuimix-logo.svg" alt="" width="104" height="20"><span class="tabs"><span>Music</span><span class="on">Build</span><span>Live</span><span>Key Wheel</span><span>Tools</span></span><span class="modes"><span>Simple</span><span class="on">Advanced</span><span>Expert</span></span></div>
+<div class="app-body">
+<div class="app-head"><b>Your set</b><span>Demo</span></div>
+<div class="app-from"><span>Built from</span>Wedding reception: easy dinner music, then build the dance floor to a peak near the end</div>
+<div class="app-stats"><div><b id="st-n">10</b><span>Tracks</span></div><div><b id="st-t">0:00</b><span>Total time</span></div><div><b id="st-b">0</b><span>BPM</span></div></div>
+<div class="app-graph">
+<div class="app-graph-head"><span><b>Energy of this set</b> Drag an orange point up or down and the songs change to fit. The dashed line is the shape you asked for.</span><span id="energy-readout" aria-live="polite"></span></div>
+<div class="plot"><span id="energy-tip" class="tip" hidden>Drag the points</span>
 <svg id="energy" role="group" aria-label="Energy graph for a 10-song demo playlist. Each bar is a song, colored from blue for low energy to red for peak energy."></svg></div>
-<ol id="demo-list" class="demo-list" aria-live="polite" aria-label="The 10-song demo playlist"></ol></div>
-<figcaption>Try it: drag any orange point up or down and the playlist changes. Intuimix picks the 10 songs from a pool of 50 to match the line, keeping keys and tempos close so they mix. The songs are made up for this demo, not from a real library.</figcaption>
+</div>
+<ol id="demo-list" class="demo-list" aria-live="polite" aria-label="The 10-song demo playlist"></ol>
+</div>
+</div>
+<figcaption>A working copy of the Build screen in Intuimix. It picks 10 songs from 50 made-up demo songs to match the line, keeping keys and tempos close. In the app, the songs come from your own library.</figcaption>
 </figure>
 </div>
 </section>

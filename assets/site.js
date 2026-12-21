@@ -150,49 +150,67 @@
       const d = Math.min((p.n - s.n + 12) % 12, (s.n - p.n + 12) % 12);
       return (d === 0 || (d === 1 && p.m === s.m)) ? 0 : d === 2 && p.m === s.m ? .6 : 1.4;
     };
+    const wants = [];
     const pick = () => {
-      const used = new Set(), set = [];
+      const used = new Set(), set = []; wants.length = 0;
       for (let j = 0; j < SONGS; j++) {
         const want = 1 + curve((j + .5) / SONGS) * 9, prev = set[j - 1];
         let best = null, score = Infinity;
         POOL.forEach((s, i) => {
           if (used.has(i)) return;
-          const c = Math.abs(s.e - want) * 1.6 + keyCost(prev, s) + (prev ? Math.abs(s.bpm - prev.bpm) * .05 : 0);
+          const c = Math.abs(s.ev - want) * 1.6 + keyCost(prev, s) + (prev ? Math.abs(s.bpm - prev.bpm) * .05 : 0);
           if (c < score) { score = c; best = i; }
         });
-        used.add(best); set.push(POOL[best]);
+        used.add(best); set.push(POOL[best]); wants.push(want);
       }
       return set;
     };
     const list = document.getElementById('demo-list');
+    const keyHue = n => (30 + (n - 6) * 30 + 360) % 360;
+    const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    POOL.forEach((s, i) => { s.ev = Math.max(1, Math.min(9.9, s.e - .4 + ((i * 37) % 9) / 10)); s.len = 185 + (i * 53) % 95; });
     const rows = Array.from({ length: SONGS }, (_, j) => {
       const li = document.createElement('li');
-      li.innerHTML = '<span class="n">' + (j + 1) + '</span><span class="song"><b></b><i></i></span><span class="bpm"></span><span class="key"></span><span class="lv"></span>';
+      li.innerHTML = '<span class="n">' + String(j + 1).padStart(2, '0') + '</span><span class="art" aria-hidden="true">&#9834;</span><span class="song"><b></b><i></i></span>' +
+        '<span class="meta"><span class="bpm"></span><span class="key"></span><span class="en"><small>Energy</small><span class="meter">' + '<u></u>'.repeat(10) + '</span><span class="val"></span></span><span class="fit"></span><span class="len"></span></span>';
       if (list) list.appendChild(li);
       return li;
     });
     let shown = [];
-    const fill = set => {
+    const st = { n: document.getElementById('st-n'), t: document.getElementById('st-t'), b: document.getElementById('st-b') };
+    const fill = (set, wants) => {
       set.forEach((s, j) => {
+        const li = rows[j], fit = li.querySelector('.fit'), ok = Math.abs(s.ev - wants[j]) <= 1.2;
+        fit.textContent = ok ? '\u2713 fits' : 'a bit off';
+        fit.classList.toggle('off', !ok);
         if (shown[j] === s) return;
-        const li = rows[j];
         li.querySelector('b').textContent = s.t;
         li.querySelector('i').textContent = s.a;
-        li.querySelector('.bpm').textContent = s.bpm + ' BPM';
-        li.querySelector('.key').textContent = s.key;
-        const lv = li.querySelector('.lv');
-        lv.textContent = s.e;
-        lv.style.background = heat(s.e / 10);
+        li.querySelector('.bpm').textContent = '~' + s.bpm + ' BPM';
+        const k = li.querySelector('.key');
+        k.textContent = s.key;
+        k.style.background = 'hsl(' + keyHue(s.n) + (s.m === 'B' ? ',62%,68%)' : ',52%,56%)');
+        li.querySelectorAll('.meter u').forEach((u, q) => { u.style.background = q < Math.round(s.ev) ? heat((q + 1) / 10) : ''; });
+        const v = li.querySelector('.val');
+        v.textContent = s.ev.toFixed(1);
+        v.style.color = heat(s.ev / 10);
+        li.querySelector('.len').textContent = mmss(s.len);
         if (shown.length) { li.classList.remove('new'); void li.offsetWidth; li.classList.add('new'); }
       });
       shown = set;
+      if (st.t) {
+        st.t.textContent = mmss(set.reduce((a, s) => a + s.len, 0));
+        const b = set.map(s => s.bpm);
+        st.b.textContent = Math.min(...b) + '\u2013' + Math.max(...b);
+      }
     };
     const readout = document.getElementById('energy-readout');
-    let W = 0, H = 0, pad = { l: 14, r: 14, t: 18, b: 30 };
+    let W = 0, H = 0, pad = { l: 30, r: 14, t: 20, b: 28 };
     const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
-    const gGrid = el('g', {}), gBars = el('g', {}), path = el('path', { fill: 'none', stroke: '#e8edf3', 'stroke-width': 2, 'stroke-dasharray': '6 6', 'stroke-linecap': 'round' }), gPts = el('g', {});
+    const gGrid = el('g', {}), gBars = el('g', {}), path = el('path', { fill: 'none', stroke: '#e8edf3', 'stroke-width': 1.6, 'stroke-dasharray': '4 5', 'stroke-linecap': 'round', opacity: .8 }), gPts = el('g', {});
     svg.append(gGrid, gBars, path, gPts);
-    const bars = Array.from({ length: SONGS }, () => gBars.appendChild(el('rect', { rx: 3 })));
+    const bars = Array.from({ length: SONGS }, () => gBars.appendChild(el('rect', { rx: 5 })));
+    const caps = Array.from({ length: SONGS }, () => gBars.appendChild(el('circle', { r: 7, stroke: '#121821', 'stroke-width': 2.5 })));
     const handles = pts.map((p, n) => {
       const g = el('g', { class: 'pt', tabindex: 0, role: 'slider', 'aria-label': 'Energy point ' + (n + 1), 'aria-valuemin': 1, 'aria-valuemax': 10 });
       g.append(el('circle', { r: 22, fill: 'transparent' }), el('path', { class: 'arr', d: 'M-5 -17 L0 -23 L5 -17 M-5 17 L0 23 L5 17', fill: 'none', stroke: '#ff9a4d', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), el('circle', { class: 'ring', r: 10, fill: '#0e1218', stroke: '#ff7a1a', 'stroke-width': 3 }), el('circle', { r: 4.5, fill: '#ff7a1a' }));
@@ -204,15 +222,18 @@
     const say = n => { readout.textContent = 'Around song ' + slotAt(pts[n].x) + ', energy ' + lvl(pts[n].y) + ' of 10'; };
     const draw = () => {
       const set = pick();
-      fill(set);
+      fill(set, wants);
       const bw = (W - pad.l - pad.r) / SONGS;
       bars.forEach((r, j) => {
-        const e = set[j].e / 10;
-        r.setAttribute('x', X(j / SONGS) + bw * .16);
-        r.setAttribute('width', Math.max(1, bw * .68));
+        const e = set[j].ev / 10, w = Math.min(34, bw * .34);
+        r.setAttribute('x', X((j + .5) / SONGS) - w / 2);
+        r.setAttribute('width', w);
         r.setAttribute('y', Y(e));
         r.setAttribute('height', Y(0) - Y(e));
         r.setAttribute('fill', heat(e));
+        caps[j].setAttribute('cx', X((j + .5) / SONGS));
+        caps[j].setAttribute('cy', Y(e));
+        caps[j].setAttribute('fill', heat(e));
       });
       let d = '';
       for (let s = 0; s <= 120; s++) { const x = s / 120; d += (s ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(curve(x)).toFixed(1); }
@@ -228,6 +249,11 @@
       if (!W || !H) return;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       gGrid.textContent = '';
+      [1, 4, 7, 10].forEach(v => {
+        const t = el('text', { x: 4, y: Y(v / 10) + 4, fill: '#6f7b8c', 'font-size': 12 });
+        t.textContent = v;
+        gGrid.appendChild(t);
+      });
       for (let j = 0; j < SONGS; j++) {
         const t = el('text', { x: X((j + .5) / SONGS), y: H - 8, fill: '#6f7b8c', 'font-size': 13, 'text-anchor': 'middle' });
         t.textContent = j + 1;
@@ -326,6 +352,7 @@
   if (day && frame) {
     const rows = [...day.querySelectorAll('.clock li')], cap = frame.querySelector('figcaption');
     let current = null, busy = false;
+    const wants = [];
     const pick = () => {
       busy = false;
       const line = innerHeight * 0.55;
