@@ -332,11 +332,9 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .frame-pics .live{opacity:0;transform:scale(1.04)}
 .frame.late .frame-pics .live{opacity:1;transform:none}
 .frame.late .frame-pics .prep{opacity:0}
-.frame figcaption{margin-top:12px;color:var(--mute);font-size:15px;position:relative;min-height:1.6em}
-.frame figcaption span{position:absolute;left:0;top:0;transition:opacity .4s}
-.frame .cap-live{opacity:0;color:var(--spark-hi)}
-.frame.late .cap-live{opacity:1}
-.frame.late .cap-prep{opacity:0}
+.frame figcaption{margin-top:12px;color:var(--mute);font-size:15px;transition:opacity .25s}
+.frame figcaption.swap{opacity:0}
+.frame figcaption.hot{color:var(--spark-hi)}
 @media (max-width:900px){.day{grid-template-columns:1fr;gap:28px}.frame{position:static;order:-1}.day.on .clock li{opacity:1}}
 
 /* home: rooms */

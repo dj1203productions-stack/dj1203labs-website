@@ -272,16 +272,27 @@
 
   // Home: the photo beside the gig-day clock follows the time you're reading.
   const day = document.querySelector('.day'), frame = day && day.querySelector('.frame');
-  if (day && frame && 'IntersectionObserver' in window) {
-    const rows = [...day.querySelectorAll('.clock li')];
-    const io = new IntersectionObserver(es => {
-      es.forEach(e => {
-        if (!e.isIntersecting) return;
-        rows.forEach(r => r.classList.toggle('now', r === e.target));
-        frame.classList.toggle('late', e.target.dataset.shot === 'live');
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    rows.forEach(r => io.observe(r));
+  if (day && frame) {
+    const rows = [...day.querySelectorAll('.clock li')], cap = frame.querySelector('figcaption');
+    let current = null, busy = false;
+    const pick = () => {
+      busy = false;
+      const line = innerHeight * 0.55;
+      let now = rows[0];
+      rows.forEach(r => { if (r.getBoundingClientRect().top < line) now = r; });
+      if (now === current) return;
+      current = now;
+      rows.forEach(r => r.classList.toggle('now', r === now));
+      const late = now.dataset.shot === 'live';
+      if (frame.classList.contains('late') !== late) {
+        frame.classList.toggle('late', late);
+        cap.classList.add('swap');
+        setTimeout(() => { cap.textContent = late ? cap.dataset.live : cap.dataset.prep; cap.classList.toggle('hot', late); cap.classList.remove('swap'); }, still.matches ? 0 : 250);
+      }
+    };
+    addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(pick); } }, { passive: true });
+    addEventListener('resize', pick);
     day.classList.add('on');
+    pick();
   }
 }
