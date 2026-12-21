@@ -313,7 +313,7 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .stack img{position:absolute;width:78%;border-radius:8px;border:1px solid rgba(155,167,183,.22);box-shadow:0 30px 70px rgba(4,6,10,.65),0 6px 18px rgba(4,6,10,.45);cursor:zoom-in;transform-origin:50% 50%;will-change:transform;background:var(--panel)}
 .stack .s3{right:0;top:0;width:64%;filter:brightness(.55) saturate(.8)}
 .stack .s2{left:10%;top:16%;width:70%;filter:brightness(.78)}
-.stack .s1{left:0;bottom:0;width:80%}
+.stack .s1{left:0;bottom:0;width:86%}
 .stack img:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
 .hero .works{margin-top:0;background:rgba(14,18,24,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @media (max-width:900px){.hero-grid{grid-template-columns:1fr;min-height:0;padding-top:40px;gap:36px}.stack{max-width:620px;width:100%}.hero-bg img{opacity:.5}.hero-bg::before{background:linear-gradient(180deg,rgba(14,18,24,.75) 0%,rgba(14,18,24,.55) 45%,var(--ground) 100%)}}
