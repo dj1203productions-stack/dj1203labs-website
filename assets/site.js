@@ -295,4 +295,19 @@
     day.classList.add('on');
     pick();
   }
+
+  // Features: the head photo settles in as it scrolls into view.
+  const settle = document.querySelector('.settle img');
+  if (settle) {
+    let wait = false;
+    const go = () => {
+      wait = false;
+      if (still.matches) { settle.style.transform = ''; return; }
+      const r = settle.parentElement.getBoundingClientRect(), p = Math.min(Math.max(1 - r.top / innerHeight, 0), 1);
+      settle.style.transform = 'scale(' + (1.12 - .12 * p).toFixed(3) + ')';
+    };
+    addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(go); } }, { passive: true });
+    addEventListener('resize', go);
+    go();
+  }
 }
