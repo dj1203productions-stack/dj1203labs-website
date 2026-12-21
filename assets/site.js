@@ -246,4 +246,42 @@
       seen.observe(svg);
     } else if (tip) { tip.hidden = false; setTimeout(() => placeTip(5), 50); }
   }
+
+  // Home: layered hero drifts at different speeds as you scroll.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const bg = document.querySelector('.hero-bg img'), layers = [...document.querySelectorAll('.stack img')];
+  if (bg && layers.length) {
+    const rate = { s1: -0.10, s2: -0.05, s3: -0.015 }, tilt = { s1: -6, s2: -8, s3: -10 };
+    let ticking = false;
+    const move = () => {
+      ticking = false;
+      const y = Math.min(scrollY, 1200), wide = innerWidth > 900;
+      if (still.matches) { bg.style.transform = ''; layers.forEach(l => { l.style.transform = ''; }); return; }
+      bg.style.transform = 'translate3d(0,' + (y * 0.28).toFixed(1) + 'px,0)';
+      layers.forEach(l => {
+        const k = l.classList[0], t = wide ? tilt[k] + Math.min(y / 60, 6) : 0;
+        l.style.transform = 'translate3d(0,' + (y * rate[k] * (wide ? 1 : .5)).toFixed(1) + 'px,0) rotateY(' + t.toFixed(2) + 'deg)';
+      });
+    };
+    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    if (still.addEventListener) still.addEventListener('change', ask);
+    move();
+  }
+
+  // Home: the photo beside the gig-day clock follows the time you're reading.
+  const day = document.querySelector('.day'), frame = day && day.querySelector('.frame');
+  if (day && frame && 'IntersectionObserver' in window) {
+    const rows = [...day.querySelectorAll('.clock li')];
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        rows.forEach(r => r.classList.toggle('now', r === e.target));
+        frame.classList.toggle('late', e.target.dataset.shot === 'live');
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    rows.forEach(r => io.observe(r));
+    day.classList.add('on');
+  }
 }

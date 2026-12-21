@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intuimix | DJ set builder for rekordbox and Serato DJ Pro</title>
-<meta name="claude:search" content="The home page for Intuimix, a desktop app from DJ1203 Labs that builds DJ sets from your own music library and sends them to rekordbox and Serato DJ Pro, with more DJ apps coming soon. Visitors can drag points on a live energy graph, see real app screenshots, check pricing and join the beta. Dark page with a blue-to-red energy waveform, like a DJ software product site.">
+<meta name="claude:search" content="The home page for Intuimix, a desktop app from DJ1203 Labs that builds DJ sets from your own music library and sends them to rekordbox and Serato DJ Pro, with more DJ apps coming soon. Visitors see layered screens from the app over a festival photo, drag points on a live energy graph, follow a gig day from prep to the dance floor, check pricing and join the beta. Dark navy page with orange accents and photos of DJs at weddings, clubs and outdoor events, like a DJ software product site.">
 <meta name="description" content="Intuimix is a DJ set builder and playlist generator for Windows and Mac. Build a set from your own library and send it to rekordbox, Serato DJ Pro, VirtualDJ, djay Pro or Traktor Pro with cue points added. Engine DJ arrives in the next update.">
 <link rel="canonical" href="https://dj1203labs.com/">
 <meta property="og:type" content="website">
@@ -45,7 +45,9 @@
 
 <main>
 <section class="hero" id="top">
-<div class="wrap">
+<div class="hero-bg" aria-hidden="true"><img src="assets/photo-festival.jpg" alt="" width="1195" height="796" fetchpriority="high"></div>
+<div class="wrap hero-grid">
+<div class="hero-copy">
 <img class="product" src="assets/intuimix-logo.svg" alt="Intuimix" width="280" height="54">
 <h1>Stop guessing what to play next.</h1>
 <p class="lede">Intuimix is a DJ set builder for working mobile DJs. Draw the night's energy, build a set from your own library, and send it straight to rekordbox, Serato, VirtualDJ, djay Pro and Traktor, with Engine DJ arriving in the next update. Cue points are added automatically.</p>
@@ -53,6 +55,19 @@
 <a class="btn btn-go" href="#beta">Join the beta</a>
 <a class="btn btn-alt" href="#how">See how it works</a>
 </div>
+</div>
+<div class="stack" aria-label="Three screens from the Intuimix beta">
+<img class="s3" data-zoom src="assets/screen-tools.jpg" width="1267" height="792" alt="Intuimix Tools menu open: Tag Fixer, Double Take, Intelicue, DJ apps and Convert a library, and Check my setup">
+<img class="s2" data-zoom src="assets/screen-tracks.jpg" width="1267" height="792" alt="Songs in an Intuimix set with key, BPM and energy, waveforms with cue points, and the Key Wheel showing which keys mix well">
+<img class="s1" data-zoom src="assets/screen-energy.jpg" width="1267" height="792" alt="The energy graph for a 55-song set in Intuimix, building from green to orange and red">
+</div>
+</div>
+<div class="works"><div class="wrap"><p class="works-label"><a href="dj-apps.html">Sends your sets to</a></p><ul class="apps"><li class="on"><b>rekordbox</b><span>Works now</span></li><li class="on"><b>Serato DJ Pro</b><span>Works now</span></li><li class="on"><b>VirtualDJ</b><span>Works now</span></li><li class="on"><b>djay Pro</b><span>Works now</span></li><li class="on"><b>Traktor Pro</b><span>Works now</span></li><li class="soon"><b>Engine DJ</b><span>Next update</span></li></ul><p class="note">Still in beta, so a few issues may turn up. Testers tell us, and we fix them through the beta.</p></div></div>
+</section>
+
+<section class="band try" id="try">
+<div class="wrap">
+<h2>Shape a night before you play it.</h2>
 <figure class="demo">
 <div class="demo-bar"><span><strong>Wedding reception</strong>, 6 PM to 10 PM, 58 songs</span><span id="energy-readout" aria-live="polite">Drag an orange point to reshape the night</span></div>
 <div class="plot"><span id="energy-tip" class="tip" hidden>Drag the points</span>
@@ -60,21 +75,42 @@
 <figcaption>Try it: drag any orange point up, down or sideways and the set follows. Every bar is a song, colored by its energy the same way Intuimix shows it. This is a demo set, not your library.</figcaption>
 </figure>
 </div>
-<div class="works"><div class="wrap"><p class="works-label"><a href="dj-apps.html">Sends your sets to</a></p><ul class="apps"><li class="on"><b>rekordbox</b><span>Works now</span></li><li class="on"><b>Serato DJ Pro</b><span>Works now</span></li><li class="on"><b>VirtualDJ</b><span>Works now</span></li><li class="on"><b>djay Pro</b><span>Works now</span></li><li class="on"><b>Traktor Pro</b><span>Works now</span></li><li class="soon"><b>Engine DJ</b><span>Next update</span></li></ul><p class="note">Still in beta, so a few issues may turn up. Testers tell us, and we fix them through the beta.</p></div></div>
 </section>
 
 <section class="band" id="how">
 <div class="wrap">
 <h2>Booked at 4. Playing at 10.</h2>
 <p class="lede">The call comes in late: a club night, 80 songs, and nothing planned. Here's the rest of your afternoon.</p>
+<div class="day">
 <ol class="clock">
-<li><time>4:00 PM</time><div><b>Tell it the gig</b><span>Wedding, club, bar or private party. Pick how the energy should move, from a slow build to peak time, and how many songs you need.</span></div></li>
-<li><time>4:01 PM</time><div><b>Get a full set</b><span>Intuimix picks songs from your own music that flow by key, BPM and energy, and draws the night as a graph you can read at a glance.</span></div></li>
-<li><time>4:15 PM</time><div><b>Make it yours</b><span>Tick songs on or off, swap any track, or drag the energy graph to reshape the night.</span></div></li>
-<li><time>4:20 PM</time><div><b>Send it to your DJ app</b><span>Press Send. The set lands in an Intuimix folder in your DJ app, cue points included, and the button turns green when it's there. <a href="dj-apps.html">See it in each app</a>.</span></div></li>
-<li><time>10:00 PM</time><div><b>Play</b><span>You mix it live, your way. The prep is already done.</span></div></li>
+<li data-shot="prep"><time>4:00 PM</time><div><b>Tell it the gig</b><span>Wedding, club, bar or private party. Pick how the energy should move, from a slow build to peak time, and how many songs you need.</span></div></li>
+<li data-shot="prep"><time>4:01 PM</time><div><b>Get a full set</b><span>Intuimix picks songs from your own music that flow by key, BPM and energy, and draws the night as a graph you can read at a glance.</span></div></li>
+<li data-shot="prep"><time>4:15 PM</time><div><b>Make it yours</b><span>Tick songs on or off, swap any track, or drag the energy graph to reshape the night.</span></div></li>
+<li data-shot="prep"><time>4:20 PM</time><div><b>Send it to your DJ app</b><span>Press Send. The set lands in an Intuimix folder in your DJ app, cue points included, and the button turns green when it's there. <a href="dj-apps.html">See it in each app</a>.</span></div></li>
+<li data-shot="live"><time>10:00 PM</time><div><b>Play</b><span>You mix it live, your way. The prep is already done.</span></div></li>
 </ol>
+<figure class="frame" aria-live="off">
+<div class="frame-pics">
+<img class="prep" src="assets/photo-prep.jpg" width="1195" height="796" loading="lazy" alt="A DJ's laptop with the music library open, next to a mixer, before the gig">
+<img class="live" src="assets/photo-live.jpg" width="1197" height="798" loading="lazy" alt="A DJ with both hands up behind the decks, two laptops lit in front of a packed room">
+</div>
+<figcaption><span class="cap-prep">4 PM. The prep happens on your laptop.</span><span class="cap-live">10 PM. The part you were hired for.</span></figcaption>
+</figure>
+</div>
 <p class="note after">The first time only: point Intuimix at your music folders and let it analyze what's there.</p>
+</div>
+</section>
+
+<section class="band rooms" id="rooms">
+<div class="wrap">
+<h2>Every room plays different.</h2>
+<p class="lede">A wedding wants dinner music, a first dance and a full floor by the cake. A club wants peak time to land when the room is ready. Tell Intuimix the gig and pick how the energy should move.</p>
+<div class="room-row">
+<figure><img src="assets/photo-wedding.jpg" width="1041" height="694" loading="lazy" alt="A bride and groom dancing at their reception, the DJ booth and laptop behind them"><figcaption><b>Weddings</b> Dinner, the first dance, then a floor that stays full.</figcaption></figure>
+<figure><img src="assets/photo-club.jpg" width="1197" height="798" loading="lazy" alt="A DJ in headphones with one arm up, facing a packed club floor"><figcaption><b>Clubs and bars</b> Warm up, hold the room, then peak time on cue.</figcaption></figure>
+<figure><img src="assets/photo-outdoor.jpg" width="1197" height="798" loading="lazy" alt="A DJ controller and a laptop running DJ software on an outdoor stage, with a crowd below"><figcaption><b>Outdoor and community events</b> All ages, long hours, one set that keeps moving.</figcaption></figure>
+</div>
+<p class="note credit">Stock photos from Pexels. The screens on this page are from the Intuimix beta.</p>
 </div>
 </section>
 
