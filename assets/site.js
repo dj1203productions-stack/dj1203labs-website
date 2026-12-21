@@ -279,11 +279,12 @@
       e.preventDefault();
       dragging = n;
       svg.classList.add('dragging');
+      rows.forEach((li, j) => li.classList.toggle('hot', j === n));
       try { svg.setPointerCapture(e.pointerId); } catch (err) {}
       move(n, 0, yAt(e.clientY));
     });
     svg.addEventListener('pointermove', e => { if (dragging >= 0) move(dragging, 0, yAt(e.clientY)); });
-    const drop = () => { dragging = -1; svg.classList.remove('dragging'); };
+    const drop = () => { dragging = -1; svg.classList.remove('dragging'); rows.forEach(li => li.classList.remove('hot')); };
     svg.addEventListener('pointerup', drop);
     svg.addEventListener('pointercancel', drop);
     handles.forEach((g, n) => {
