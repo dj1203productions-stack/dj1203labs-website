@@ -348,3 +348,4 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .credit{margin-top:28px}
 @media (max-width:820px){.room-row{grid-template-columns:1fr;gap:32px}.room-row figure:nth-child(n){margin-top:0}.room-row img{max-width:620px}}
 @media (prefers-reduced-motion:reduce){.hero-bg img,.stack img{transform:none!important}}
+.works .note{grid-column:1/-1}
