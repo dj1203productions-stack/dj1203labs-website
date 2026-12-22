@@ -432,9 +432,11 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .app-body{padding-top:14px}
 .app-from{margin-top:10px;padding:9px 12px;font-size:14px}
 .app-stats{margin:10px 0}
-.app-demo #energy{height:200px}
-.demo-list{margin-top:10px}
-.demo-list li{grid-template-columns:24px minmax(0,1fr) auto auto auto;column-gap:8px;padding:7px 2px}
+.app-demo #energy{height:180px}
+.app-graph{padding:10px 8px 2px}
+.app-graph-head{font-size:12px;padding-bottom:2px}
+.demo-list{margin-top:8px}
+.demo-list li{grid-template-columns:24px minmax(0,1fr) auto auto auto;column-gap:8px;padding:5px 2px}
 .demo-list .n{grid-row:auto;font-size:14px}
 .demo-list .art,.demo-list .song i,.demo-list .en small,.demo-list .meter,.demo-list .fit,.demo-list .len{display:none}
 .demo-list .song b{font-size:15px}
