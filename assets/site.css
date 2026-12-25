@@ -194,8 +194,8 @@ h1,h2{text-wrap:balance}
 .brand{font-stretch:125%;font-weight:800;font-size:21px;color:var(--text);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .brand:hover{color:#fff}
 .brand span{color:var(--spark);font-weight:600}
-.hero .product{width:280px;margin:0 0 26px}
-@media (max-width:600px){.brand{font-size:18px}.hero .product{width:210px;margin-bottom:18px}}
+.hero .product{width:385px;margin:0 0 26px}
+@media (max-width:600px){.brand{font-size:18px}.hero .product{width:289px;margin-bottom:18px}}
 
 /* text pages: beta, help, legal, changelog */
 .doc{padding:64px 0 24px}
@@ -382,6 +382,7 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .app-win{border:1px solid #2a3442;border-radius:14px;background:#0f141b;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
 .app-top{display:flex;align-items:center;gap:18px;padding:10px 16px;border-bottom:1px solid #222b37;font-size:14px;color:#c7d0dc;overflow:hidden;white-space:nowrap}
 .app-top img{flex:none}
+@media (min-width:721px) and (max-width:860px){.app-top img{width:104px}}
 .app-top .tabs{display:flex;gap:4px}
 .app-top .tabs span{padding:6px 12px;border-radius:8px}
 .app-top .tabs .on{background:#3a2416;color:#ff9a4d;font-weight:600}
