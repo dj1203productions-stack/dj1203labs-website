@@ -9,6 +9,17 @@
     fetch('pro.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(j => { if (j && j.open === true) location.replace('index.html#pricing'); }).catch(() => {});
   }
 
+  // Intuimix Free opens at midnight, Indianapolis time, as January 1, 2027 begins (05:00 UTC), by itself. Until then every
+  // page shows its data-until="free" parts; from then on its data-from="free" parts. Nothing else has to run at midnight.
+  const OPENS = Date.UTC(2027, 0, 1, 5, 0, 0);
+  const freeSwitch = () => {
+    const open = Date.now() >= OPENS;
+    document.querySelectorAll('[data-from="free"]').forEach(e => { e.hidden = !open; });
+    document.querySelectorAll('[data-until="free"]').forEach(e => { e.hidden = open; });
+    if (!open) setTimeout(freeSwitch, Math.min(OPENS - Date.now() + 200, 3600000));
+  };
+  freeSwitch();
+
   // Close the mobile menu when tapping outside it or on a link.
   document.addEventListener('click', e => {
     document.querySelectorAll('details.burger[open]').forEach(d => {

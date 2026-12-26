@@ -449,3 +449,4 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .demo-list li{box-shadow:inset 3px 0 0 transparent;transition:box-shadow .15s}
 .demo-list li.hot{box-shadow:inset 3px 0 0 var(--spark);background:rgba(255,122,26,.08)}
 @keyframes swapin{from{background:rgba(255,122,26,.32)}to{background:transparent}}
+[hidden]{display:none!important}
