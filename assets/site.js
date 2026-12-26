@@ -16,6 +16,9 @@
     const open = Date.now() >= OPENS;
     document.querySelectorAll('[data-from="free"]').forEach(e => { e.hidden = !open; });
     document.querySelectorAll('[data-until="free"]').forEach(e => { e.hidden = open; });
+    /* the footer's year keeps up by itself (Indiana time): 2026 until New Year, then 2026-2027 */
+    const year = new Date(Date.now() - 5 * 3600000).getUTCFullYear(), foot = document.querySelector('.foot .legal');
+    if (foot && year > 2026 && foot.firstChild) foot.firstChild.nodeValue = foot.firstChild.nodeValue.replace(/© 2026(-\d+)?/, '© 2026-' + year);
     if (!open) setTimeout(freeSwitch, Math.min(OPENS - Date.now() + 200, 3600000));
   };
   freeSwitch();
