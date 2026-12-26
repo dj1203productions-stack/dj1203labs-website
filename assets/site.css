@@ -210,6 +210,7 @@ h1,h2{text-wrap:balance}
 .doc li{margin:6px 0}
 .doc .lede{margin-bottom:8px}
 .doc .btns{margin-top:22px}
+.doc .btns+.note{margin-top:14px}
 .steps{list-style:none;counter-reset:s;margin:40px 0 0;padding:0}
 .steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px;padding:28px 0;border-top:1px solid var(--line);margin:0}
 .steps li:last-child{border-bottom:1px solid var(--line)}

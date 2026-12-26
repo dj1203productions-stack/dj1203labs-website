@@ -3,6 +3,12 @@
   const moved = { '#next': 'labs.html#next', '#labs': 'labs.html', '#flare-packs': 'flare-packs.html' };
   if (moved[location.hash] && document.body.dataset.page === 'home') location.replace(moved[location.hash]);
 
+  // Get Pro in Intuimix Free opens beta.html?get=pro. Until Pro sign-ups open that is this beta page; the day pro.json says
+  // "open": true, it goes on to the plans, and the buttons in the app change from Join the beta to Get Pro.
+  if (/(^|[?&])get=pro(&|$)/.test(location.search) && /beta/.test(location.pathname)) {
+    fetch('pro.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(j => { if (j && j.open === true) location.replace('index.html#pricing'); }).catch(() => {});
+  }
+
   // Close the mobile menu when tapping outside it or on a link.
   document.addEventListener('click', e => {
     document.querySelectorAll('details.burger[open]').forEach(d => {
