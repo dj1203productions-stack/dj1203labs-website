@@ -474,3 +474,32 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .made li>*,.made li:first-child>*{align-items:center;gap:5px;padding:11px 3px 12px;text-align:center}
 .made span.name{align-items:center}.made span.name img{height:auto}.made li:nth-child(n+4) .name{min-height:27px}.made .what{font-size:13px}.made li:nth-child(n+4) .what{padding:0 6px}}
 @media (max-width:350px){.made span.name img:first-child{width:84px}.made .what{font-size:12px}}
+[hidden]{display:none!important}
+
+/* beta page: the sign-up box, and the key when it lands */
+.keyarea,.keyput{grid-column:2;margin-top:18px}
+.keyarea label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.keyrow{display:flex;max-width:560px;border:1px solid #3a4658;border-radius:8px;background:var(--panel);transition:border-color .15s}
+.keyrow:focus-within{border-color:var(--signal)}
+.keyrow input{flex:1;min-width:0;height:54px;padding:0 16px;border:0;background:none;color:var(--text);font:400 17px var(--wide);border-radius:8px 0 0 8px}
+.keyrow input:focus{outline:none}
+.keyrow .btn{border:0;min-height:54px;border-radius:0 7px 7px 0}
+.keyrow .btn:disabled{cursor:progress;opacity:.75}
+.busy .keyrow{border-color:var(--spark)}
+.keysay{margin-top:12px!important;font-size:16px;max-width:60ch;min-height:1.6em}
+.keysay.bad{color:#ffb98a!important}
+.keycard{max-width:560px;border-top:3px solid var(--spark);background:var(--panel);padding:0 20px 18px}
+.keybars{display:flex;align-items:flex-end;gap:3px;height:64px;padding-top:14px}
+.keybars i{flex:1;background:hsl(var(--h) 78% 58%);transform-origin:bottom;animation:keyrise .45s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes keyrise{from{transform:scaleY(0)}}
+.keylabel{margin-top:16px!important;font-size:14px;color:var(--mute)!important}
+.keytext{margin-top:4px!important;font:600 19px/1.4 ui-monospace,Consolas,Menlo,monospace;color:var(--text)!important;overflow-wrap:anywhere}
+.keytext:focus{outline:none}
+.keycopy{margin-top:12px;padding:6px 0;background:none;border:0;color:var(--spark-hi);font:600 15px var(--wide);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.keyput .note{margin-top:12px;max-width:72ch}
+.keyput .btn{border:0}
+.keyput h3{margin:0 0 14px;font-size:20px}
+.steps .keyhow{margin:18px 0 0;padding-left:22px;list-style:decimal}
+.steps .keyhow li{display:list-item;margin:0 0 8px;padding:0;border:0;counter-increment:none}
+.steps .keyhow li::before{content:none}
+@media (max-width:520px){.keyrow{display:block;border:0;background:none}.keyrow input{width:100%;border:1px solid #3a4658;border-radius:8px;background:var(--panel)}.keyrow input:focus{border-color:var(--signal)}.keyrow .btn{width:100%;justify-content:center;border-radius:8px;margin-top:10px}.keytext{font-size:17px}}
