@@ -34,6 +34,8 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;font-family:inherit}
 .btn-go{background:var(--spark);color:#1a0e05}
 .btn-go:hover{background:var(--spark-hi);color:#1a0e05}
+.btn-free{background:var(--signal);color:#06121f}
+.btn-free:hover{background:#79bbff;color:#06121f}
 .btn-alt{border:1px solid var(--signal);color:var(--text);background:none}
 .btn-alt:hover{background:rgba(77,163,255,.1);color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
