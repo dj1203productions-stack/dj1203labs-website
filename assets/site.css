@@ -497,6 +497,7 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .keytext:focus{outline:none}
 .keycopy{margin-top:12px;padding:6px 0;background:none;border:0;color:var(--spark-hi);font:600 15px var(--wide);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .keyput .note{margin-top:12px;max-width:72ch}
+.keyput .btn{border:0}
 .keyput h3{margin:0 0 14px;font-size:20px}
 .steps .keyhow{margin:18px 0 0;padding-left:22px;list-style:decimal}
 .steps .keyhow li{display:list-item;margin:0 0 8px;padding:0;border:0;counter-increment:none}
