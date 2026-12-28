@@ -49,21 +49,38 @@
 <p class="note" data-from="free" hidden>Only want to build and send sets? <a href="free.html">Intuimix Free</a> needs no key.</p>
 
 <ol class="steps">
-<li>
+<li id="get-key">
 <div><h2>Get your free beta key</h2>
-<p>Sign up in a minute and your key arrives by email. Each key works on 2 computers. Intuimix asks for it the first time it opens.</p></div>
-<div class="btns"><a class="btn btn-go" href="https://buy.polar.sh/polar_cl_9qey373an68HAkk1N8zbfA63eZmSYTELn9FiD1qggrz">Get my beta key</a></div>
+<p data-key-old>Sign up in a minute and your key arrives by email. Each key works on 2 computers.</p>
+<p id="key-lead" data-key-new hidden>Type your email and your key shows up right here. A copy goes to your inbox too. Each key works on 2 computers.</p></div>
+<div class="btns" data-key-old><a class="btn btn-go" href="https://buy.polar.sh/polar_cl_9qey373an68HAkk1N8zbfA63eZmSYTELn9FiD1qggrz">Get my beta key</a></div>
+<div class="keyarea ph-no-capture" data-key-new hidden>
+<form id="key-form" novalidate>
+<label for="key-email">Your email</label>
+<div class="keyrow"><input id="key-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-describedby="key-say"><button class="btn btn-go" type="submit">Get my key</button></div>
+</form>
+<div class="keycard" id="key-card" hidden>
+<div class="keybars" id="key-bars" aria-hidden="true"></div>
+<p class="keylabel" id="key-label">Your beta key</p>
+<p class="keytext" id="key-text" tabindex="-1" aria-labelledby="key-label"></p>
+<button class="keycopy" id="key-copy" type="button">Copy it</button>
+</div>
+<p class="keysay" id="key-say" role="status"></p>
+<div id="key-check"></div>
+</div>
 </li>
 <li>
 <div><h2>Download Intuimix</h2>
 <p><b>Windows</b> 10 or newer, 64-bit. <b>Mac</b>: open the Apple menu, then About This Mac. If it says Apple M1 or newer, use Apple chip. If it says Intel, use Intel.</p></div>
-<div class="btns"><a class="btn btn-go" href="https://github.com/dj1203productions-stack/intuimix-releases/releases/latest/download/Intuimix-Windows.exe">Download for Windows</a><a class="btn btn-go" href="https://github.com/dj1203productions-stack/intuimix-releases/releases/latest/download/Intuimix-Mac-Apple-chip.dmg">Mac (Apple chip)</a><a class="btn btn-alt" href="https://github.com/dj1203productions-stack/intuimix-releases/releases/latest/download/Intuimix-Mac-Intel.dmg">Mac (Intel)</a></div>
+<div class="btns" id="downloads"><a class="btn btn-go" href="https://github.com/dj1203productions-stack/intuimix-releases/releases/latest/download/Intuimix-Windows.exe">Download for Windows</a><a class="btn btn-go" href="https://github.com/dj1203productions-stack/intuimix-releases/releases/latest/download/Intuimix-Mac-Apple-chip.dmg">Mac (Apple chip)</a><a class="btn btn-alt" href="https://github.com/dj1203productions-stack/intuimix-releases/releases/latest/download/Intuimix-Mac-Intel.dmg">Mac (Intel)</a></div>
 </li>
-<li>
+<li id="put-key">
 <div><h2>Install and open it</h2>
 <p><b>Windows:</b> open the downloaded file and Intuimix installs and opens by itself. It's signed by DJ1203 Labs. For the first few weeks Windows may still show "Windows protected your PC" to some people while it learns the new signature: click <b>More info</b>, then <b>Run anyway</b>.</p>
 <p><b>Mac:</b> open the downloaded file and drag Intuimix into Applications. It's signed and checked by Apple, so it opens normally.</p>
 <p class="note">Your music stays on your computer. Here is <a href="privacy.html#the-intuimix-app">everything Intuimix sends online, and when</a>. Trying it in a virtual machine first is welcome.</p></div>
+<div class="keyput ph-no-capture" id="key-put" hidden><a class="btn btn-go" id="key-open">Put my key in Intuimix</a>
+<p class="note">Press this once Intuimix is installed. It opens with your key filled in, and you press Activate. You can also paste the key yourself under Settings, Free or Pro.</p></div>
 </li>
 </ol>
 
@@ -92,6 +109,7 @@
 </div>
 </footer>
 
+<script src="assets/key.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
