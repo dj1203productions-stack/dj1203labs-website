@@ -1,0 +1,229 @@
+/* Flare Bridge and Flare Packs, DJ1203 Labs. Lettering and pictures are our own. */
+@font-face{font-family:"Flare Sign";font-weight:500;font-display:swap;src:url(fonts/flare-sign-500.woff2) format("woff2")}
+@font-face{font-family:"Flare Sign";font-weight:800;font-display:swap;src:url(fonts/flare-sign-800.woff2) format("woff2")}
+:root{color-scheme:dark;--ground:#0a0f1e;--panel:#121929;--line:#2c3853;--text:#f7f9f4;--mute:#b7c4de;--ink:#15120a;--yellow:#ffd226;--cyan:#23c8ff;--pink:#ff3ea5;--red:#ff3b47;--blue:#2f8bff;--violet:#c04bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:92px}
+body{margin:0;background:var(--ground);color:var(--text);font:500 17px/1.55 "Flare Sign",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,figure,ul,ol{margin:0}
+h1,h2,h3{font-weight:800;line-height:1.12;text-wrap:balance}
+b{font-weight:800}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{--gut:24px;max-width:1160px;margin:0 auto;padding:0 var(--gut)}
+.lede{color:var(--mute);font-size:19px;max-width:58ch}
+.preview{padding:10px 24px;background:#f7f9f4;color:var(--ink);font-size:14px;line-height:1.4;text-align:center}
+
+/* one part at a time */
+.js .view:not(.now){display:none}
+h1:focus,h2:focus{outline:none}
+
+/* header: the menu is a row of road signs, always in view */
+.top{position:sticky;top:0;z-index:40;background:#050a15;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:28px;line-height:1.2;text-decoration:none;white-space:nowrap}
+.brand img{width:54px;height:54px}
+.brand span{padding:.08em 0 .1em;background:linear-gradient(90deg,var(--from) 8%,var(--mid) 52%,var(--to) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 9px var(--glow))}
+.menu{display:flex;gap:14px}
+.menu a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:9px 20px;border-radius:11px;background:linear-gradient(#06976a,#007a54 50%,#005d40);box-shadow:inset 0 0 0 3px #006c4a,inset 0 0 0 5px #f7f9f4;color:#fff;font-weight:800;font-size:18px;line-height:1.15;text-align:center;text-decoration:none}
+.menu a:hover{background:#0a8c63}
+/* the open part: same green board, lit with a yellow edge */
+.menu a[aria-current]{box-shadow:inset 0 0 0 3px #006c4a,inset 0 0 0 5px #f7f9f4,0 0 0 3px var(--yellow),0 0 18px 3px rgba(255,210,38,.6)}
+/* the green sign: everything you choose or read first stands on one */
+.sign{position:relative;border-radius:18px;padding:34px 36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='12.12'%3E%3Cpath d='M0 0L3.5 2.02L7 0M3.5 2.02V6.06M0 8.08L3.5 6.06L7 8.08M0 8.08V12.12M7 8.08V12.12' fill='none' stroke='%23fff' stroke-width='.55' opacity='.1'/%3E%3C/svg%3E"),linear-gradient(112deg,rgba(255,255,255,.15),rgba(255,255,255,.03) 42%,transparent 42.2%),linear-gradient(#06976a,#007a54 50%,#005d40);box-shadow:0 0 30px rgba(25,224,160,.4),0 12px 26px rgba(0,0,0,.5)}
+.sign::before{content:"";position:absolute;inset:6px;border:3px solid #f7f9f4;border-radius:13px;pointer-events:none}
+
+/* the two names in their own glowing colors, on a dark panel so they read on green */
+.plate{display:inline-block;padding:.3em .55em .28em;border-radius:8px;background:#0a0e18;box-shadow:0 0 0 2px #f7f9f4;font-weight:800;line-height:1.1;white-space:nowrap}
+.plate>span{background:linear-gradient(90deg,var(--from) 8%,var(--mid) 52%,var(--to) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 5px var(--glow))}
+.is-bridge{--from:#23c8ff;--mid:#7fa8ff;--to:#ff3ea5;--glow:rgba(80,140,255,.5)}
+.is-packs{--from:#ff3b47;--mid:#c04bff;--to:#2f8bff;--glow:rgba(192,75,255,.55)}
+.nb{white-space:nowrap}
+
+/* buttons, as on the app's own sign */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:11px;font-weight:800;font-size:18px;line-height:1.1;text-decoration:none;white-space:nowrap}
+.btn-go{background:linear-gradient(#ffe052,#ffc50f);color:var(--ink);box-shadow:inset 0 0 0 3px #ffe67a,inset 0 0 0 5px var(--ink)}
+.btn-alt{background:#06402d;color:#fff;box-shadow:inset 0 0 0 2px #bfe5d6}
+a.btn-alt:hover{background:#0a5a40}
+.btn[aria-disabled]{cursor:default}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:0 0 20px}
+.sky{position:absolute;z-index:-1;top:0;left:50%;width:max(100%,1180px);transform:translateX(-50%)}
+.sky img{width:100%}
+.gantry{--drop:clamp(150px,14.2vw,270px);position:relative;padding-top:var(--drop)}
+.gantry::before,.gantry::after{content:"";position:absolute;z-index:-1;left:50%;width:max(65.8vw,776px);transform:translateX(-50%);height:12px;border-radius:4px;background:linear-gradient(#8fa1c4,#56678a 35%,#1e2942)}
+.gantry::before{top:calc(var(--drop) + 44px)}
+.gantry::after{bottom:44px}
+.gantry>.sign{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:14px 36px;align-items:center}
+.hero h1{font-size:clamp(31px,3.9vw,49px)}
+.gantry .sign p{margin-top:14px;font-size:19px;line-height:1.45;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:24px}
+
+/* .tab: a yellow exit tab on top of a sign */
+.lead .tab{text-wrap:balance;right:22px;padding:10px 20px 8px;font-size:20px}
+.lead .tab+div{min-width:0}
+/* the two ways it works: DJ apps joined to SoundSwitch by a road */
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:980px;margin:34px auto 0}
+.ways .sign{padding:30px 30px 32px}
+.ways h2{font-size:clamp(23px,2.4vw,28px);margin-bottom:16px}
+.ways p{margin-top:18px;font-size:17px;line-height:1.45}
+.route{display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:center}
+.route+.route{margin-top:10px}
+.route b{padding:.5em .75em .45em;border-radius:9px;background:#0a0e18;box-shadow:0 0 0 2px #f7f9f4;font-size:18px;line-height:1.3}
+.route i{height:20px;border:solid #56678a;border-width:2px 0;background:repeating-linear-gradient(90deg,var(--yellow) 0 13px,transparent 13px 24px) 5px 50%/100% 3px no-repeat,#222837}
+.ways+.fine{margin-top:22px}
+h2{font-size:clamp(29px,3.7vw,44px)}
+
+/* prices, four signs on one bar */
+.exits{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:60px}
+.exits::before{content:"";position:absolute;left:-24px;right:-24px;top:46%;height:12px;border-radius:4px;background:linear-gradient(#8fa1c4,#56678a 35%,#1e2942)}
+.exits .sign{display:flex;flex-direction:column;padding:28px 24px 26px}
+.exits h3{font-size:21px;line-height:2.15;min-height:4.3em}
+.exits .cost{margin-top:10px;font-weight:800;font-size:52px;line-height:1}
+.exits .what{margin:14px 0 24px;font-size:16px;line-height:1.45}
+.exits .btn{margin-top:auto;width:100%;padding:0 10px;font-size:17px}
+.tab{position:absolute;right:14px;bottom:calc(100% + 3px);padding:7px 14px 6px;border-radius:9px;background:linear-gradient(#ffe052,#ffc50f);color:var(--ink);font-weight:800;font-size:16px;line-height:1.2;box-shadow:inset 0 0 0 2px var(--ink),0 0 0 2px #ffd226}
+
+/* the sign that names each part, hung on the bridge */
+.gantry .head{grid-template-columns:auto minmax(0,1fr);gap:14px 40px;padding:32px 40px}
+.head h2{font-size:clamp(27px,3.2vw,40px)}
+.head h2 .plate{font-size:clamp(33px,4.4vw,56px);padding:.24em .42em .22em;border-radius:14px;box-shadow:0 0 0 3px #f7f9f4}
+.gantry .head p{margin:0;font-size:19px}
+.with-logo{display:flex;align-items:center;gap:18px}.with-logo img{width:104px;height:104px;flex:none}
+
+/* the app's dark panel: pictures and their words live in it */
+.card,.box,details.sec>div{border:2px solid #3a4965;border-radius:16px;background:linear-gradient(#121a2c,#0a0f1c);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.card{overflow:hidden}
+.card .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.card img{width:100%}
+.say{padding:20px 26px 24px;border-top:2px solid #26324a;color:var(--mute)}
+.say h3{color:#fff;font-size:25px}
+.say p{margin-top:8px;max-width:70ch}
+.wrap>.shot{max-width:980px;margin:36px auto 0}
+
+/* one picture at a time, chosen on a green sign like the app's settings */
+.pick,.box,.on{max-width:980px;margin-left:auto;margin-right:auto}
+.pick{display:grid;grid-template-columns:232px minmax(0,1fr);gap:20px;align-items:start;margin-top:36px}
+.tabs{display:grid;gap:4px;padding:22px 18px}
+.tabs button{padding:17px 16px;border:0;border-radius:8px;background:none;color:#fff;font:800 19px/1.1 "Flare Sign",system-ui,sans-serif;text-align:left;cursor:pointer;position:relative}
+.tabs button:hover{background:rgba(6,64,45,.6)}
+.tabs button[aria-selected=true]{background:linear-gradient(#ffe052,#ffc50f);color:var(--ink)}
+.js .pick .card:not(.now){display:none}
+
+/* small green signs that lead on */
+.on{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.go{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:11px;background:linear-gradient(#06976a,#007a54 50%,#005d40);box-shadow:inset 0 0 0 3px #006c4a,inset 0 0 0 5px #f7f9f4,0 0 16px rgba(25,224,160,.3);color:#fff;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}
+.go:hover{background:#0a8c63}
+
+/* what every style gets */
+.box{margin-top:36px;padding:22px 26px 26px}
+.parts-t{font-size:21px}
+.parts{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.parts li{padding:15px 6px;border-radius:7px;background:var(--c);color:#fff;font-weight:800;font-size:15px;line-height:1.15;text-align:center}
+
+/* exit signs that open; the open one turns yellow and its answer hangs under it */
+.folds{display:grid;gap:16px;margin:36px auto 0;max-width:980px}
+.folds.one{margin-top:28px}
+details.sec>summary{position:relative;list-style:none;cursor:pointer;display:flex;align-items:center;min-height:70px;padding:14px 84px 14px 28px;border-radius:14px;background:linear-gradient(112deg,rgba(255,255,255,.15),rgba(255,255,255,.03) 42%,transparent 42.2%),linear-gradient(#06976a,#007a54 50%,#005d40);box-shadow:inset 0 0 0 4px #006c4a,inset 0 0 0 7px #f7f9f4,0 0 18px rgba(25,224,160,.32),0 8px 18px rgba(0,0,0,.45);font-weight:800;font-size:21px;line-height:1.2}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"";position:absolute;right:18px;top:50%;width:46px;height:38px;margin-top:-19px;border-radius:8px;background:#06402d;box-shadow:inset 0 0 0 2px #bfe5d6}
+details.sec>summary::after{content:"";position:absolute;right:35px;top:50%;width:9px;height:9px;margin-top:-8px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+details.sec[open]>summary{background:linear-gradient(#ffe052,#ffc50f);box-shadow:inset 0 0 0 4px #ffd226,inset 0 0 0 7px var(--ink),0 0 20px rgba(255,210,38,.4);color:var(--ink)}
+details.sec[open]>summary::before{background:var(--ink);box-shadow:none}
+details.sec[open]>summary::after{margin-top:-2px;transform:rotate(225deg)}
+details.sec>div{position:relative;margin:16px 14px 6px;padding:22px 26px 24px;color:var(--mute)}
+details.sec>div::before{content:"";position:absolute;left:40px;right:40px;top:-18px;height:18px;border:solid #7387ac;border-width:0 8px}
+details.sec h4{margin:26px 0 0;font-size:19px;font-weight:800;color:var(--yellow)}
+details.sec h4:first-child{margin-top:0}
+details.sec p+p,details.sec .steps+p{margin-top:14px}
+details.sec b{color:#fff}
+.list{padding:0;list-style:none}
+.list li{padding:12px 0;border-top:1px solid #26324a}
+.list li:first-child{border-top:0;padding-top:0}
+.list li:last-child{padding-bottom:0}
+details.sec h4+p{margin-top:7px}
+.note{margin-bottom:22px;padding:16px 18px;border:2px solid var(--yellow);border-radius:12px}
+.app{margin-top:14px;scroll-margin-top:inherit}
+.app>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:12px 22px;border-radius:12px;background:linear-gradient(#3d78d8,#2456ad);box-shadow:inset 0 0 0 3px #1c468f,inset 0 0 0 5px #f7f9f4;color:#fff;font-weight:800;font-size:19px}
+.app>summary::-webkit-details-marker{display:none}
+.app>summary::after{content:"";width:9px;height:9px;margin:-5px 6px 0 14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.app[open]>summary::after{margin-top:6px;transform:rotate(225deg)}
+.app>div{padding:20px 2px 12px}
+.app+p{margin-top:20px}
+.note a,.app a{color:var(--yellow);font-weight:800}
+.test{padding:12px 16px;border-radius:10px;background:var(--yellow);color:var(--ink)}
+details.sec .test b{color:var(--ink)}
+.test .vals{border-color:var(--ink)}.test .vals div{background:#fff3b8}.test .vals dt,.test .vals dd{color:var(--ink)}.test .vals div+div{border-top-color:var(--ink)}
+.dots{margin:10px 0 0;padding:0 0 0 20px}.dots li{padding:4px 0}.dots+p,.dots+h4{margin-top:16px}.dots li::marker{color:var(--yellow)}
+#legal a,.fine a{color:var(--yellow);font-weight:800}
+.fine{max-width:980px;margin:28px auto 0;color:#dce5f5;font-size:16px}.fine a{margin-right:12px;white-space:nowrap}
+.when{display:inline-block;margin-right:6px;padding:3px 9px 4px;border-radius:6px;background:#26324a;color:#fff;font-size:15px;vertical-align:2px}
+.when.every{background:var(--yellow);color:var(--ink)}
+.vals{margin:10px 0 6px;border:2px solid #3a4965;border-radius:10px;overflow:hidden}
+.vals div{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:8px 12px}
+.vals div+div{border-top:1px solid #26324a}
+.vals dt{color:var(--mute)}.vals dd{margin:0;color:#fff;font-weight:800}
+.steps{list-style:none;counter-reset:s;margin-top:12px;padding:0}
+.steps:first-child{margin-top:0}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 44px;min-height:38px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:4px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:800;font-size:16px;line-height:1}
+
+/* the road at the foot of every part */
+.foot{margin-top:64px;padding:0 0 36px;color:var(--mute);font-size:15px}
+.foot p{margin-top:16px;max-width:96ch}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 26px;padding-top:20px}.foot nav a{padding:9px 0;color:#fff;font-weight:800;font-size:16px}
+.road{height:58px;border:solid #56678a;border-width:2px 0;background:repeating-linear-gradient(90deg,var(--yellow) 0 34px,transparent 34px 62px) 0 50%/100% 4px no-repeat,linear-gradient(#2d3445,#222837 50%,#171b27)}
+.road img{width:360px;max-width:none;height:52px;margin-left:max(8vw,calc(50% - 560px))}
+
+.big{width:min(1440px,96vw);max-width:none;max-height:94vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:#fff;overflow:hidden}
+.big[open]{display:flex;flex-direction:column}
+.big::backdrop{background:rgba(0,0,0,.82)}
+.big>button{align-self:flex-end;margin:10px;padding:11px 20px;border:2px solid var(--line);border-radius:9px;background:none;color:inherit;font:inherit;cursor:pointer}
+.big>div{overflow:auto}
+.big img{margin:0 auto;max-width:none;width:1080px}
+@media (min-width:900px){.big img{width:auto;max-width:100%;max-height:calc(94vh - 72px)}}
+
+@media (max-width:1040px){.exits{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}.exits::before{display:none}.exits h3{min-height:0}}
+@media (max-width:820px){.menu{gap:11px}.menu a{padding:9px 14px;font-size:16px}.brand{gap:9px;font-size:24px}.brand img{width:48px;height:48px}
+.parts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pick{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:24px}
+.tabs{grid-auto-flow:column;grid-auto-columns:auto;gap:4px;padding:12px}
+.tabs button{padding:14px 6px;text-align:center;font-size:17px;white-space:nowrap}
+.gantry .head{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+body{font-size:16px}.wrap{--gut:16px}html{scroll-padding-top:134px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.top{top:-54px}.top .wrap{--gut:10px;display:block;height:auto}
+.brand{height:54px;padding:0 4px;gap:10px;font-size:25px}.brand img{width:44px;height:44px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:3px 0 11px}.menu a{min-height:50px;padding:10px 14px;font-size:clamp(17px,4.7vw,20px)}
+.sky{width:100%}
+.gantry{--drop:31vw}
+.gantry::before,.gantry::after{width:84vw}
+.gantry .sign{grid-template-columns:minmax(0,1fr);padding:26px 24px 28px}
+.gantry .mark{display:none}
+.lead .tab{left:10px;right:10px;padding:9px 10px 7px;font-size:clamp(14px,4.15vw,17px);text-align:center}.gantry.lead{--drop:39vw}
+.gantry .sign>div{display:flex;flex-direction:column}
+.hero h1{font-size:30px}.gantry .sign p{font-size:17px}
+.btns{margin:24px 0 0;order:3}.btns .btn{width:100%}.more{display:none}
+.gantry .head{gap:12px;padding:24px 24px 25px}
+.head h2{font-size:27px}.head h2 .plate{font-size:32px;border-radius:11px}.with-logo{gap:12px}.with-logo img{width:72px;height:72px}.head .with-logo .plate{font-size:clamp(26px,7.6vw,32px)}
+.wrap>.shot{margin-top:24px}
+.ways{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}.ways .sign{padding:23px 22px 24px}.ways h2{margin-bottom:13px}.ways p{margin-top:14px;font-size:16px}.route b{font-size:16.5px}.ways+.fine{margin-top:18px}
+.say{padding:15px 18px 18px}.say h3{font-size:22px}
+.card,.box,details.sec>div{border-radius:13px}
+.tabs button{padding:14px 4px;font-size:15px}
+.box{margin-top:22px;padding:17px 16px 18px}.parts-t{font-size:18px}.parts{margin-top:12px}.parts li{font-size:clamp(10.5px,3.05vw,13px);padding:12px 2px}
+.on{gap:10px;margin-top:18px}.go{flex:1 1 auto;padding:0 14px;font-size:16px}
+.exits{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}
+.exits .sign{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:20px 20px 19px}
+.exits .cost{margin:0;font-size:36px}.exits .what,.exits .btn{grid-column:1/-1}.exits .what{margin:7px 0 13px;line-height:1.35}.exits .btn{min-height:47px}
+.exits .has-tab{margin-top:28px}
+.folds{gap:12px;margin-top:22px}.folds.one{margin-top:18px}
+details.sec>summary{min-height:62px;padding:12px 72px 12px 21px;font-size:18px}
+details.sec>summary::before{right:15px;width:42px;height:34px;margin-top:-17px}details.sec>summary::after{right:31px}
+details.sec>div{margin:14px 6px 4px;padding:18px 18px 20px}
+.foot{margin-top:36px;padding-bottom:26px;font-size:14px}.foot p{margin-top:12px}
+.road{height:46px}.road img{height:40px;width:277px;margin:1px 0 0 14px}
+}
+@media (max-width:370px){.route b{padding:.5em .55em .45em;font-size:14.5px}.route{grid-template-columns:auto minmax(12px,1fr) auto}.tabs button{font-size:14px}}

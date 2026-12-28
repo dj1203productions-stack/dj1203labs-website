@@ -1,6 +1,6 @@
 {
   // Old links like index.html#next now live on their own pages.
-  const moved = { '#next': 'labs.html#next', '#labs': 'labs.html', '#flare-packs': 'flare-packs.html' };
+  const moved = { '#next': 'labs.html#next', '#labs': 'labs.html', '#flare-packs': 'flare-bridge.html#packs' };
   if (moved[location.hash] && document.body.dataset.page === 'home') location.replace(moved[location.hash]);
 
   // Close the mobile menu when tapping outside it or on a link.
