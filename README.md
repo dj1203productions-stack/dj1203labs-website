@@ -4,7 +4,7 @@ The DJ1203 Labs website, served by GitHub Pages from this repository's `main` br
 
 - `index.html`: the home page (Intuimix, pricing, beta, what's next)
 - `beta.html`: the beta download page; its buttons point at the newest signed installers on github.com/dj1203productions-stack/intuimix-releases (fixed file names, so they never need changing)
-- `assets/key.js`: the sign-up box on `beta.html`. Its two addresses at the top (the key service and the bot check) are empty until the service is online; until then the page keeps the old button to Polar. `MAIL` and `LINK` beside them stay false until the service sends email and the public Intuimix knows the key button. The service itself is `server/keys` in the app's private repository
+- `assets/key.js`: the sign-up box on `beta.html`. Its two addresses at the top (the key service and the bot check) are both public. Emptying `SERVICE` brings the old button to Polar back. `MAIL` and `LINK` beside them stay false until the service sends email and the public Intuimix knows the key button. The service itself is `server/keys` in the app's private repository
 - `assets/`: the Intuimix logo and the browser icon
 - `CNAME`: tells GitHub Pages to answer for dj1203labs.com
 - `assets/site.css` and `assets/site.js`: shared styles and scripts (menu, screenshot viewer, energy graph demo)

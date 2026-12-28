@@ -2,8 +2,8 @@
 // service of ours (server/keys in the app's own repository), because a page can't keep a secret.
 {
   // Both come from Cloudflare when the service is put online. While they are empty the page keeps the old button to Polar.
-  let SERVICE = '';      // like https://intuimix-keys.something.workers.dev
-  let CHECK = '';        // the site key of the invisible bot check; it is public
+  let SERVICE = 'https://intuimix-keys.dj1203productions.workers.dev';   // the key service; empty brings the old Polar button back
+  let CHECK = '0x4AAAAAAHGXOAWJK7eAXShE';   // the site key of the invisible bot check; it is public
   let MAIL = false;      // true once the service sends a copy by email (its RESEND_KEY is in)
   let LINK = false;      // true once the public download of Intuimix knows the Put my key in button (map 18.3); until then people paste
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.KEY_TEST) ({ SERVICE, CHECK, MAIL = false, LINK = false } = window.KEY_TEST);   // trying it out on one's own computer
