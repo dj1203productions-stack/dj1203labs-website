@@ -4,7 +4,7 @@ The DJ1203 Labs website, served by GitHub Pages from this repository's `main` br
 
 - `index.html`: the home page (Intuimix, pricing, beta, what's next)
 - `beta.html`: the beta download page; its buttons point at the newest signed installers on github.com/dj1203productions-stack/intuimix-releases (fixed file names, so they never need changing)
-- `free.html`: Intuimix Free, with the same three installers as the beta page (without a key the app is Free)
+- `free.html`: Intuimix Free. Counts down to midnight, Indianapolis time, as January 1, 2027 begins, then opens to the downloads by itself (`assets/site.js`: OPENS, and FREE_AT for the version its buttons point at)
 - `assets/`: the Intuimix logo and the browser icon
 - `CNAME`: tells GitHub Pages to answer for dj1203labs.com
 - `assets/site.css` and `assets/site.js`: shared styles and scripts (menu, screenshot viewer, energy graph demo)

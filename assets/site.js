@@ -11,17 +11,87 @@
 
   // Intuimix Free opens at midnight, Indianapolis time, as January 1, 2027 begins (05:00 UTC), by itself. Until then every
   // page shows its data-until="free" parts; from then on its data-from="free" parts. Nothing else has to run at midnight.
-  const OPENS = Date.UTC(2027, 0, 1, 5, 0, 0);
-  const freeSwitch = () => {
-    const open = Date.now() >= OPENS;
-    document.querySelectorAll('[data-from="free"]').forEach(e => { e.hidden = !open; });
-    document.querySelectorAll('[data-until="free"]').forEach(e => { e.hidden = open; });
-    /* the footer's year keeps up by itself (Indiana time): 2026 until New Year, then 2026-2027 */
-    const year = new Date(Date.now() - 5 * 3600000).getUTCFullYear(), foot = document.querySelector('.foot .legal');
-    if (foot && year > 2026 && foot.firstChild) foot.firstChild.nodeValue = foot.firstChild.nodeValue.replace(/© 2026(-\d+)?/, '© 2026-' + year);
-    if (!open) setTimeout(freeSwitch, Math.min(OPENS - Date.now() + 200, 3600000));
+  const OPENS = Date.UTC(2027, 0, 1, 5, 0, 0), COUNTS = OPENS - 48 * 3600000;   /* the 40 bars cover the last two days */
+  // The buttons are only put on the page once it opens. They name the version itself, so they work the second it opens,
+  // whichever version is the public one by then; the app keeps itself up to date after that.
+  const FREE_AT = 'https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.67.0/';
+  const FREE_DL = [['Download for Windows', 'Intuimix-Windows.exe', 'btn-free'], ['Mac (Apple chip)', 'Intuimix-Mac-Apple-chip.dmg', 'btn-free'], ['Mac (Intel)', 'Intuimix-Mac-Intel.dmg', 'btn-alt']];
+  // This device's own clock, put right by the website's when it is more than 20 minutes off. Smaller differences are left alone:
+  // the website's own answer can be up to 10 minutes old (GitHub Pages keeps pages that long), so it is no better than the device.
+  let skew = 0, asked = 0, was = null, timer = 0;
+  const now = () => Date.now() + skew;
+  const setClock = () => {
+    asked = Date.now();
+    return fetch('pro.json?t=' + asked, { method: 'HEAD', cache: 'no-store' }).then(r => {
+      const at = Date.parse(r.headers.get('date') || ''), off = at - Date.now();
+      if (at) skew = Math.abs(off) > 1200000 ? off : 0;
+    }).catch(() => {});
   };
-  freeSwitch();
+  const cd = document.getElementById('cd-time'), cdSet = document.getElementById('cd-set'), bars = [];
+  if (cdSet) {
+    const box = cdSet.querySelector('.cd-bars');
+    for (let n = 0; n < 40; n++) {
+      const x = n / 39, u = document.createElement('u'), mix = (p, q) => Math.round(p + (q - p) * x);
+      /* a night that builds: small rises and dips on the way up, the peak at midnight */
+      const h = n === 39 ? 100 : 16 + 68 * Math.pow(x, 1.25) + 7 * Math.sin(n * .9) + 4 * Math.sin(n * 2.3);
+      u.style.setProperty('--h', h.toFixed(1) + '%');
+      u.style.setProperty('--n', n);
+      u.style.setProperty('--on', 'rgb(' + mix(37, 122) + ',' + mix(99, 190) + ',' + mix(178, 255) + ')');
+      box.appendChild(u); bars.push(u);
+    }
+    const inZone = z => new Date(OPENS).toLocaleString('en-US', { timeZone: z, weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    try {
+      const here = inZone(), local = document.getElementById('cd-local');
+      if (here !== inZone('America/Indiana/Indianapolis')) { local.textContent = 'Where you are, that\u2019s ' + here + '.'; local.hidden = false; }
+    } catch (e) { /* an old browser without time zones: the page says Eastern time */ }
+  }
+  const drawClock = left => {
+    const s = Math.max(0, Math.ceil(left / 1000)), t = { day: Math.floor(s / 86400), hour: Math.floor(s / 3600) % 24, minute: Math.floor(s / 60) % 60, second: s % 60 };
+    cd.querySelectorAll('[data-u]').forEach(e => {
+      const k = e.dataset.u, v = t[k];
+      e.hidden = k === 'day' && !v;
+      e.querySelector('b').textContent = k === 'day' ? v : String(v).padStart(2, '0');
+      e.querySelector('i').textContent = k + (v === 1 ? '' : 's');
+    });
+  };
+  const drawBars = at => {
+    const done = Math.min(1, Math.max(0, (at - COUNTS) / (OPENS - COUNTS))) * 40;
+    bars.forEach((u, n) => {
+      u.style.setProperty('--f', (Math.min(1, Math.max(0, done - n)) * 100).toFixed(1) + '%');
+      u.classList.toggle('now', n === Math.floor(done));
+    });
+  };
+  const freeSwitch = () => {
+    clearTimeout(timer);
+    const at = now(), open = at >= OPENS;
+    if (open !== was) {
+      document.querySelectorAll('[data-from="free"]').forEach(e => { e.hidden = !open; });
+      document.querySelectorAll('[data-until="free"]').forEach(e => { e.hidden = open; });
+      const dl = document.getElementById('free-dl');
+      if (dl) dl.replaceChildren(...(open ? FREE_DL : []).map(([text, file, look]) => Object.assign(document.createElement('a'), { className: 'btn ' + look, href: FREE_AT + file, textContent: text })));
+      if (cdSet) {
+        cdSet.hidden = open && was === null;   /* whoever was here at midnight keeps the finished set; later visitors don't need it */
+        if (open && was === false) {
+          drawBars(at); cdSet.classList.add('done');
+          cdSet.querySelector('figcaption').textContent = 'That\u2019s all 40. Intuimix Free is out.';
+          document.getElementById('cd-live').textContent = 'Intuimix Free is out. The downloads are on this page now.';
+        }
+      }
+      was = open;
+    }
+    if (cd && !open) { drawClock(OPENS - at); drawBars(at); }
+    /* the footer's year keeps up by itself (Indiana time): 2026 until New Year, then 2026-2027 */
+    const year = new Date(at - 5 * 3600000).getUTCFullYear(), foot = document.querySelector('.foot .legal');
+    if (foot && year > 2026 && foot.firstChild) foot.firstChild.nodeValue = foot.firstChild.nodeValue.replace(/© 2026(-\d+)?/, '© 2026-' + year);
+    if (!open) timer = setTimeout(freeSwitch, cd ? 1000 - (at % 1000) + 5 : Math.min(OPENS - at + 5, 3600000));
+  };
+  if (now() < OPENS) { freeSwitch(); setClock().then(freeSwitch); }
+  else {   /* this device says it's out: check that with the website first, for 2.5 seconds at most */
+    document.documentElement.classList.add('free-check');
+    Promise.race([setClock(), new Promise(r => setTimeout(r, 2500))]).then(() => { freeSwitch(); document.documentElement.classList.remove('free-check'); });
+  }
+  /* a tab that slept catches up as soon as it is looked at */
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && was !== true) { freeSwitch(); if (Date.now() - asked > 60000) setClock().then(freeSwitch); } });
 
   // Close the mobile menu when tapping outside it or on a link.
   document.addEventListener('click', e => {
