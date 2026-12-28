@@ -14,7 +14,7 @@
   const OPENS = Date.UTC(2027, 0, 1, 5, 0, 0), COUNTS = OPENS - 48 * 3600000;   /* the 40 bars cover the last two days */
   // The buttons are only put on the page once it opens. They name the version itself, so they work the second it opens,
   // whichever version is the public one by then; the app keeps itself up to date after that.
-  const FREE_AT = 'https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.67.0/';
+  const FREE_AT = 'https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.67.1/';
   const FREE_DL = [['Download for Windows', 'Intuimix-Windows.exe', 'btn-free'], ['Mac (Apple chip)', 'Intuimix-Mac-Apple-chip.dmg', 'btn-free'], ['Mac (Intel)', 'Intuimix-Mac-Intel.dmg', 'btn-alt']];
   // This device's own clock, put right by the website's when it is more than 20 minutes off. Smaller differences are left alone:
   // the website's own answer can be up to 10 minutes old (GitHub Pages keeps pages that long), so it is no better than the device.
