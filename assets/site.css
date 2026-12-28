@@ -34,6 +34,8 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;font-family:inherit}
 .btn-go{background:var(--spark);color:#1a0e05}
 .btn-go:hover{background:var(--spark-hi);color:#1a0e05}
+.btn-free{background:var(--signal);color:#06121f}
+.btn-free:hover{background:#79bbff;color:#06121f}
 .btn-alt{border:1px solid var(--signal);color:var(--text);background:none}
 .btn-alt:hover{background:rgba(77,163,255,.1);color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -210,6 +212,7 @@ h1,h2{text-wrap:balance}
 .doc li{margin:6px 0}
 .doc .lede{margin-bottom:8px}
 .doc .btns{margin-top:22px}
+.doc .btns+.note{margin-top:14px}
 .steps{list-style:none;counter-reset:s;margin:40px 0 0;padding:0}
 .steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px;padding:28px 0;border-top:1px solid var(--line);margin:0}
 .steps li:last-child{border-bottom:1px solid var(--line)}
@@ -448,3 +451,23 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .demo-list li{box-shadow:inset 3px 0 0 transparent;transition:box-shadow .15s}
 .demo-list li.hot{box-shadow:inset 3px 0 0 var(--spark);background:rgba(255,122,26,.08)}
 @keyframes swapin{from{background:rgba(255,122,26,.32)}to{background:transparent}}
+[hidden]{display:none!important}
+
+/* the countdown to Intuimix Free: a 40-song set that plays until midnight */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.free-check [data-until="free"]{visibility:hidden}
+.cd{margin-top:36px}
+.doc .cd-time{display:flex;flex-wrap:wrap;gap:4px 26px;margin:0;color:var(--text);max-width:none}
+.cd-time span{display:inline-flex;align-items:baseline;gap:10px}
+.cd-time b{font-stretch:125%;font-weight:750;font-size:clamp(48px,7.2vw,78px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cd-time i{font-style:normal;color:var(--signal);font-size:18px;font-weight:600}
+.cd-time+.note{margin-top:14px}
+.cd-set{margin:34px 0 0;padding:0}
+.cd-bars{display:flex;align-items:flex-end;gap:5px;height:190px}
+.cd-bars u{flex:1;height:var(--h);border-radius:4px 4px 1px 1px;text-decoration:none;background:linear-gradient(to top,var(--on) var(--f,0%),#1d2836 var(--f,0%))}
+.cd-bars u.now{background:linear-gradient(to top,var(--on) var(--f,0%),#2b3b50 var(--f,0%))}
+.cd-axis{display:flex;justify-content:space-between;margin-top:10px;color:var(--mute);font-size:14px}
+.cd-set figcaption{margin-top:14px;color:var(--mute);font-size:15px}
+.cd-set.done .cd-bars u{animation:cdlit .5s both;animation-delay:calc(var(--n)*22ms)}
+@keyframes cdlit{from{filter:brightness(.45)}60%{filter:brightness(1.35)}to{filter:none}}
+@media (max-width:600px){.doc .cd-time{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.cd-time b{font-size:52px}.cd-time i{font-size:16px}.cd-time span{gap:8px}.cd-bars{height:130px;gap:3px}.cd-bars u{border-radius:2px 2px 0 0}}
