@@ -28,6 +28,7 @@
     check: 'We couldn’t tell if you’re a person. Reload the page and try again.',
     down: 'Something went wrong on our side. Try again in a minute, or <a href="' + (POLAR ? POLAR.href : '') + '">get your key through Polar</a>.',
   };
+  const SAVE = 'Save a copy of it. Now download Intuimix\u00a0Pro\u00a0Beta.';
   const PHONE = 'Intuimix runs on Windows and Mac. Copy your key, send it to yourself, and open dj1203labs.com/beta.html on your computer.';
   const system = /Windows/.test(navigator.userAgent) ? 'win' : /iPhone|iPad|Android/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? 'phone' : /Macintosh/.test(navigator.userAgent) ? 'mac' : '';
   const tell = (html, bad) => { say.innerHTML = html; say.classList.toggle('bad', !!bad); };
@@ -72,7 +73,7 @@
     document.querySelectorAll('[data-mail]').forEach(e => { e.hidden = !MAIL; });
     if (KEY.test(key) || SERVICE) document.querySelectorAll('[data-key-new],[data-key-old]').forEach(e => { e.hidden = e.hasAttribute('data-key-old'); });
     if (KEY.test(key)) {
-      show(key, system === 'phone' ? (MAIL ? 'Open that email on your Windows or Mac computer to put the key in Intuimix Pro Beta.' : PHONE) : LINK ? 'Once Intuimix Pro Beta is installed, press Put my key in Intuimix Pro Beta below.' : 'Once Intuimix\u00a0Pro\u00a0Beta is installed, put your key in at step 3.');
+      show(key, system === 'phone' ? (MAIL ? 'Open that email on your Windows or Mac computer to put the key in Intuimix Pro Beta.' : PHONE) : LINK ? 'Once Intuimix Pro Beta is installed, press Put my key in Intuimix Pro Beta below.' : SAVE);
       if (fresh && system !== 'phone') addEventListener('load', () => $('put-key').scrollIntoView({ block: 'center' }));
     }
 
@@ -108,7 +109,7 @@
       if (r && r.state === 'new' && KEY.test(r.key || '')) {
         show(r.key, '');
         if (r.mailed) say.append('We emailed a copy to ', Object.assign(document.createElement('b'), { textContent: email }), system === 'phone' ? '. Open it on your Windows or Mac computer to download Intuimix Pro Beta.' : '. Now download Intuimix\u00a0Pro\u00a0Beta.');
-        else tell(system === 'phone' ? PHONE : 'Save a copy of it. Now download Intuimix\u00a0Pro\u00a0Beta.');
+        else tell(system === 'phone' ? PHONE : SAVE);
         $('key-text').focus({ preventScroll: true });
         return;
       }
