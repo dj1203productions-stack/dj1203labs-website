@@ -39,7 +39,7 @@
   const show = (key, words) => {
     form.hidden = $('key-lead').hidden = true;
     $('key-card').hidden = false;
-    $('key-label').textContent = /^INTUIMIX-BETA-/.test(key) ? 'Your Intuimix Pro beta key' : 'Your Intuimix Pro key';
+    $('key-label').textContent = /^INTUIMIX-BETA-/.test(key) ? 'Your Intuimix Pro Beta key' : 'Your Intuimix Pro key';
     $('key-text').textContent = key;
     bars(key);
     $('key-open').href = 'intuimix://key/' + key;
@@ -62,7 +62,7 @@
     if (!KEY.test(key)) { fresh = false; try { key = sessionStorage.getItem(KEEP) || ''; } catch (e) { key = ''; } }
     if (KEY.test(key) || SERVICE) document.querySelectorAll('[data-key-new],[data-key-old]').forEach(e => { e.hidden = e.hasAttribute('data-key-old'); });
     if (KEY.test(key)) {
-      show(key, system === 'phone' ? 'Open that email on your Windows or Mac computer to put the key in Intuimix Pro.' : 'Once Intuimix Pro is installed, press Put my key in Intuimix Pro below.');
+      show(key, system === 'phone' ? 'Open that email on your Windows or Mac computer to put the key in Intuimix Pro Beta.' : 'Once Intuimix Pro Beta is installed, press Put my key in Intuimix Pro Beta below.');
       if (fresh && system !== 'phone') addEventListener('load', () => $('put-key').scrollIntoView({ block: 'center' }));
     }
 
@@ -96,7 +96,7 @@
       } catch (err) { r = { state: 'down' }; }
       go.disabled = false; form.classList.remove('busy');
       if (r && r.state === 'new' && KEY.test(r.key || '')) {
-        show(r.key, ''); say.append('We emailed a copy to ', Object.assign(document.createElement('b'), { textContent: email }), system === 'phone' ? '. Open it on your Windows or Mac computer to download Intuimix Pro.' : '. Now download Intuimix Pro.');
+        show(r.key, ''); say.append('We emailed a copy to ', Object.assign(document.createElement('b'), { textContent: email }), system === 'phone' ? '. Open it on your Windows or Mac computer to download Intuimix Pro Beta.' : '. Now download Intuimix\u00a0Pro\u00a0Beta.');
         $('key-text').focus({ preventScroll: true });
         return;
       }
