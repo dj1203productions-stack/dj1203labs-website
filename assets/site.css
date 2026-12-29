@@ -465,18 +465,17 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .made a:focus-visible{outline:2px solid var(--signal);outline-offset:-4px}
 .made .pic{display:flex;align-items:center;height:56px}
 .made img{display:block;max-width:none}
-.made .name{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;min-height:27px}
+.made .mx{box-sizing:content-box;width:min(160px,100%);height:auto;padding:30px 0}
 .made b.name{font:800 21px/27px "Flare Sign",var(--wide);white-space:nowrap;-webkit-background-clip:text;background-clip:text;color:transparent}
 .made .is-bridge{background-image:linear-gradient(90deg,#23c8ff 8%,#7fa8ff 52%,#ff3ea5 92%)}
 .made .is-packs{background-image:linear-gradient(90deg,#ff3b47 8%,#c04bff 52%,#2f8bff 92%)}
 .made .what{font-size:14px;line-height:1.35;color:var(--mute)}
 .made .soon{color:#ffc07a}
 @media (max-width:1140px){.made .wrap{grid-template-columns:1fr;gap:0}.made p{padding:12px 0 0}.made p b{display:inline}.made li:first-child{border-left:0}.made li:first-child>*{padding-left:0}}
-@media (max-width:960px){.made .name{min-height:36px}.made span.name{flex-direction:column;align-items:flex-start}}
 @media (max-width:760px){.made ul{grid-template-columns:repeat(6,minmax(0,1fr))}.made li{grid-column:span 2}.made li:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}.made li:nth-child(4){border-left:0}
 .made li>*,.made li:first-child>*{align-items:center;gap:5px;padding:11px 3px 12px;text-align:center}
-.made span.name{align-items:center}.made span.name img{height:auto}.made li:nth-child(n+4) .name{min-height:27px}.made .what{font-size:13px}.made li:nth-child(n+4) .what{padding:0 6px}}
-@media (max-width:350px){.made span.name img:first-child{width:84px}.made .what{font-size:12px}}
+.made .mx{width:min(120px,94%);padding:14px 0 6px}.made .what{font-size:13px}.made li:nth-child(n+4) .what{padding:0 6px}}
+@media (max-width:350px){.made .what{font-size:12px}}
 [hidden]{display:none!important}
 
 /* the countdown to Mixpedite Free: a 40-song set that plays until midnight */
@@ -499,7 +498,6 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 @media (max-width:600px){.doc .cd-time{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.cd-time b{font-size:52px}.cd-time i{font-size:16px}.cd-time span{gap:8px}.cd-bars{height:130px;gap:3px}.cd-bars u{border-radius:2px 2px 0 0}}
 
 /* the Mixpedite letters are wide, so Pro, Go and Free sit under the name, as in the small logos */
-.made span.name{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:6px}
 /* Mixpedite: its own page */
 .was{margin:-14px 0 26px;font-size:15px;color:var(--mute)}
 .product-page h1{max-width:none;margin:0 0 34px}
