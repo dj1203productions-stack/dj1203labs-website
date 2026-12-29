@@ -4,13 +4,14 @@
   // Both come from Cloudflare when the service is put online. While they are empty the page keeps the old button to Polar.
   let SERVICE = 'https://intuimix-keys.dj1203productions.workers.dev';   // the key service; empty brings the old Polar button back
   let CHECK = '0x4AAAAAAHGXOAWJK7eAXShE';   // the site key of the invisible bot check; it is public
+  const AGREEMENT = '2026-12-30.1';   // the version of legal.html people agree to; the service takes no other
   let MAIL = false;      // true once the service sends a copy by email (its RESEND_KEY is in)
   let LINK = false;      // true once the public download of Mixpedite knows the Put my key in button (map 19.3); until then people paste
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.KEY_TEST) ({ SERVICE, CHECK, MAIL = false, LINK = false } = window.KEY_TEST);   // trying it out on one's own computer
 
   // keys given out before the new name start with INTUIMIX and stay good
   const $ = id => document.getElementById(id), KEY = /^(?:MIXPEDITE|INTUIMIX)-[A-Z0-9-]{10,80}$/, KEEP = 'mixpedite-key';
-  const form = $('key-form'), box = $('key-email'), say = $('key-say'), go = form && form.querySelector('button');
+  const form = $('key-form'), box = $('key-email'), say = $('key-say'), go = form && form.querySelector('button'), agree = $('key-agree');
   const POLAR = document.querySelector('a[data-key-old], [data-key-old] a');
   const HELLO = '<a href="mailto:hello@dj1203labs.com?subject=Mixpedite%20beta%20key">hello@dj1203labs.com</a>';
   // Someone who already has a key never gets it on this page, or anyone could collect keys by typing emails. Polar shows it to
@@ -22,6 +23,7 @@
     sent: 'That email already has a key, so we sent it there. Look in your inbox, and in spam if it isn’t there in a few minutes.',
     soon: 'Your key is on its way to your inbox. It should be there in a few minutes.',
     email: 'That email doesn’t look right. Check it and try again.',
+    agree: 'Check the box above first. It says you agree to the license and the beta tester agreement.',
     wait: 'That was a lot of tries. Wait an hour, then try again.',
     full: 'All of today’s keys are taken. Try again tomorrow, or email ' + HELLO + '.',
     off: 'The key for that email is switched off or has run out. Email ' + HELLO + ' and we’ll sort it out.',
@@ -52,6 +54,7 @@
     $('key-label').textContent = /^(MIXPEDITE|INTUIMIX)-BETA-/.test(key) ? 'Your Mixpedite Pro Beta key' : 'Your Mixpedite Pro key';
     $('key-text').textContent = key;
     bars(key);
+    if ($('download')) $('download').open = true;
     $('key-open').href = 'mixpedite://key/' + key;
     $('key-put').hidden = system === 'phone';
     document.querySelector('[data-link]').hidden = !LINK; document.querySelector('[data-paste]').hidden = LINK;
@@ -93,17 +96,19 @@
     };
     if (SERVICE) box.addEventListener('focus', () => load().catch(() => {}), { once: true });
 
+    agree.addEventListener('change', () => { agree.parentElement.classList.remove('miss'); if (say.classList.contains('bad')) tell(''); });
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (go.disabled) return;
       const email = box.value.trim();
       if (!/^\S+@\S+\.\S{2,}$/.test(email)) { tell(WORDS.email, true); box.focus(); return; }
+      if (!agree.checked) { tell(WORDS.agree, true); agree.parentElement.classList.add('miss'); agree.focus(); return; }
       go.disabled = true; form.classList.add('busy'); tell('Making your key…');
       let r = { state: 'down' };
       try {
         const check = await person();
         const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 40000);
-        const res = await fetch(SERVICE + '/key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, check }), signal: stop.signal, credentials: 'omit' });
+        const res = await fetch(SERVICE + '/key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, check, agreed: AGREEMENT }), signal: stop.signal, credentials: 'omit' });
         clearTimeout(timer); r = await res.json();
       } catch (err) { r = { state: 'down' }; }
       go.disabled = false; form.classList.remove('busy');
