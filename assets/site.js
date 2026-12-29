@@ -68,8 +68,8 @@
     if (open !== was) {
       document.querySelectorAll('[data-from="free"]').forEach(e => { e.hidden = !open; });
       document.querySelectorAll('[data-until="free"]').forEach(e => { e.hidden = open; });
-      /* until then the beta download opens for people who say they have a key; the link in the testers' email opens it for them */
-      document.querySelectorAll('details.gate').forEach(d => { d.open = open || location.hash === '#download'; d.classList.toggle('free', open); });
+      /* until then the beta download opens for people who say they have a key: the link in the testers' email brings them to that button, and the email says to press it */
+      document.querySelectorAll('details.gate').forEach(d => { d.open = open; d.classList.toggle('free', open); });
       const dl = document.getElementById('free-dl');
       if (dl) dl.replaceChildren(...(open ? FREE_DL : []).map(([text, file, look]) => Object.assign(document.createElement('a'), { className: 'btn ' + look, href: FREE_AT + file, textContent: text })));
       if (cdSet) {
