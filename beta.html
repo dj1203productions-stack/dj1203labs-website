@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download Mixpedite DJ, the DJ set builder for Windows and Mac | DJ1203 Labs</title>
-<meta name="claude:search" content="Download page for the Mixpedite DJ beta from DJ1203 Labs: get a free beta key, then download the Windows or Mac installer, with install notes and how to send feedback. Dark page with step-by-step download buttons.">
-<meta name="description" content="Download the free Mixpedite DJ beta for Windows and Mac. A DJ set builder that plans sets from the music you own and sends them to rekordbox, Serato DJ Pro, VirtualDJ or djay Pro with cue points.">
+<title>Download Mixpedite Pro Beta, the DJ set builder for Windows and Mac | DJ1203 Labs</title>
+<meta name="claude:search" content="Download page for the Mixpedite Pro Beta from DJ1203 Labs: get a free beta key, then download the Windows or Mac installer, with install notes and how to send feedback. Dark page with step-by-step download buttons.">
+<meta name="description" content="Download the free Mixpedite Pro Beta for Windows and Mac. A DJ set builder that plans sets from the music you own and sends them to rekordbox, Serato DJ Pro, VirtualDJ or djay Pro with cue points.">
 <link rel="canonical" href="https://dj1203labs.com/beta.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dj1203labs.com/beta.html">
-<meta property="og:title" content="Download Mixpedite DJ, the DJ set builder for Windows and Mac | DJ1203 Labs">
+<meta property="og:title" content="Download Mixpedite Pro Beta, the DJ set builder for Windows and Mac | DJ1203 Labs">
 <meta property="og:description" content="Stop guessing what to play next.">
 <meta property="og:site_name" content="DJ1203 Labs">
 <meta property="og:image" content="https://dj1203labs.com/assets/share.jpg">
@@ -46,28 +46,56 @@
 <main class="doc">
 <div class="wrap">
 <h1>Download the beta</h1>
-<p class="lede">Always the newest build. Once it's installed, Mixpedite DJ tells you when an update is ready and installs it for you. The beta is for adults 18 and older, and using it means you agree to the <a href="legal.html">beta tester agreement</a>.</p>
+<p class="lede">Always the newest build. Once it's installed, Mixpedite Pro Beta tells you when an update is ready and installs it for you. The beta is for adults 18 and older, and using it means you agree to the <a href="legal.html">beta tester agreement</a>.</p>
 <p class="note" data-from="free" hidden>Only want to build and send sets? <a href="free.html">Mixpedite Free</a> needs no key.</p>
 
 <ol class="steps">
-<li>
+<li id="get-key">
 <div><h2>Get your free beta key</h2>
-<p>Sign up in a minute and your key arrives by email. Each key works on 2 computers. Mixpedite DJ asks for it the first time it opens. If it doesn't, open Settings and press <b>I have a key</b>.</p></div>
-<div class="btns"><a class="btn btn-go" href="https://buy.polar.sh/polar_cl_9qey373an68HAkk1N8zbfA63eZmSYTELn9FiD1qggrz">Get my beta key</a></div>
+<p data-key-old>Sign up in a minute and your key arrives by email. Each key works on 2 computers. Mixpedite DJ asks for it the first time it opens.</p>
+<p id="key-lead" data-key-new hidden>Type your email and your Mixpedite Pro Beta key shows up right here.<span data-mail hidden> A copy goes to your inbox too.</span> Each key works on 2 computers.</p></div>
+<div class="btns" data-key-old><a class="btn btn-go" href="https://buy.polar.sh/polar_cl_9qey373an68HAkk1N8zbfA63eZmSYTELn9FiD1qggrz">Get my beta key</a></div>
+<div class="keyarea ph-no-capture" data-key-new hidden>
+<form id="key-form" novalidate>
+<label class="keyok" for="key-agree"><input id="key-agree" type="checkbox" required> <span>I have read the <a href="legal.html" target="_blank" rel="noopener">license and the beta tester agreement</a>, and I agree to both.</span></label>
+<label for="key-email">Your email</label>
+<div class="keyrow"><input id="key-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-describedby="key-say"><button class="btn btn-go" type="submit">Get my key</button></div>
+</form>
+<div class="keycard" id="key-card" hidden>
+<div class="keybars" id="key-bars" aria-hidden="true"></div>
+<p class="keylabel" id="key-label">Your Mixpedite Pro Beta key</p>
+<p class="keytext" id="key-text" tabindex="-1" aria-labelledby="key-label"></p>
+<button class="keycopy" id="key-copy" type="button">Copy it</button>
+</div>
+<p class="keysay" id="key-say" role="status"></p>
+<div id="key-check"></div>
+</div>
 </li>
 <li>
-<div><h2>Download Mixpedite DJ</h2>
+<div><h2>Download Mixpedite Pro Beta</h2>
 <p><b>Windows</b> 10 or newer, 64-bit. <b>Mac</b>: open the Apple menu, then About This Mac. If it says Apple M1 or newer, use Apple chip. If it says Intel, use Intel.</p>
 <p class="note" data-until="free">Until January 1 the download is for beta testers with a key.</p></div>
 <details class="gate" id="download"><summary class="btn btn-alt">I have my key, show the download</summary>
-<div class="btns"><a class="btn btn-go" href="https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/Mixpedite-Windows.exe">Download for Windows</a><a class="btn btn-go" href="https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/Mixpedite-Mac-Apple-chip.dmg">Mac (Apple chip)</a><a class="btn btn-alt" href="https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/Mixpedite-Mac-Intel.dmg">Mac (Intel)</a></div>
+<div class="btns" id="downloads"><a class="btn btn-go" href="https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/Mixpedite-Windows.exe">Download for Windows</a><a class="btn btn-go" href="https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/Mixpedite-Mac-Apple-chip.dmg">Mac (Apple chip)</a><a class="btn btn-alt" href="https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/Mixpedite-Mac-Intel.dmg">Mac (Intel)</a></div>
 </details>
 </li>
-<li>
+<li id="put-key">
 <div><h2>Install and open it</h2>
-<p><b>Windows:</b> open the downloaded file and Mixpedite DJ installs and opens by itself. It's signed by DJ1203 Labs. For the first few weeks Windows may still show "Windows protected your PC" to some people while it learns the new signature: click <b>More info</b>, then <b>Run anyway</b>.</p>
+<p><b>Windows:</b> open the downloaded file and Mixpedite Pro Beta installs and opens by itself. It's signed by DJ1203 Labs. For the first few weeks Windows may still show "Windows protected your PC" to some people while it learns the new signature: click <b>More info</b>, then <b>Run anyway</b>.</p>
 <p><b>Mac:</b> open the downloaded file and drag Mixpedite into Applications. It's signed and checked by Apple, so it opens normally.</p>
 <p class="note">Your music stays on your computer. Here is <a href="privacy.html#the-mixpedite-app">everything Mixpedite DJ sends online, and when</a>. Trying it in a virtual machine first is welcome.</p></div>
+<div class="keyput ph-no-capture" id="key-put" hidden>
+<div data-link hidden><a class="btn btn-go" id="key-open">Put my key in Mixpedite Pro Beta</a>
+<p class="note">Press this once Mixpedite Pro Beta is installed. It opens with your key filled in, and you press Activate. You can also copy the key and paste it yourself.</p></div>
+<div data-paste>
+<h3>Then put your key in</h3>
+<button class="btn btn-go" id="key-copy-2" type="button">Copy my key</button>
+<ol class="keyhow">
+<li>Open Mixpedite DJ. It asks for your key the first time. If it doesn't, open Settings and press <b>I have a key</b>.</li>
+<li>Click the box and paste: <b>Ctrl+V</b> on Windows, <b>Command+V</b> on a Mac.</li>
+<li>Press <b>Activate</b>.</li>
+</ol></div>
+</div>
 </li>
 </ol>
 
@@ -96,6 +124,7 @@
 </div>
 </footer>
 
+<script src="assets/key.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
