@@ -34,6 +34,8 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;font-family:inherit}
 .btn-go{background:var(--spark);color:#1a0e05}
 .btn-go:hover{background:var(--spark-hi);color:#1a0e05}
+.btn-free{background:var(--signal);color:#06121f}
+.btn-free:hover{background:#79bbff;color:#06121f}
 .btn-alt{border:1px solid var(--signal);color:var(--text);background:none}
 .btn-alt:hover{background:rgba(77,163,255,.1);color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -194,8 +196,8 @@ h1,h2{text-wrap:balance}
 .brand{font-stretch:125%;font-weight:800;font-size:21px;color:var(--text);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .brand:hover{color:#fff}
 .brand span{color:var(--spark);font-weight:600}
-.hero .product{width:280px;margin:0 0 26px}
-@media (max-width:600px){.brand{font-size:18px}.hero .product{width:210px;margin-bottom:18px}}
+.hero .product{display:block;width:367px;max-width:100%;margin:0 0 26px}.hero .product img{display:block;width:100%;height:auto}
+@media (max-width:600px){.brand{font-size:18px}.hero .product{width:270px;margin-bottom:18px}}
 
 /* text pages: beta, help, legal, changelog */
 .doc{padding:64px 0 24px}
@@ -210,6 +212,7 @@ h1,h2{text-wrap:balance}
 .doc li{margin:6px 0}
 .doc .lede{margin-bottom:8px}
 .doc .btns{margin-top:22px}
+.doc .btns+.note{margin-top:14px}
 .steps{list-style:none;counter-reset:s;margin:40px 0 0;padding:0}
 .steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px;padding:28px 0;border-top:1px solid var(--line);margin:0}
 .steps li:last-child{border-bottom:1px solid var(--line)}
@@ -378,7 +381,7 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 @media (max-width:900px){.build-row{grid-template-columns:1fr;gap:28px}.bench img{aspect-ratio:3/2;max-width:620px}}
 @media (prefers-reduced-motion:reduce){.settle img{transform:none!important}}
 
-/* Demo: a working copy of the Intuimix Build screen */
+/* Demo: a working copy of the Nextname Build screen */
 .app-win{border:1px solid #2a3442;border-radius:14px;background:#0f141b;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
 .app-top{display:flex;align-items:center;gap:18px;padding:10px 16px;border-bottom:1px solid #222b37;font-size:14px;color:#c7d0dc;overflow:hidden;white-space:nowrap}
 .app-top img{flex:none}
@@ -474,3 +477,37 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .made li>*,.made li:first-child>*{align-items:center;gap:5px;padding:11px 3px 12px;text-align:center}
 .made span.name{align-items:center}.made span.name img{height:auto}.made li:nth-child(n+4) .name{min-height:27px}.made .what{font-size:13px}.made li:nth-child(n+4) .what{padding:0 6px}}
 @media (max-width:350px){.made span.name img:first-child{width:84px}.made .what{font-size:12px}}
+[hidden]{display:none!important}
+
+/* the countdown to Nextname Free: a 40-song set that plays until midnight */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.free-check [data-until="free"]{visibility:hidden}
+.cd{margin-top:36px}
+.doc .cd-time{display:flex;flex-wrap:wrap;gap:4px 26px;margin:0;color:var(--text);max-width:none}
+.cd-time span{display:inline-flex;align-items:baseline;gap:10px}
+.cd-time b{font-stretch:125%;font-weight:750;font-size:clamp(48px,7.2vw,78px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cd-time i{font-style:normal;color:var(--signal);font-size:18px;font-weight:600}
+.cd-time+.note{margin-top:14px}
+.cd-set{margin:34px 0 0;padding:0}
+.cd-bars{display:flex;align-items:flex-end;gap:5px;height:190px}
+.cd-bars u{flex:1;height:var(--h);border-radius:4px 4px 1px 1px;text-decoration:none;background:linear-gradient(to top,var(--on) var(--f,0%),#1d2836 var(--f,0%))}
+.cd-bars u.now{background:linear-gradient(to top,var(--on) var(--f,0%),#2b3b50 var(--f,0%))}
+.cd-axis{display:flex;justify-content:space-between;margin-top:10px;color:var(--mute);font-size:14px}
+.cd-set figcaption{margin-top:14px;color:var(--mute);font-size:15px}
+.cd-set.done .cd-bars u{animation:cdlit .5s both;animation-delay:calc(var(--n)*22ms)}
+@keyframes cdlit{from{filter:brightness(.45)}60%{filter:brightness(1.35)}to{filter:none}}
+@media (max-width:600px){.doc .cd-time{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.cd-time b{font-size:52px}.cd-time i{font-size:16px}.cd-time span{gap:8px}.cd-bars{height:130px;gap:3px}.cd-bars u{border-radius:2px 2px 0 0}}
+
+/* the Nextname letters are wide, so Pro, Go and Free sit under the name, as in the small logos */
+.made span.name{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:6px}
+/* Nextname: its own page */
+.was{margin:-14px 0 26px;font-size:15px;color:var(--mute)}
+.product-page h1{max-width:none;margin:0 0 34px}
+.product-page h1 img{display:block;width:min(100%,640px);height:auto}
+.product-page .shots{margin-top:34px}
+.eds{margin:26px 0 0}
+.eds div{display:grid;grid-template-columns:250px minmax(0,1fr);gap:8px 34px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+.eds div:last-child{border-bottom:1px solid var(--line)}
+.eds dt img{display:block;height:25px;width:auto}
+.eds dd{margin:0;color:#c3ccd8}
+@media (max-width:700px){.eds div{grid-template-columns:1fr;padding:20px 0}}
