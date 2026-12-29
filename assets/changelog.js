@@ -1,8 +1,8 @@
 (function(){
   /* The website shows only the big updates, written for DJs. Every small fix is still listed inside Mixpedite after each update. */
   var HIGHLIGHTS=[
-    {"version":"0.68.0","date":"2026-12-29","title":"Intuimix is now Mixpedite","items":[
-      "New name, new logo, same app. Your library, saved sets, settings and key are all where you left them.",
+    {"version":"0.68.0","date":"2026-12-30","title":"Intuimix is now Mixpedite DJ","items":[
+      "New name, new logo, same app. The versions are Mixpedite Free, Mixpedite Pro and Mixpedite Go. Your library, saved sets, settings and key are all where you left them.",
       "The next set you send goes into a Mixpedite folder in your DJ app, and the old Intuimix folder is taken away. Your own playlists aren't touched. In rekordbox, you can delete the old folder yourself."]},
     {"version":"0.64.89 and 0.64.90","date":"2026-12-15","title":"Crash reports and early beta updates","items":[
       "If Intuimix ever stops unexpectedly, it offers to send a short crash report next time it opens. It opens in your email app so you see it first, with no songs, names or files.",
