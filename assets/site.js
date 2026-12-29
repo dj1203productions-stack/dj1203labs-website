@@ -13,10 +13,10 @@
   // as December 31 begins; before that the page only names the day. Until then every
   // page shows its data-until="free" parts; from then on its data-from="free" parts. Nothing else has to run at that moment.
   const OPENS = Date.UTC(2027, 0, 1, 5, 1, 0), COUNTS = Date.UTC(2026, 11, 31, 5, 0, 0);   /* the 40 bars cover that last day */
-  // The buttons are only put on the page once it opens. They name the version itself, so they work the second it opens,
-  // whichever version is the public one by then; the app keeps itself up to date after that.
-  const FREE_AT = 'https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/';
-  const FREE_DL = [['Download for Windows', 'Mixpedite-Windows.exe', 'btn-free'], ['Mac (Apple chip)', 'Mixpedite-Mac-Apple-chip.dmg', 'btn-free'], ['Mac (Intel)', 'Mixpedite-Mac-Intel.dmg', 'btn-alt']];
+  // The buttons are only put on the page once it opens. Mixpedite Free is an app of its own with a release of its own that always has the
+  // same name (free), so these links never change; scripts/publish-public.js free-finish in the app's repository puts each new version there.
+  const FREE_AT = 'https://github.com/dj1203productions-stack/intuimix-releases/releases/download/free/';
+  const FREE_DL = [['Download for Windows', 'Mixpedite-Free-Windows.exe', 'btn-free'], ['Mac (Apple chip)', 'Mixpedite-Free-Mac-Apple-chip.dmg', 'btn-free'], ['Mac (Intel)', 'Mixpedite-Free-Mac-Intel.dmg', 'btn-alt']];
   // This device's own clock, put right by the website's when it is more than 20 minutes off. Smaller differences are left alone:
   // the website's own answer can be up to 10 minutes old (GitHub Pages keeps pages that long), so it is no better than the device.
   let skew = 0, asked = 0, was = null, seen = false, timer = 0;
