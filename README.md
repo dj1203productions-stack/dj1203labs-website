@@ -2,12 +2,12 @@
 
 The DJ1203 Labs website, served by GitHub Pages from this repository's `main` branch.
 
-- `index.html`: the home page (Nextname, pricing, beta, what's next)
-- `beta.html`: the beta download page; its buttons point at the newest signed installers on github.com/dj1203productions-stack/intuimix-releases (that repository keeps its old name on purpose: every installed copy looks there for updates). They name version 0.68.0, the first one called Nextname; once it is the public version they can go back to releases/latest/download/
-- `nextname.html`: Nextname, Free, Pro and Go, and what the change from Intuimix means for testers
-- `blog-why-i-built-intuimix.html`: forwards the old address to `blog-why-i-built-nextname.html`
-- `free.html`: Nextname Free. Counts down to midnight, Indianapolis time, as January 1, 2027 begins, then opens to the downloads by itself (`assets/site.js`: OPENS, and FREE_AT for the version its buttons point at)
-- `assets/`: the Nextname logo and the browser icon
+- `index.html`: the home page (Mixpedite, pricing, beta, what's next)
+- `beta.html`: the beta download page; its buttons point at the newest signed installers on github.com/dj1203productions-stack/intuimix-releases (that repository keeps its old name on purpose: every installed copy looks there for updates). They name version 0.68.0, the first one called Mixpedite; once it is the public version they can go back to releases/latest/download/
+- `mixpedite.html`: Mixpedite, Free, Pro and Go, and what the change from Intuimix means for testers
+- `blog-why-i-built-intuimix.html`: forwards the old address to `blog-why-i-built-mixpedite.html`
+- `free.html`: Mixpedite Free. Counts down to midnight, Indianapolis time, as January 1, 2027 begins, then opens to the downloads by itself (`assets/site.js`: OPENS, and FREE_AT for the version its buttons point at)
+- `assets/`: the Mixpedite logo and the browser icon
 - `CNAME`: tells GitHub Pages to answer for dj1203labs.com
 - `assets/site.css` and `assets/site.js`: shared styles and scripts (menu, screenshot viewer, energy graph demo)
 - HeyCatch analytics: loaded by `assets/site.js` only after a visitor chooses Allow, and only on dj1203labs.com

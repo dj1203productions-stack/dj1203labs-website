@@ -381,7 +381,7 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 @media (max-width:900px){.build-row{grid-template-columns:1fr;gap:28px}.bench img{aspect-ratio:3/2;max-width:620px}}
 @media (prefers-reduced-motion:reduce){.settle img{transform:none!important}}
 
-/* Demo: a working copy of the Nextname Build screen */
+/* Demo: a working copy of the Mixpedite Build screen */
 .app-win{border:1px solid #2a3442;border-radius:14px;background:#0f141b;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
 .app-top{display:flex;align-items:center;gap:18px;padding:10px 16px;border-bottom:1px solid #222b37;font-size:14px;color:#c7d0dc;overflow:hidden;white-space:nowrap}
 .app-top img{flex:none}
@@ -479,7 +479,7 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 @media (max-width:350px){.made span.name img:first-child{width:84px}.made .what{font-size:12px}}
 [hidden]{display:none!important}
 
-/* the countdown to Nextname Free: a 40-song set that plays until midnight */
+/* the countdown to Mixpedite Free: a 40-song set that plays until midnight */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .free-check [data-until="free"]{visibility:hidden}
 .cd{margin-top:36px}
@@ -498,9 +498,9 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 @keyframes cdlit{from{filter:brightness(.45)}60%{filter:brightness(1.35)}to{filter:none}}
 @media (max-width:600px){.doc .cd-time{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.cd-time b{font-size:52px}.cd-time i{font-size:16px}.cd-time span{gap:8px}.cd-bars{height:130px;gap:3px}.cd-bars u{border-radius:2px 2px 0 0}}
 
-/* the Nextname letters are wide, so Pro, Go and Free sit under the name, as in the small logos */
+/* the Mixpedite letters are wide, so Pro, Go and Free sit under the name, as in the small logos */
 .made span.name{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:6px}
-/* Nextname: its own page */
+/* Mixpedite: its own page */
 .was{margin:-14px 0 26px;font-size:15px;color:var(--mute)}
 .product-page h1{max-width:none;margin:0 0 34px}
 .product-page h1 img{display:block;width:min(100%,640px);height:auto}

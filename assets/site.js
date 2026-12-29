@@ -3,19 +3,19 @@
   const moved = { '#next': 'labs.html#next', '#labs': 'labs.html', '#flare-packs': 'flare-bridge.html#packs' };
   if (moved[location.hash] && document.body.dataset.page === 'home') location.replace(moved[location.hash]);
 
-  // Get Pro in Nextname Free opens beta.html?get=pro. Until Pro sign-ups open that is this beta page; the day pro.json says
+  // Get Pro in Mixpedite Free opens beta.html?get=pro. Until Pro sign-ups open that is this beta page; the day pro.json says
   // "open": true, it goes on to the plans, and the buttons in the app change from Join the beta to Get Pro.
   if (/(^|[?&])get=pro(&|$)/.test(location.search) && /beta/.test(location.pathname)) {
     fetch('pro.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(j => { if (j && j.open === true) location.replace('index.html#pricing'); }).catch(() => {});
   }
 
-  // Nextname Free opens at midnight, Indianapolis time, as January 1, 2027 begins (05:00 UTC), by itself. Until then every
+  // Mixpedite Free opens at midnight, Indianapolis time, as January 1, 2027 begins (05:00 UTC), by itself. Until then every
   // page shows its data-until="free" parts; from then on its data-from="free" parts. Nothing else has to run at midnight.
   const OPENS = Date.UTC(2027, 0, 1, 5, 0, 0), COUNTS = OPENS - 48 * 3600000;   /* the 40 bars cover the last two days */
   // The buttons are only put on the page once it opens. They name the version itself, so they work the second it opens,
   // whichever version is the public one by then; the app keeps itself up to date after that.
   const FREE_AT = 'https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/';
-  const FREE_DL = [['Download for Windows', 'Nextname-Windows.exe', 'btn-free'], ['Mac (Apple chip)', 'Nextname-Mac-Apple-chip.dmg', 'btn-free'], ['Mac (Intel)', 'Nextname-Mac-Intel.dmg', 'btn-alt']];
+  const FREE_DL = [['Download for Windows', 'Mixpedite-Windows.exe', 'btn-free'], ['Mac (Apple chip)', 'Mixpedite-Mac-Apple-chip.dmg', 'btn-free'], ['Mac (Intel)', 'Mixpedite-Mac-Intel.dmg', 'btn-alt']];
   // This device's own clock, put right by the website's when it is more than 20 minutes off. Smaller differences are left alone:
   // the website's own answer can be up to 10 minutes old (GitHub Pages keeps pages that long), so it is no better than the device.
   let skew = 0, asked = 0, was = null, timer = 0;
@@ -73,8 +73,8 @@
         cdSet.hidden = open && was === null;   /* whoever was here at midnight keeps the finished set; later visitors don't need it */
         if (open && was === false) {
           drawBars(at); cdSet.classList.add('done');
-          cdSet.querySelector('figcaption').textContent = 'That\u2019s all 40. Nextname Free is out.';
-          document.getElementById('cd-live').textContent = 'Nextname Free is out. The downloads are on this page now.';
+          cdSet.querySelector('figcaption').textContent = 'That\u2019s all 40. Mixpedite Free is out.';
+          document.getElementById('cd-live').textContent = 'Mixpedite Free is out. The downloads are on this page now.';
         }
       }
       was = open;
