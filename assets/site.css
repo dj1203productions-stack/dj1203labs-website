@@ -196,8 +196,8 @@ h1,h2{text-wrap:balance}
 .brand{font-stretch:125%;font-weight:800;font-size:21px;color:var(--text);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .brand:hover{color:#fff}
 .brand span{color:var(--spark);font-weight:600}
-.hero .product{display:block;width:367px;max-width:100%;margin:0 0 26px}.hero .product img{display:block;width:100%;height:auto}
-@media (max-width:600px){.brand{font-size:18px}.hero .product{width:270px;margin-bottom:18px}}
+.hero .product{display:block;width:490px;max-width:100%;margin:0 0 26px}.hero .product img{display:block;width:100%;height:auto}
+@media (max-width:600px){.brand{font-size:18px}.hero .product{width:360px;margin-bottom:16px}}
 
 /* text pages: beta, help, legal, changelog */
 .doc{padding:64px 0 24px}
@@ -500,8 +500,11 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 /* the Mixpedite letters are wide, so Pro, Go and Free sit under the name, as in the small logos */
 /* Mixpedite: its own page */
 .was{margin:-14px 0 26px;font-size:15px;color:var(--mute)}
-.product-page h1{max-width:none;margin:0 0 34px}
-.product-page h1 img{display:block;width:min(100%,640px);height:auto}
+.product-page.doc{padding-top:56px}
+.product-page h1{max-width:none;margin:0 0 30px}
+.product-page h1 img{display:block;width:100%;height:auto}   /* as wide as the text column, never wider */
+@media (min-width:701px){.product-page .lede{max-width:none;font-size:22px}}
+@media (max-width:600px){.product-page.doc{padding-top:44px}.product-page h1{margin-bottom:22px}}
 .product-page .shots{margin-top:34px}
 .eds{margin:26px 0 0}
 .eds div{display:grid;grid-template-columns:250px minmax(0,1fr);gap:8px 34px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
