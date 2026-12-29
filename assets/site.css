@@ -543,3 +543,6 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 /* the beta download, until Mixpedite Free is out: one press for people who have a key */
 .gate>summary{display:inline-flex;list-style:none;cursor:pointer}.gate>summary::-webkit-details-marker{display:none}
 .gate[open]>summary{display:none}
+
+/* a long button wraps on a small phone instead of running off the side */
+@media (max-width:420px){summary.btn{white-space:normal;max-width:100%;box-sizing:border-box;text-align:center}}
