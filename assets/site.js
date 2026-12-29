@@ -10,9 +10,9 @@
   }
 
   // Mixpedite Free opens at 12:01 AM, Indianapolis time, on January 1, 2027 (05:01 UTC), by itself. The clock shows from midnight
-  // as December 31 begins; before that the page only names the day. Until then every
+  // as December 30 begins (Chris, Dec 29 2026; it was December 31 before); before that the page only names the day. Until then every
   // page shows its data-until="free" parts; from then on its data-from="free" parts. Nothing else has to run at that moment.
-  const OPENS = Date.UTC(2027, 0, 1, 5, 1, 0), COUNTS = Date.UTC(2026, 11, 31, 5, 0, 0);   /* the 40 bars cover that last day */
+  const OPENS = Date.UTC(2027, 0, 1, 5, 1, 0), COUNTS = Date.UTC(2026, 11, 30, 5, 0, 0);   /* the 40 bars cover those two days */
   // The buttons are only put on the page once it opens. They name the version itself, so they work the second it opens,
   // whichever version is the public one by then; the app keeps itself up to date after that.
   const FREE_AT = 'https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/';
