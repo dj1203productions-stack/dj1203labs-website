@@ -9,16 +9,17 @@
     fetch('pro.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(j => { if (j && j.open === true) location.replace('index.html#pricing'); }).catch(() => {});
   }
 
-  // Mixpedite Free opens at midnight, Indianapolis time, as January 1, 2027 begins (05:00 UTC), by itself. Until then every
-  // page shows its data-until="free" parts; from then on its data-from="free" parts. Nothing else has to run at midnight.
-  const OPENS = Date.UTC(2027, 0, 1, 5, 0, 0), COUNTS = OPENS - 48 * 3600000;   /* the 40 bars cover the last two days */
+  // Mixpedite Free opens at 12:01 AM, Indianapolis time, on January 1, 2027 (05:01 UTC), by itself. The clock shows from midnight
+  // as December 31 begins; before that the page only names the day. Until then every
+  // page shows its data-until="free" parts; from then on its data-from="free" parts. Nothing else has to run at that moment.
+  const OPENS = Date.UTC(2027, 0, 1, 5, 1, 0), COUNTS = Date.UTC(2026, 11, 31, 5, 0, 0);   /* the 40 bars cover that last day */
   // The buttons are only put on the page once it opens. They name the version itself, so they work the second it opens,
   // whichever version is the public one by then; the app keeps itself up to date after that.
   const FREE_AT = 'https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/';
   const FREE_DL = [['Download for Windows', 'Mixpedite-Windows.exe', 'btn-free'], ['Mac (Apple chip)', 'Mixpedite-Mac-Apple-chip.dmg', 'btn-free'], ['Mac (Intel)', 'Mixpedite-Mac-Intel.dmg', 'btn-alt']];
   // This device's own clock, put right by the website's when it is more than 20 minutes off. Smaller differences are left alone:
   // the website's own answer can be up to 10 minutes old (GitHub Pages keeps pages that long), so it is no better than the device.
-  let skew = 0, asked = 0, was = null, timer = 0;
+  let skew = 0, asked = 0, was = null, seen = false, timer = 0;
   const now = () => Date.now() + skew;
   const setClock = () => {
     asked = Date.now();
@@ -32,7 +33,7 @@
     const box = cdSet.querySelector('.cd-bars');
     for (let n = 0; n < 40; n++) {
       const x = n / 39, u = document.createElement('u'), mix = (p, q) => Math.round(p + (q - p) * x);
-      /* a night that builds: small rises and dips on the way up, the peak at midnight */
+      /* a night that builds: small rises and dips on the way up, the peak at the end */
       const h = n === 39 ? 100 : 16 + 68 * Math.pow(x, 1.25) + 7 * Math.sin(n * .9) + 4 * Math.sin(n * 2.3);
       u.style.setProperty('--h', h.toFixed(1) + '%');
       u.style.setProperty('--n', n);
@@ -67,11 +68,13 @@
     if (open !== was) {
       document.querySelectorAll('[data-from="free"]').forEach(e => { e.hidden = !open; });
       document.querySelectorAll('[data-until="free"]').forEach(e => { e.hidden = open; });
+      /* until then the beta download opens for people who say they have a key; the link in the testers' email opens it for them */
+      document.querySelectorAll('details.gate').forEach(d => { d.open = open || location.hash === '#download'; d.classList.toggle('free', open); });
       const dl = document.getElementById('free-dl');
       if (dl) dl.replaceChildren(...(open ? FREE_DL : []).map(([text, file, look]) => Object.assign(document.createElement('a'), { className: 'btn ' + look, href: FREE_AT + file, textContent: text })));
       if (cdSet) {
-        cdSet.hidden = open && was === null;   /* whoever was here at midnight keeps the finished set; later visitors don't need it */
-        if (open && was === false) {
+        if (open) cdSet.hidden = !seen;   /* whoever was here when it opened keeps the finished set; later visitors don't need it */
+        if (open && seen) {
           drawBars(at); cdSet.classList.add('done');
           cdSet.querySelector('figcaption').textContent = 'That\u2019s all 40. Mixpedite Free is out.';
           document.getElementById('cd-live').textContent = 'Mixpedite Free is out. The downloads are on this page now.';
@@ -79,7 +82,11 @@
       }
       was = open;
     }
-    if (cd && !open) { drawClock(OPENS - at); drawBars(at); }
+    const counting = !open && at >= COUNTS;
+    if (cd) cd.closest('.cd').hidden = !counting;
+    if (cd && !open) { cdSet.hidden = !counting; if (counting) { seen = true; drawClock(OPENS - at); drawBars(at); } }
+    document.querySelectorAll('[data-from="count"]').forEach(e => { e.hidden = !counting; });
+    document.querySelectorAll('[data-until="count"]').forEach(e => { e.hidden = counting || open; });
     /* the footer's year keeps up by itself (Indiana time): 2026 until New Year, then 2026-2027 */
     const year = new Date(at - 5 * 3600000).getUTCFullYear(), foot = document.querySelector('.foot .legal');
     if (foot && year > 2026 && foot.firstChild) foot.firstChild.nodeValue = foot.firstChild.nodeValue.replace(/© 2026(-\d+)?/, '© 2026-' + year);
