@@ -34,6 +34,8 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;font-family:inherit}
 .btn-go{background:var(--spark);color:#1a0e05}
 .btn-go:hover{background:var(--spark-hi);color:#1a0e05}
+.btn-free{background:var(--signal);color:#06121f}
+.btn-free:hover{background:#79bbff;color:#06121f}
 .btn-alt{border:1px solid var(--signal);color:var(--text);background:none}
 .btn-alt:hover{background:rgba(77,163,255,.1);color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -194,8 +196,8 @@ h1,h2{text-wrap:balance}
 .brand{font-stretch:125%;font-weight:800;font-size:21px;color:var(--text);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .brand:hover{color:#fff}
 .brand span{color:var(--spark);font-weight:600}
-.hero .product{width:280px;margin:0 0 26px}
-@media (max-width:600px){.brand{font-size:18px}.hero .product{width:210px;margin-bottom:18px}}
+.hero .product{display:block;position:relative;z-index:3;width:min(680px,47.2vw);max-width:100%;grid-column:1/-1;grid-row:1;justify-self:start}.hero .product img{display:block;width:100%;height:auto}
+@media (max-width:600px){.brand{font-size:18px}}
 
 /* text pages: beta, help, legal, changelog */
 .doc{padding:64px 0 24px}
@@ -210,6 +212,7 @@ h1,h2{text-wrap:balance}
 .doc li{margin:6px 0}
 .doc .lede{margin-bottom:8px}
 .doc .btns{margin-top:22px}
+.doc .btns+.note{margin-top:14px}
 .steps{list-style:none;counter-reset:s;margin:40px 0 0;padding:0}
 .steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px;padding:28px 0;border-top:1px solid var(--line);margin:0}
 .steps li:last-child{border-bottom:1px solid var(--line)}
@@ -238,7 +241,7 @@ details.sec>div{padding:0 0 20px}
 #energy .arr{opacity:.85}
 #energy.touched .arr{opacity:.35}
 #energy .pt:hover .arr,#energy .pt:focus-visible .arr{opacity:1}
-@media (min-width:601px){.hero{padding-top:44px}.hero .product{margin-bottom:20px}.demo{margin-top:36px}}
+@media (min-width:601px){.hero{padding-top:44px}.demo{margin-top:36px}}
 
 /* DJ app strip */
 .works .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding-top:22px;padding-bottom:22px}
@@ -306,8 +309,10 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .hero-bg img{width:100%;height:118%;object-fit:cover;object-position:50% 30%;will-change:transform;opacity:.62}
 .hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ground) 0%,rgba(14,18,24,.88) 34%,rgba(14,18,24,.35) 72%,rgba(14,18,24,.55) 100%),linear-gradient(180deg,rgba(14,18,24,.5) 0%,rgba(14,18,24,0) 30%,rgba(14,18,24,0) 62%,var(--ground) 100%)}
 .hero-bg::after{content:"";position:absolute;inset:0;z-index:2;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;min-height:min(820px,calc(100vh - 68px));padding-top:56px;padding-bottom:40px}
-.hero-copy h1{text-shadow:0 2px 30px rgba(14,18,24,.6)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px 40px;align-items:center;align-content:center;min-height:min(720px,calc(100vh - 68px));padding-top:56px;padding-bottom:40px}
+/* the logo is the biggest thing here: its letters stand as tall as the headline's used to, and the headline's as tall as the logo's (Chris, Dec 29 2026) */
+.hero-copy{grid-column:1;grid-row:2}.hero-grid .stack{grid-column:2;grid-row:1/3}
+.hero-copy h1{font-size:clamp(38px,3.85vw,55px);max-width:none;text-shadow:0 2px 30px rgba(14,18,24,.6)}
 .hero-copy .lede{color:#c3ccd8}
 .stack{position:relative;aspect-ratio:16/12;perspective:1800px}
 .stack img{position:absolute;width:78%;border-radius:8px;border:1px solid rgba(155,167,183,.22);box-shadow:0 30px 70px rgba(4,6,10,.65),0 6px 18px rgba(4,6,10,.45);cursor:zoom-in;transform-origin:50% 50%;will-change:transform;background:var(--panel)}
@@ -316,7 +321,7 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .stack .s1{left:0;bottom:0;width:86%}
 .stack img:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
 .hero .works{margin-top:0;background:rgba(14,18,24,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr;min-height:0;padding-top:40px;gap:36px}.stack{max-width:620px;width:100%}.hero-bg img{opacity:.5}.hero-bg::before{background:linear-gradient(180deg,rgba(14,18,24,.75) 0%,rgba(14,18,24,.55) 45%,var(--ground) 100%)}}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:40px;gap:24px}.hero .product{width:680px}.hero-copy h1{font-size:clamp(30px,7.4vw,55px)}.hero-grid .stack{grid-column:1;grid-row:3;margin-top:12px}.stack{max-width:620px;width:100%}.hero-bg img{opacity:.5}.hero-bg::before{background:linear-gradient(180deg,rgba(14,18,24,.75) 0%,rgba(14,18,24,.55) 45%,var(--ground) 100%)}}
 .try{padding-top:88px}
 .try .demo{margin-top:28px}
 
@@ -378,7 +383,7 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 @media (max-width:900px){.build-row{grid-template-columns:1fr;gap:28px}.bench img{aspect-ratio:3/2;max-width:620px}}
 @media (prefers-reduced-motion:reduce){.settle img{transform:none!important}}
 
-/* Demo: a working copy of the Intuimix Build screen */
+/* Demo: a working copy of the Mixpedite Build screen */
 .app-win{border:1px solid #2a3442;border-radius:14px;background:#0f141b;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
 .app-top{display:flex;align-items:center;gap:18px;padding:10px 16px;border-bottom:1px solid #222b37;font-size:14px;color:#c7d0dc;overflow:hidden;white-space:nowrap}
 .app-top img{flex:none}
@@ -462,15 +467,57 @@ table.sent td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
 .made a:focus-visible{outline:2px solid var(--signal);outline-offset:-4px}
 .made .pic{display:flex;align-items:center;height:56px}
 .made img{display:block;max-width:none}
-.made .name{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;min-height:27px}
+.made .mx{box-sizing:content-box;width:min(160px,100%);height:auto;padding:30px 0}
 .made b.name{font:800 21px/27px "Flare Sign",var(--wide);white-space:nowrap;-webkit-background-clip:text;background-clip:text;color:transparent}
 .made .is-bridge{background-image:linear-gradient(90deg,#23c8ff 8%,#7fa8ff 52%,#ff3ea5 92%)}
 .made .is-packs{background-image:linear-gradient(90deg,#ff3b47 8%,#c04bff 52%,#2f8bff 92%)}
 .made .what{font-size:14px;line-height:1.35;color:var(--mute)}
 .made .soon{color:#ffc07a}
 @media (max-width:1140px){.made .wrap{grid-template-columns:1fr;gap:0}.made p{padding:12px 0 0}.made p b{display:inline}.made li:first-child{border-left:0}.made li:first-child>*{padding-left:0}}
-@media (max-width:960px){.made .name{min-height:36px}.made span.name{flex-direction:column;align-items:flex-start}}
 @media (max-width:760px){.made ul{grid-template-columns:repeat(6,minmax(0,1fr))}.made li{grid-column:span 2}.made li:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}.made li:nth-child(4){border-left:0}
 .made li>*,.made li:first-child>*{align-items:center;gap:5px;padding:11px 3px 12px;text-align:center}
-.made span.name{align-items:center}.made span.name img{height:auto}.made li:nth-child(n+4) .name{min-height:27px}.made .what{font-size:13px}.made li:nth-child(n+4) .what{padding:0 6px}}
-@media (max-width:350px){.made span.name img:first-child{width:84px}.made .what{font-size:12px}}
+.made .mx{width:min(120px,94%);padding:14px 0 6px}.made .what{font-size:13px}.made li:nth-child(n+4) .what{padding:0 6px}}
+@media (max-width:350px){.made .what{font-size:12px}}
+[hidden]{display:none!important}
+
+/* the countdown to Mixpedite Free: a 40-song set that plays until midnight */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.free-check [data-until="free"]{visibility:hidden}
+.cd{margin-top:36px}
+.doc .cd-time{display:flex;flex-wrap:wrap;gap:4px 26px;margin:0;color:var(--text);max-width:none}
+.cd-time span{display:inline-flex;align-items:baseline;gap:10px}
+.cd-time b{font-stretch:125%;font-weight:750;font-size:clamp(48px,7.2vw,78px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cd-time i{font-style:normal;color:var(--signal);font-size:18px;font-weight:600}
+.cd-time+.note{margin-top:14px}
+.cd-set{margin:34px 0 0;padding:0}
+.cd-bars{display:flex;align-items:flex-end;gap:5px;height:190px}
+.cd-bars u{flex:1;height:var(--h);border-radius:4px 4px 1px 1px;text-decoration:none;background:linear-gradient(to top,var(--on) var(--f,0%),#1d2836 var(--f,0%))}
+.cd-bars u.now{background:linear-gradient(to top,var(--on) var(--f,0%),#2b3b50 var(--f,0%))}
+.cd-axis{display:flex;justify-content:space-between;margin-top:10px;color:var(--mute);font-size:14px}
+.cd-set figcaption{margin-top:14px;color:var(--mute);font-size:15px}
+.cd-set.done .cd-bars u{animation:cdlit .5s both;animation-delay:calc(var(--n)*22ms)}
+@keyframes cdlit{from{filter:brightness(.45)}60%{filter:brightness(1.35)}to{filter:none}}
+@media (max-width:600px){.doc .cd-time{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.cd-time b{font-size:52px}.cd-time i{font-size:16px}.cd-time span{gap:8px}.cd-bars{height:130px;gap:3px}.cd-bars u{border-radius:2px 2px 0 0}}
+
+/* the Mixpedite letters are wide, so Pro, Go and Free sit under the name, as in the small logos */
+/* Mixpedite: its own page */
+.was{margin:-14px 0 26px;font-size:15px;color:var(--mute)}
+.product-page.doc{padding-top:56px}
+.product-page h1{max-width:none;margin:0 0 30px}
+.product-page h1 img{display:block;width:100%;height:auto}   /* as wide as the text column, never wider */
+@media (min-width:701px){.product-page .lede{max-width:none;font-size:22px}}
+@media (max-width:600px){.product-page.doc{padding-top:44px}.product-page h1{margin-bottom:22px}}
+.product-page .shots{margin-top:34px}
+.eds{margin:26px 0 0}
+.eds div{display:grid;grid-template-columns:250px minmax(0,1fr);gap:8px 34px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+.eds div:last-child{border-bottom:1px solid var(--line)}
+.eds dt img{display:block;height:25px;width:auto}
+.eds dd{margin:0;color:#c3ccd8}
+@media (max-width:700px){.eds div{grid-template-columns:1fr;padding:20px 0}}
+
+/* the beta download, until Mixpedite Free is out: one press for people who have a key */
+.gate>summary{display:inline-flex;list-style:none;cursor:pointer}.gate>summary::-webkit-details-marker{display:none}
+.gate[open]>summary{display:none}
+
+/* a long button wraps on a small phone instead of running off the side */
+@media (max-width:420px){summary.btn{white-space:normal;max-width:100%;box-sizing:border-box;text-align:center}}
