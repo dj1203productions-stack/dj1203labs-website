@@ -29,12 +29,30 @@
     }).catch(() => {});
   };
   const cds = document.querySelectorAll('.cd-time');   /* one clock, on the home page (Chris, Dec 30 2026) */
+  /* The digits are our own drawing: seven bars for each, like a digital clock. The unlit bars stay faintly visible, and every digit
+     is as wide as the next, so nothing moves as it ticks. The number itself stays there as text for screen readers. */
+  const SVG = 'http://www.w3.org/2000/svg', LIT = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];
+  const flat = y => `10.5,${y} 16.5,${y - 6} 43.5,${y - 6} 49.5,${y} 43.5,${y + 6} 16.5,${y + 6}`, up = (x, y) => `${x},${y} ${x + 6},${y + 6} ${x + 6},${y + 33} ${x},${y + 39} ${x - 6},${y + 33} ${x - 6},${y + 6}`;
+  const BARS = { a: flat(8), b: up(51, 9.5), c: up(51, 51.5), d: flat(92), e: up(9, 51.5), f: up(9, 9.5), g: flat(50) };
+  const digital = (b, text) => {
+    if (b.dataset.n === text) return;
+    b.dataset.n = text;
+    let say = b.querySelector('em');
+    if (!say) { b.textContent = ''; say = document.createElement('em'); say.className = 'sr'; b.appendChild(say); }
+    say.textContent = text;
+    while (b.children.length - 1 < text.length) {
+      const d = document.createElementNS(SVG, 'svg'); d.setAttribute('viewBox', '0 0 60 100'); d.setAttribute('aria-hidden', 'true');
+      Object.entries(BARS).forEach(([k, pts]) => { const s = document.createElementNS(SVG, 'polygon'); s.setAttribute('points', pts); s.dataset.k = k; d.appendChild(s); });
+      b.appendChild(d);
+    }
+    [...text].forEach((n, i) => b.children[i + 1].querySelectorAll('polygon').forEach(s => s.classList.toggle('lit', LIT[n].includes(s.dataset.k))));
+  };
   const drawClock = left => {
     const s = Math.max(0, Math.ceil(left / 1000)), t = { hour: Math.floor(s / 3600), minute: Math.floor(s / 60) % 60, second: s % 60 };
     cds.forEach(cd => cd.querySelectorAll('[data-u]').forEach(e => {
       const k = e.dataset.u, v = t[k];
       if (v === undefined) { e.hidden = true; return; }   /* a page kept from before, with days on it */
-      e.querySelector('b').textContent = String(v).padStart(2, '0');
+      digital(e.querySelector('b'), String(v).padStart(2, '0'));
       e.querySelector('i').textContent = k + (v === 1 ? '' : 's');
     }));
   };
