@@ -12,14 +12,14 @@
   // Mixpedite Free opens at 12:00 AM, Indianapolis time, as January 1, 2027 begins (05:00 UTC), by itself (Chris, Dec 30 2026). The clock shows from midnight
   // as December 30 begins (Chris, Dec 29 2026; it was December 31 before); before that the page only names the day. Until then every
   // page shows its data-until="free" parts; from then on its data-from="free" parts. Nothing else has to run at that moment.
-  const OPENS = Date.UTC(2027, 0, 1, 5, 0, 0), COUNTS = Date.UTC(2026, 11, 30, 5, 0, 0);   /* the 40 bars cover those two days */
+  const OPENS = Date.UTC(2027, 0, 1, 5, 0, 0), COUNTS = Date.UTC(2026, 11, 30, 5, 0, 0);
   // The buttons are only put on the page once it opens. They name the version itself, so they work the second it opens,
   // whichever version is the public one by then; the app keeps itself up to date after that.
   const FREE_AT = 'https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/';
   const FREE_DL = [['Download for Windows', 'Mixpedite-Windows.exe', 'btn-free'], ['Mac (Apple chip)', 'Mixpedite-Mac-Apple-chip.dmg', 'btn-free'], ['Mac (Intel)', 'Mixpedite-Mac-Intel.dmg', 'btn-alt']];
   // This device's own clock, put right by the website's when it is more than 20 minutes off. Smaller differences are left alone:
   // the website's own answer can be up to 10 minutes old (GitHub Pages keeps pages that long), so it is no better than the device.
-  let skew = 0, asked = 0, was = null, seen = false, timer = 0;
+  let skew = 0, asked = 0, was = null, timer = 0;
   const now = () => Date.now() + skew;
   const setClock = () => {
     asked = Date.now();
@@ -28,24 +28,7 @@
       if (at) skew = Math.abs(off) > 1200000 ? off : 0;
     }).catch(() => {});
   };
-  const cds = document.querySelectorAll('.cd-time'), cdSet = document.getElementById('cd-set'), bars = [];
-  if (cdSet) {
-    const box = cdSet.querySelector('.cd-bars');
-    for (let n = 0; n < 40; n++) {
-      const x = n / 39, u = document.createElement('u'), mix = (p, q) => Math.round(p + (q - p) * x);
-      /* a night that builds: small rises and dips on the way up, the peak at the end */
-      const h = n === 39 ? 100 : 16 + 68 * Math.pow(x, 1.25) + 7 * Math.sin(n * .9) + 4 * Math.sin(n * 2.3);
-      u.style.setProperty('--h', h.toFixed(1) + '%');
-      u.style.setProperty('--n', n);
-      u.style.setProperty('--on', 'rgb(' + mix(37, 122) + ',' + mix(99, 190) + ',' + mix(178, 255) + ')');
-      box.appendChild(u); bars.push(u);
-    }
-    const inZone = z => new Date(OPENS).toLocaleString('en-US', { timeZone: z, weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-    try {
-      const here = inZone(), local = document.getElementById('cd-local');
-      if (here !== inZone('America/Indiana/Indianapolis')) { local.textContent = 'Where you are, that\u2019s ' + here + '.'; local.hidden = false; }
-    } catch (e) { /* an old browser without time zones: the page says Eastern time */ }
-  }
+  const cds = document.querySelectorAll('.cd-time');   /* one clock, on the home page (Chris, Dec 30 2026) */
   const drawClock = left => {
     const s = Math.max(0, Math.ceil(left / 1000)), t = { hour: Math.floor(s / 3600), minute: Math.floor(s / 60) % 60, second: s % 60 };
     cds.forEach(cd => cd.querySelectorAll('[data-u]').forEach(e => {
@@ -54,13 +37,6 @@
       e.querySelector('b').textContent = String(v).padStart(2, '0');
       e.querySelector('i').textContent = k + (v === 1 ? '' : 's');
     }));
-  };
-  const drawBars = at => {
-    const done = Math.min(1, Math.max(0, (at - COUNTS) / (OPENS - COUNTS))) * 40;
-    bars.forEach((u, n) => {
-      u.style.setProperty('--f', (Math.min(1, Math.max(0, done - n)) * 100).toFixed(1) + '%');
-      u.classList.toggle('now', n === Math.floor(done));
-    });
   };
   const freeSwitch = () => {
     clearTimeout(timer);
@@ -72,20 +48,12 @@
       document.querySelectorAll('details.gate').forEach(d => { d.open = open; d.classList.toggle('free', open); });
       const dl = document.getElementById('free-dl');
       if (dl) dl.replaceChildren(...(open ? FREE_DL : []).map(([text, file, look]) => Object.assign(document.createElement('a'), { className: 'btn ' + look, href: FREE_AT + file, textContent: text })));
-      if (cdSet) {
-        if (open) cdSet.hidden = !seen;   /* whoever was here when it opened keeps the finished set; later visitors don't need it */
-        if (open && seen) {
-          drawBars(at); cdSet.classList.add('done');
-          cdSet.querySelector('figcaption').textContent = 'That\u2019s all 40. Mixpedite Free is out.';
-          document.getElementById('cd-live').textContent = 'Mixpedite Free is out. The downloads are on this page now.';
-        }
-      }
+      const live = document.getElementById('cd-live');
+      if (live && open && was === false) live.textContent = 'Mixpedite Free is out. The downloads are on this page now.';
       was = open;
     }
     const counting = !open && at >= COUNTS;
-    document.querySelectorAll('.cd').forEach(e => { e.hidden = !counting; });
     if (counting) drawClock(OPENS - at);
-    if (cdSet && !open) { cdSet.hidden = !counting; if (counting) { seen = true; drawBars(at); } }
     document.querySelectorAll('[data-from="count"]').forEach(e => { e.hidden = !counting; });
     document.querySelectorAll('[data-until="count"]').forEach(e => { e.hidden = counting || open; });
     /* the footer's year keeps up by itself (Indiana time): 2026 until New Year, then 2026-2027 */
