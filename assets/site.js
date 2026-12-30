@@ -9,10 +9,10 @@
     fetch('pro.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(j => { if (j && j.open === true) location.replace('index.html#pricing'); }).catch(() => {});
   }
 
-  // Mixpedite Free opens at 12:01 AM, Indianapolis time, on January 1, 2027 (05:01 UTC), by itself. The clock shows from midnight
+  // Mixpedite Free opens at 12:00 AM, Indianapolis time, as January 1, 2027 begins (05:00 UTC), by itself (Chris, Dec 30 2026). The clock shows from midnight
   // as December 30 begins (Chris, Dec 29 2026; it was December 31 before); before that the page only names the day. Until then every
   // page shows its data-until="free" parts; from then on its data-from="free" parts. Nothing else has to run at that moment.
-  const OPENS = Date.UTC(2027, 0, 1, 5, 1, 0), COUNTS = Date.UTC(2026, 11, 30, 5, 0, 0);   /* the 40 bars cover those two days */
+  const OPENS = Date.UTC(2027, 0, 1, 5, 0, 0), COUNTS = Date.UTC(2026, 11, 30, 5, 0, 0);   /* the 40 bars cover those two days */
   // The buttons are only put on the page once it opens. They name the version itself, so they work the second it opens,
   // whichever version is the public one by then; the app keeps itself up to date after that.
   const FREE_AT = 'https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/';
@@ -28,7 +28,7 @@
       if (at) skew = Math.abs(off) > 1200000 ? off : 0;
     }).catch(() => {});
   };
-  const cd = document.getElementById('cd-time'), cdSet = document.getElementById('cd-set'), bars = [];
+  const cds = document.querySelectorAll('.cd-time'), cdSet = document.getElementById('cd-set'), bars = [];
   if (cdSet) {
     const box = cdSet.querySelector('.cd-bars');
     for (let n = 0; n < 40; n++) {
@@ -47,13 +47,13 @@
     } catch (e) { /* an old browser without time zones: the page says Eastern time */ }
   }
   const drawClock = left => {
-    const s = Math.max(0, Math.ceil(left / 1000)), t = { day: Math.floor(s / 86400), hour: Math.floor(s / 3600) % 24, minute: Math.floor(s / 60) % 60, second: s % 60 };
-    cd.querySelectorAll('[data-u]').forEach(e => {
+    const s = Math.max(0, Math.ceil(left / 1000)), t = { hour: Math.floor(s / 3600), minute: Math.floor(s / 60) % 60, second: s % 60 };
+    cds.forEach(cd => cd.querySelectorAll('[data-u]').forEach(e => {
       const k = e.dataset.u, v = t[k];
-      e.hidden = k === 'day' && !v;
-      e.querySelector('b').textContent = k === 'day' ? v : String(v).padStart(2, '0');
+      if (v === undefined) { e.hidden = true; return; }   /* a page kept from before, with days on it */
+      e.querySelector('b').textContent = String(v).padStart(2, '0');
       e.querySelector('i').textContent = k + (v === 1 ? '' : 's');
-    });
+    }));
   };
   const drawBars = at => {
     const done = Math.min(1, Math.max(0, (at - COUNTS) / (OPENS - COUNTS))) * 40;
@@ -83,14 +83,15 @@
       was = open;
     }
     const counting = !open && at >= COUNTS;
-    if (cd) cd.closest('.cd').hidden = !counting;
-    if (cd && !open) { cdSet.hidden = !counting; if (counting) { seen = true; drawClock(OPENS - at); drawBars(at); } }
+    document.querySelectorAll('.cd').forEach(e => { e.hidden = !counting; });
+    if (counting) drawClock(OPENS - at);
+    if (cdSet && !open) { cdSet.hidden = !counting; if (counting) { seen = true; drawBars(at); } }
     document.querySelectorAll('[data-from="count"]').forEach(e => { e.hidden = !counting; });
     document.querySelectorAll('[data-until="count"]').forEach(e => { e.hidden = counting || open; });
     /* the footer's year keeps up by itself (Indiana time): 2026 until New Year, then 2026-2027 */
     const year = new Date(at - 5 * 3600000).getUTCFullYear(), foot = document.querySelector('.foot .legal');
     if (foot && year > 2026 && foot.firstChild) foot.firstChild.nodeValue = foot.firstChild.nodeValue.replace(/© 2026(-\d+)?/, '© 2026-' + year);
-    if (!open) timer = setTimeout(freeSwitch, cd ? 1000 - (at % 1000) + 5 : Math.min(OPENS - at + 5, 3600000));
+    if (!open) timer = setTimeout(freeSwitch, cds.length ? 1000 - (at % 1000) + 5 : Math.min(OPENS - at + 5, 3600000));
   };
   if (now() < OPENS) { freeSwitch(); setClock().then(freeSwitch); }
   else {   /* this device says it's out: check that with the website first, for 2.5 seconds at most */
