@@ -84,8 +84,7 @@
     if (open !== was) {
       document.querySelectorAll('[data-from="free"]').forEach(e => { e.hidden = !open; });
       document.querySelectorAll('[data-until="free"]').forEach(e => { e.hidden = open; });
-      /* until then the beta download opens for people who say they have a key: the link in the testers' email brings them to that button, and the email says to press it */
-      document.querySelectorAll('details.gate').forEach(d => { d.open = open; d.classList.toggle('free', open); });
+      /* the beta download on beta.html stays behind its "I have my key" button: Free is its own app now, so nothing there opens with it */
       if (open) freeButtons(was === false);
       was = open;
     }
