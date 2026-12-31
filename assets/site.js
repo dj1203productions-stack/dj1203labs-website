@@ -13,10 +13,11 @@
   // as December 30 begins (Chris, Dec 29 2026; it was December 31 before); before that the page only names the day. Until then every
   // page shows its data-until="free" parts; from then on its data-from="free" parts. Nothing else has to run at that moment.
   const OPENS = Date.UTC(2027, 0, 1, 5, 0, 0), COUNTS = Date.UTC(2026, 11, 30, 5, 0, 0);
-  // The buttons are only put on the page once it opens. They name the version itself, so they work the second it opens,
-  // whichever version is the public one by then; the app keeps itself up to date after that.
-  const FREE_AT = 'https://github.com/dj1203productions-stack/intuimix-releases/releases/download/v0.68.0/';
-  const FREE_DL = [['Download for Windows', 'Mixpedite-Windows.exe', 'btn-free'], ['Mac (Apple chip)', 'Mixpedite-Mac-Apple-chip.dmg', 'btn-free'], ['Mac (Intel)', 'Mixpedite-Mac-Intel.dmg', 'btn-alt']];
+  // The buttons are only put on the page once it opens and the files are really there. Mixpedite Free is an app of its own (Chris, Dec 29 2026) with a
+  // release of its own that is always called free, so these links never change; scripts/publish-public.js free-finish in the app's repository puts each new version there.
+  const FREE_AT = 'https://github.com/dj1203productions-stack/intuimix-releases/releases/download/free/';
+  const FREE_DL = [['Download for Windows', 'Mixpedite-Free-Windows.exe', 'btn-free'], ['Mac (Apple chip)', 'Mixpedite-Free-Mac-Apple-chip.dmg', 'btn-free'], ['Mac (Intel)', 'Mixpedite-Free-Mac-Intel.dmg', 'btn-alt']];
+  const FREE_THERE = 'https://api.github.com/repos/dj1203productions-stack/intuimix-releases/releases/tags/free';
   // This device's own clock, put right by the website's when it is more than 20 minutes off. Smaller differences are left alone:
   // the website's own answer can be up to 10 minutes old (GitHub Pages keeps pages that long), so it is no better than the device.
   let skew = 0, asked = 0, was = null, timer = 0;
@@ -56,6 +57,27 @@
       e.querySelector('i').textContent = k + (v === 1 ? '' : 's');
     }));
   };
+  /* The files go public at the same moment the page opens. On the first day the page asks GitHub first, so a clock that runs ahead never gets a button that
+     leads nowhere: it asks again every few seconds and shows the buttons as soon as the files are there. Any answer other than "not there" (GitHub counts how
+     often one address asks, or can't be reached) shows them, unless it has said "not there" before. From January 2 on nobody asks. */
+  let asks = 0;
+  const freeButtons = watched => {
+    const dl = document.getElementById('free-dl'), wait = document.getElementById('free-wait');
+    if (!dl) return;
+    const show = () => {
+      dl.replaceChildren(...FREE_DL.map(([text, file, look]) => Object.assign(document.createElement('a'), { className: 'btn ' + look, href: FREE_AT + file, textContent: text })));
+      if (wait) wait.hidden = true;
+      const live = document.getElementById('cd-live');
+      if (live && watched) live.textContent = 'Mixpedite Free is out. The downloads are on this page now.';
+    };
+    if (now() > OPENS + 86400000) return show();
+    Promise.race([fetch(FREE_THERE, { cache: 'no-store' }).then(r => (r.ok ? 1 : r.status === 404 ? 0 : -1), () => -1), new Promise(r => setTimeout(r, 6000, -1))]).then(there => {
+      if (there === 1 || (there < 0 && !asks)) return show();
+      asks++;
+      if (wait) wait.hidden = false;
+      setTimeout(() => freeButtons(watched), there < 0 ? 60000 : asks < 21 ? 3000 : 20000);
+    });
+  };
   const freeSwitch = () => {
     clearTimeout(timer);
     const at = now(), open = at >= OPENS;
@@ -64,10 +86,7 @@
       document.querySelectorAll('[data-until="free"]').forEach(e => { e.hidden = open; });
       /* until then the beta download opens for people who say they have a key: the link in the testers' email brings them to that button, and the email says to press it */
       document.querySelectorAll('details.gate').forEach(d => { d.open = open; d.classList.toggle('free', open); });
-      const dl = document.getElementById('free-dl');
-      if (dl) dl.replaceChildren(...(open ? FREE_DL : []).map(([text, file, look]) => Object.assign(document.createElement('a'), { className: 'btn ' + look, href: FREE_AT + file, textContent: text })));
-      const live = document.getElementById('cd-live');
-      if (live && open && was === false) live.textContent = 'Mixpedite Free is out. The downloads are on this page now.';
+      if (open) freeButtons(was === false);
       was = open;
     }
     const counting = !open && at >= COUNTS;
